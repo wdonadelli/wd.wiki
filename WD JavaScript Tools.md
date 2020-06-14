@@ -8,13 +8,14 @@ wd(input)
 
 The function returns an object whose attributes and methods depend on the value informed in the optional `input` argument, whose content must be a valid JavaScript value.
 
-- Array
-- Date
-- HTML
-- Number
-- RegExp
-- Text
-- Time
+- [WD JS Generic Tools](WD-JS-Generic-Tool)
+- [WD JS Array Tools](WD-JS-Array-Tool)
+- [WD JS Date Tools](WD-JS-Date-Tool)
+- [WD JS HTML Tools](WD-JS-HTML-Tool)
+- [WD JS Number Tools](WD-JS-Number-Tool)
+- [WD JS RegExp Tools](WD-JS-RegExp-Tool)
+- [WD JS Text Tools](WD-JS-Text-Tool)
+- [WD JS Time Tools](WD-JS-Time-Tool)
 
 These objects inherit their basic characteristics from a common object that is invoked when the information passed in the argument does not fall into any of the categories mentioned. The following characteristics are shared:
 type
