@@ -8,7 +8,7 @@ wd(input)
 
 The function returns an object whose attributes and methods depend on the value informed in the optional `input` argument, whose content must be a valid JavaScript value.
 
-- [WD JS Generic Tools](WD-JS-Generic-Tool)
+- [WD JS Shared Tools](WD-JS-Shared-Tool)
 - [WD JS Array Tools](WD-JS-Array-Tool)
 - [WD JS Date Tools](WD-JS-Date-Tool)
 - [WD JS HTML Tools](WD-JS-HTML-Tool)
