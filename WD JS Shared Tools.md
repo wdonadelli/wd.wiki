@@ -2,6 +2,9 @@
 
 This object is returned in cases where the value of the input argument has no specified behavior. Its methods and attributes are shared with all other objects.
 
+[teste](toString)
+
+
 ## Attributes
 
 ### type
@@ -67,7 +70,7 @@ send(action, callback, method, async)
 
 `method`: (optional) Defines the type of request to be made as a string ("POST", "GET" ...), the default value is "GET".
 
-`async`: (optional) Boolean value that defines whether the request will be asynchronous (default) or synchronous. For synchronous requests, the value must be false.
+`async`: (optional) Boolean value that defines whether the request will be asynchronous (default) or synchronous. For synchronous requests, the value must be `false`.
 
 The information to be sent depends on the content of the `input` attribute of the `wd` function:
 - If the data type is "text", this is the content to be sent. The format should be "field1=value1&field2=value2...".
@@ -79,9 +82,17 @@ The information to be sent depends on the content of the `input` attribute of th
 
 Non-enumerable method that returns the textual content of the value informed in the `input` argument in the library view, which may be slightly different from that established by JavaScript.
 
+```js
+toString();
+```
+
 ### valueOf
 
 Non-enumerable method that returns the numeric content of the value informed in the `input` argument in the library view, which may be slightly different from that established by JavaScript.
+
+```js
+valueOf();
+```
 
 ## Examples
 
