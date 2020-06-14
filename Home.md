@@ -15,12 +15,12 @@ Links to the project:
 
 Links to version 2 (current version):
 
-- [Javascript](http://localhost/git/wd/v2/wd.js)
-- [Style Sheet](http://localhost/git/wd/v2/wd.css)
-- [Log records](http://localhost/git/wd/)
+- [Javascript](https://wdonadelli.github.io/wd/v2/wd.js)
+- [Style Sheet](https://wdonadelli.github.io/wd/v2/wd.css)
+- [Log records]()
 
 Links to version 1 (deprecated):
 
-- [Manual](http://localhost/git/wd/v1/manual.html)
-- [Javascript](http://localhost/git/wd/v1/wd.js)
-- [Style Sheet](http://localhost/git/wd/v1/wd.css)
+- [Manual](https://wdonadelli.github.io/wd/v1/manual.html)
+- [Javascript](https://wdonadelli.github.io/wd/v1/wd.js)
+- [Style Sheet](https://wdonadelli.github.io/wd/v1/wd.css)
