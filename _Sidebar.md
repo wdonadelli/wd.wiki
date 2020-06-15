@@ -2,14 +2,14 @@
 
 ### [WD JavaScript Tools](WD-JavaScript-Tools)
 
-- [WD JS Shared Tools](WD-JS-Shared-Tool)
-- [WD JS Array Tools](WD-JS-Array-Tool)
-- [WD JS Date Tools](WD-JS-Date-Tool)
-- [WD JS HTML Tools](WD-JS-HTML-Tool)
-- [WD JS Number Tools](WD-JS-Number-Tool)
-- [WD JS RegExp Tools](WD-JS-RegExp-Tool)
-- [WD JS Text Tools](WD-JS-Text-Tool)
-- [WD JS Time Tools](WD-JS-Time-Tool)
+- [WD JS Shared Tools](WD-JS-Shared-Tools)
+- [WD JS Array Tools](WD-JS-Array-Tools)
+- [WD JS Date Tools](WD-JS-Date-Tools)
+- [WD JS HTML Tools](WD-JS-HTML-Tools)
+- [WD JS Number Tools](WD-JS-Number-Tools)
+- [WD JS RegExp Tools](WD-JS-RegExp-Tools)
+- [WD JS Text Tools](WD-JS-Text-Tools)
+- [WD JS Time Tools](WD-JS-Time-Tools)
 
 ### [WD Attributes Tools](WD-Attributes-Tools)
 
