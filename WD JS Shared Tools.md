@@ -80,7 +80,7 @@ The information to be sent depends on the content of the `input` attribute of th
 Non-enumerable method that returns the textual content of the value informed in the `input` argument in the library view, which may be slightly different from that established by JavaScript.
 
 ```js
-toString();
+toString()
 ```
 
 ### valueOf
@@ -88,7 +88,7 @@ toString();
 Non-enumerable method that returns the numeric content of the value informed in the `input` argument in the library view, which may be slightly different from that established by JavaScript.
 
 ```js
-valueOf();
+valueOf()
 ```
 
 ## Examples
