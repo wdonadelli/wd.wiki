@@ -17,6 +17,7 @@ Links to version 2 (current version):
 
 - [Javascript](https://wdonadelli.github.io/wd/v2/wd.js)
 - [Style Sheet](https://wdonadelli.github.io/wd/v2/wd.css)
+- [Examples](https://wdonadelli.github.io/wd/)
 - [Log records]()
 
 Links to version 1 (deprecated):
