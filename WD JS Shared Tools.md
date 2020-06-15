@@ -2,9 +2,6 @@
 
 This object is returned in cases where the value of the input argument has no specified behavior. Its methods and attributes are shared with all other objects.
 
-[teste](#toString)
-
-
 ## Attributes
 
 ### type
