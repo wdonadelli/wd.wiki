@@ -31,7 +31,7 @@ Returns a list containing the names (string) of the methods and attributes of th
 
 ### send
 
-Tool to execute web requests. It has the following structure:
+Tool to execute web requests.
 
 ```js
 send(action, callback, method, async)
@@ -56,10 +56,10 @@ send(action, callback, method, async)
 	* "ERROR": an error occurred in the request; and
 	* "TIMEOUT": request waiting time ended.
 - `time`: numeric attribute that returns the elapsed time of the request in milliseconds.
-- `size`: numeric attribute that informs the "LOADING" size, in bytes, during the request.
-- `loaded`: numeric attribute that informs the size of the "UPLOADING", in bytes, during the request.
+- `size`: numeric attribute that informs the total size, in bytes, of the request, if available..
+- `loaded`: numeric attribute that informs the partial size, in bytes, of the request, if available.
 - `progress`: numeric attribute that informs, when possible, the progress of the request during the "LOADING" or "UPLOADING" (initial value is zero and the final value is 1).
-- `text`: attribute that returns the textual content of the request, if any.
+- `text`: attribute that returns the textual content of the request, if any, its default value being null.
 - `xml`: attribute that returns the tree of the XML content of the request, if any, its default value being null.
 - `json`: attribute that returns the JSON content of the request, if any, its default value being null.
 - `request`: attribute that returns the request's constructor object (the expected object is XMLHttpRequest).
