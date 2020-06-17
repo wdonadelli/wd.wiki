@@ -91,6 +91,4 @@ Non-enumerable method that returns the numeric content of the value informed in 
 valueOf()
 ```
 
-## Examples
-
-- [https://wdonadelli.github.io/wd/examples/wd_js_shared_tools.html](https://wdonadelli.github.io/wd/examples/wd_js_shared_tools.html)
+## [Examples](https://wdonadelli.github.io/wd/examples/wd_js_shared_tools.html)
