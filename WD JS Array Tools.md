@@ -23,11 +23,7 @@ Method for adding items to the array. The returned value is the new array.
 add(items...)
 ```
 
-#### Arguments
-
 `items`: The method has a variable number of arguments. Each informed argument will be added to the array.
-
-
 
 ### count
 
@@ -36,10 +32,8 @@ Method that returns the number of times the item appears in the array.
 ```js
 count(item)
 ```
-#### Arguments
 
 `item`: value to be found in the array.
-
 
 
 ### del
@@ -50,10 +44,7 @@ Method for removing items from the array. The returned value is the new array.
 del(items...)
 ```
 
-#### Arguments
-
 `items`: The method has a variable number of arguments. Each informed argument will be removed from the array, in all occurrences of the value.
-
 
 
 ### inside
@@ -63,12 +54,11 @@ Method that reports the existence of a value within the array, two results can b
 ```js
 inside(value, indexes)
 ```
-#### Arguments
+
 
 `value`: value to be found in the array.
 
 `indexes`: (optional) If its value is `true`, the function will return an array whose items indicate the position where the value was located in the array. Otherwise, the function will return `true` if the value was found within the array and `false` if it was not found.
-
 
 
 ### item
@@ -78,8 +68,6 @@ Method that returns the value of a specific index in the array.
 ```js
 item(index)
 ```
-
-#### Arguments
 
 `index`: Index of the matrix to be returned. When the argument is not an integer, only the entire part will be considered. When the number is negative, the search is returned from the last item in the matrix (-1 returns the last item, -2 the penultimate item ...). If the index does not exist, it returns undefined.
 
@@ -92,8 +80,6 @@ Method that replaces all occurrences of one value with another within the array.
 ```js
 replace(item, value)
 ```
-
-#### Arguments
 
 `item`: Value to be replaced.
 
@@ -108,8 +94,6 @@ The method returns the array in ascending order, obeying the following sequence 
 unique(unique)
 ```
 
-#### Arguments
-
 `unique`: (optional) if the value is `true`, the [`unique`](#unique) method is executed.
 
 
@@ -121,8 +105,6 @@ Method that removes an item from the array, if the value exists, or adds an item
 toggle(items...)
 ```
 
-### Arguments
-
 `items`: The method has a variable number of arguments like the [add](#add) and [del](#del) methods.
 
 
@@ -133,8 +115,6 @@ The method returns an array with no repeated items. Do not change the object's a
 ```js
 unique(sort)
 ```
-
-#### Arguments
 
 `sort`: (optional) if the value is `true`, the [`sort`](#sort) method is executed.
 

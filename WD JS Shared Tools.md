@@ -37,8 +37,6 @@ Tool to execute web requests.
 send(action, callback, method, async)
 ```
 
-#### Arguments
-
 `action`: Defines the path/file for sending information.
 
 `callback`: (optional) Defines the function to be performed during the request, the default value is null. The function accepts an argument that will receive the status of the request. The request status is sent through an object with the following characteristics:
