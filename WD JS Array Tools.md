@@ -155,4 +155,4 @@ The method returns the object's array.
 unique(sort)
 ```
 
-## (Examples)(https://wdonadelli.github.io/wd/examples/wd_js_array_tools.html)
+## [Examples](https://wdonadelli.github.io/wd/examples/wd_js_array_tools.html)
