@@ -2,25 +2,59 @@
 
 This object is returned in cases where the value of the `input` argument corresponds to an array. The `type` attribute returns "array".
 
+There is no reference to the original array, that is, the object will create a copy of the array informed in the input argument to perform its manipulations.
+
+
 ## Attributes
 
 ### items
 
 Attribute that returns the length of the array.
 
+
+
 ## Methods
 
-### item
+### add
 
-Method that returns the value of a specific index in the array.
+Method for adding items to the array. The returned value is the new array.
 
 ```js
-item(index)
+add(items...)
 ```
 
 #### Arguments
 
-`index`: Index of the matrix to be returned. When the argument is not an integer, only the entire part will be considered. When the number is negative, the search is returned from the last item in the matrix (-1 returns the last item, -2 the penultimate item ...). If the index does not exist, it returns undefined.
+`items`: The method has a variable number of arguments. Each informed argument will be added to the array.
+
+
+
+### count
+
+Method that returns the number of times the item appears in the array.
+
+```js
+count(item)
+```
+#### Arguments
+
+`item`: value to be found in the array.
+
+
+
+### del
+
+Method for removing items from the array. The returned value is the new array.
+
+```js
+del(items...)
+```
+
+#### Arguments
+
+`items`: The method has a variable number of arguments. Each informed argument will be removed from the array, in all occurrences of the value.
+
+
 
 ### inside
 
@@ -37,5 +71,86 @@ inside(value, indexes)
 
 
 
+### item
+
+Method that returns the value of a specific index in the array.
+
+```js
+item(index)
+```
+
+#### Arguments
+
+`index`: Index of the matrix to be returned. When the argument is not an integer, only the entire part will be considered. When the number is negative, the search is returned from the last item in the matrix (-1 returns the last item, -2 the penultimate item ...). If the index does not exist, it returns undefined.
 
 
+
+### replace
+
+Method that replaces all occurrences of one value with another within the array. The returned value is the new array.
+
+```js
+replace(item, value)
+```
+
+#### Arguments
+
+`item`: Value to be replaced.
+
+`value`: New item value.
+
+
+### sort
+
+The method returns the array in ascending order, obeying the following sequence of data types: null values, numbers, time, date, text and other information. It does not change the object's array.
+
+```js
+unique(unique)
+```
+
+#### Arguments
+
+`unique`: (optional) if the value is `true`, the [`unique`](#unique) method is executed.
+
+
+### toggle
+
+Method that removes an item from the array, if the value exists, or adds an item if it does not exist (see the [add](#add) and [del](#del) methods). The returned value is the new array.
+
+```js
+toggle(items...)
+```
+
+### Arguments
+
+`items`: The method has a variable number of arguments like the [add](#add) and [del](#del) methods.
+
+
+### unique
+
+The method returns an array with no repeated items. Do not change the object's array.
+
+```js
+unique(sort)
+```
+
+#### Arguments
+
+`sort`: (optional) if the value is `true`, the [`sort`](#sort) method is executed.
+
+
+### toString
+
+The method returns the value of the array in JSON format.
+
+```js
+toString()
+```
+
+### valueOf
+
+The method returns the object's array.
+
+```js
+unique(sort)
+```
