@@ -2,7 +2,7 @@
 
 This object is returned in cases where the value of the `input` argument corresponds to a date. The `type` attribute returns "date".
 
-The time zone effects are disregarded and the "input" argument format can have the following formats:
+The time zone effects are disregarded and the value od the `input` argument take the following forms:
     
 - "YYYY-MM-DD"
 - "MM/DD/YYYY"
@@ -11,7 +11,9 @@ The time zone effects are disregarded and the "input" argument format can have t
 - JavaScript Date Object
 
 _YYYY_: Four-digit year (integer from 0001 to 9999).
+
 _MM_: Month with two digits (integer from 01 to 12).
+
 _DD_: Day with two digits (integer from 01 to 31). 
 
 The special string "%today" specifies the current date. The textual representation of the date must be a valid date, otherwise it will not be treated as a date and a different object will be returned.
