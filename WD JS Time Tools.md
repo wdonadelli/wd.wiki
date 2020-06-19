@@ -33,13 +33,19 @@ This is a attribute that gets the time in 12-hour format.
 
 It is a attribute that that gets/sets the value of the hours (0-24). If you set a value beyond the limits, the time will be adapted.
 
+You can use the shortcut attribute `h`.
+
 ### minute
 
 It is a attribute that that gets/sets the value of the minutes (00-59). If you set a value beyond the limits, the time will be adapted.
 
+You can use the shortcut attribute `m`.
+
 ### second
 
 It is a attribute that that gets/sets the value of the seconds (00-59). If you set a value beyond the limits, the time will be adapted.
+
+You can use the shortcut attribute `s`.
 
 ## Methods
 

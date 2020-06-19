@@ -28,6 +28,8 @@ It is a attribute that gets the number of days remaining for the end of the year
 
 It is a attribute that that gets/sets the value of the day (1-31). If you set a value beyond the limits, the date will be adapted.
 
+You can use the shortcut attribute `d`.
+
 ### days
 
 It is a attribute that gets the value of the day of the year (from 1).
@@ -39,6 +41,8 @@ It is a attribute that informs if it is leap year (true/false).
 ### month
 
 It is a attribute that that gets/sets the value of the month from 1 (january) to 12 (december). If you set a value beyond the limits, the date will be adapted.
+
+You can use the shortcut attribute `m`.
 
 ### week
 
@@ -55,6 +59,8 @@ It is a attribute that gets the number of days in a month.
 ### year
 
 It is a attribute that that gets/sets the value of the year (1-9999). If you set a value beyond the limits, the date will be adapted.
+
+You can use the shortcut attribute `y`.
 
 ## Methods
 
