@@ -147,3 +147,5 @@ Returns the number of days elapsed from 0001-01-01 (day 1) until day 9999-12-31 
 ```js
 valueOf()
 ```
+
+## [Examples](https://wdonadelli.github.io/wd/examples/wd_js_date_tools.html)
