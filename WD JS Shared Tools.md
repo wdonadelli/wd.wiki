@@ -43,16 +43,16 @@ send(action, callback, method, async)
 
 - `closed`: Boolean attribute that informs if the request has already been closed. Being `true` for closed request and `false` for ongoing request.
 - `status`: Attribute that informs the status of the request (string). The following values ​​are possible:
-	* "UNSENT": requisition not started;
-	* "OPENED": requisition initiated;
-	* "HEADERS": header reading performed;
-	* "LOADING": loading response;
-	* "UPLOADING": updating information;
-	* "DONE": successfully completed request;
-	* "NOTFOUND": path/file not found;
-	* "ABORTED": aborted request;
-	* "ERROR": an error occurred in the request; and
-	* "TIMEOUT": request waiting time ended.
+	* "UNSENT" - requisition not started;
+	* "OPENED" - requisition initiated;
+	* "HEADERS" - header reading performed;
+	* "LOADING" - loading response;
+	* "UPLOADING" - updating information;
+	* "DONE" - successfully completed request;
+	* "NOTFOUND" - path/file not found;
+	* "ABORTED" - aborted request;
+	* "ERROR" - an error occurred in the request; and
+	* "TIMEOUT" - request waiting time ended.
 - `time`: numeric attribute that returns the elapsed time of the request in milliseconds.
 - `size`: numeric attribute that informs the total size, in bytes, of the request, if available..
 - `loaded`: numeric attribute that informs the partial size, in bytes, of the request, if available.
