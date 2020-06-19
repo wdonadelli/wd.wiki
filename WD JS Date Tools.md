@@ -10,11 +10,9 @@ The time zone effects are disregarded and the value od the `input` argument take
 - "%today"
 - JavaScript Date Object
 
-_YYYY_: Four-digit year (integer from 0001 to 9999).
-
-_MM_: Month with two digits (integer from 01 to 12).
-
-_DD_: Day with two digits (integer from 01 to 31). 
+- **YYYY** Four-digit year (integer from 0001 to 9999).
+- **MM** Month with two digits (integer from 01 to 12).
+- **DD** Day with two digits (integer from 01 to 31). 
 
 The special string "%today" specifies the current date. The textual representation of the date must be a valid date, otherwise it will not be treated as a date and a different object will be returned.
 
