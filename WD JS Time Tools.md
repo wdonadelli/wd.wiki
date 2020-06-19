@@ -11,13 +11,15 @@ The time zone effects are disregarded and the value od the `input` argument take
 - "H12:MM PM" **
 - "%now"
 
-<small>* case insensitive</small><br>
-<small>** case insensitive and with optional white space</small>
+<small>* _case insensitive_</small><br>
+<small>** _case insensitive and with optional white space_</small>
 
-- **H** Hour with one or two digits (integer from 0 to 24).
-- **MM** Minutes with two digits (integer from 00 to 59).
-- **SS** Seconds with two digits (integer from 00 to 59).
-- **H12** 12h clock (integer from 1 to 12). 
+#### Nomenclature
+
+- **H** - Hour with one or two digits (integer from 0 to 24).
+- **MM** - Minutes with two digits (integer from 00 to 59).
+- **SS** - Seconds with two digits (integer from 00 to 59).
+- **H12** - 12h clock (integer from 1 to 12). 
 
 The special string "%now" specifies the current time. The textual representation of the date must be a valid time, otherwise it will not be treated as a time and a different object will be returned.
 

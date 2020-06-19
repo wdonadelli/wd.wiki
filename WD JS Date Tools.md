@@ -10,9 +10,11 @@ The time zone effects are disregarded and the value od the `input` argument take
 - "%today"
 - JavaScript Date Object
 
-- **YYYY** Four-digit year (integer from 0001 to 9999).
-- **MM** Month with two digits (integer from 01 to 12).
-- **DD** Day with two digits (integer from 01 to 31). 
+#### Nomenclature
+
+- **YYYY** - Four-digit year (integer from 0001 to 9999).
+- **MM** - Month with two digits (integer from 01 to 12).
+- **DD** - Day with two digits (integer from 01 to 31). 
 
 The special string "%today" specifies the current date. The textual representation of the date must be a valid date, otherwise it will not be treated as a date and a different object will be returned.
 
@@ -53,9 +55,6 @@ It is a attribute that gets the number of days in a month.
 ### year
 
 It is a attribute that that gets/sets the value of the year (1-9999). If you set a value beyond the limits, the date will be adapted.
-
-
-
 
 ## Methods
 
