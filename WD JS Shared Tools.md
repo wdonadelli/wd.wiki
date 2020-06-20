@@ -65,7 +65,7 @@ send(action, callback, method, async)
 
 `method`: (optional) Defines the type of request to be made as a string ("POST", "GET" ...), the default value is "GET".
 
-`async`: (optional) Boolean value that defines whether the request will be asynchronous (default) or synchronous. For synchronous requests, the value must be `false`.
+`async`: (optional) Boolean value that defines whether the request will be asynchronous (default) or synchronous. For synchronous requests, the value must be `true`.
 
 The information to be sent depends on the content of the `input` attribute of the `wd` function:
 - If the data type is "text", this is the content to be sent. The format should be "field1=value1&field2=value2...".

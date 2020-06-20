@@ -1,6 +1,6 @@
 # WD JS Time Tools
 
-This object is returned in cases where the value of the `input` argument corresponds to a time. The `type` attribute returns "time".
+This object is returned in cases where the value of the `input` argument corresponds to a time value. The `type` attribute returns "time".
 
 The time zone effects are disregarded and the value od the `input` argument take the following forms:
 

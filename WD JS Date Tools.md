@@ -1,6 +1,6 @@
 # WD JS Date Tools
 
-This object is returned in cases where the value of the `input` argument corresponds to a date. The `type` attribute returns "date".
+This object is returned in cases where the value of the `input` argument corresponds to a date value. The `type` attribute returns "date".
 
 The time zone effects are disregarded and the value od the `input` argument take the following forms:
     
