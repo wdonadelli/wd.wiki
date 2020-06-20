@@ -117,3 +117,19 @@ wd("target.php?${input, textarea}").request(callback, time).get();
 **Note¹**: see [`path`](#path) attribute.
 
 **Note²**: it is suggested to use the [`send`](wd-js-shared-tools#send) method.
+
+### toString
+
+The method returns the default value of the browser.
+
+```js
+toString()
+```
+
+### valueOf
+
+The method returns the default value of the browser.
+
+```js
+valueOf()
+```
