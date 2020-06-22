@@ -2,7 +2,7 @@
 
 This object is returned in cases where the value of the `input` argument corresponds to a text value. The `type` attribute returns "text".
 
-To be considered as text type, the input value must be a String that does not meet the criteria for defining date, time, number or null (empty String).
+To be considered as text type, the input value must be a String that does not meet the criteria for defining date, time, number or null (A String without a printable character is considered a null value).
 
 ## Attributes
 
@@ -56,7 +56,7 @@ force(attr...)
 
 ### message
 
-The method displays a message box with the content of the "input" argument. It only works after the page loads and accepts HTML characters.
+The method displays a message box with the content of the "input" argument. It only works after the page loads and accepts HTML characters. The message is open for 6.5 seconds, to close it manually just click on the box.
 
 ```js
 message(type)
@@ -69,12 +69,12 @@ message(type)
 It is a method that replaces occurrences in the text with new information. **All** identical elements located in the text will be replaced and the new content will be returned.
 
 ```js
-replace(old, new, change)
+replace(oldValue, newValue, change)
 ```
 
-`old`: (opcional) value to be replaced, if it is null or undefined it will assume an empty string.
+`oldValue`: (opcional) value to be replaced, if it is null or undefined it will assume an empty string.
 
-`new`: (opcional) substitution value, if it is null or undefined it will assume an empty string.
+`newValue`: (opcional) substitution value, if it is null or undefined it will assume an empty string.
 
 `change`: (opcional) if true, it will also change the content of the object **without changing its type**.
 
@@ -133,3 +133,5 @@ The method returns the default value of the browser.
 ```js
 valueOf()
 ```
+
+## [Examples](https://wdonadelli.github.io/wd/examples/wd_js_text_tools.html)
