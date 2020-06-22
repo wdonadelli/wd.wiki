@@ -25,10 +25,6 @@ It is an attribute that returns "integer" for integers (negative, positive, and 
 
 ## Methods
 
-```js
-coin(currency, locale)
-```
-
 ### coin
 
 It is a method that returns a string with currency formatting, in case the browser contemplates the tool. Otherwise, it returns a String in a generic currency format.
@@ -87,14 +83,6 @@ round(n)
 
 `n`: (optional) It indicates the number of decimal places to be considered in the rounding. If the argument is omitted, the number will be rounded to the integer above.
 
-### valueOf
-
-It is a method that returns the browser default value.
-
-```js
-valueOf()
-```
-
 ### toString
 
 It is a method that returns the number in the form "integer.decimal" and the infinity symbol when entered.
@@ -103,5 +91,12 @@ It is a method that returns the number in the form "integer.decimal" and the inf
 toString()
 ```
 
+### valueOf
+
+It is a method that returns the browser default value.
+
+```js
+valueOf()
+```
 
 ## [Examples](https://wdonadelli.github.io/wd/examples/wd_js_number_tools.html)
