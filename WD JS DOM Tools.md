@@ -42,11 +42,11 @@ var myObject2 = wd$("input");
 
 ## Attributes
 
-### form
+### <u>f</u>orm
 
 It is an attribute that captures the values ​​of the form fields and serializes them, as long as it contains the name attribute, returning a string in the format "key1=value1&key2=value2 ..." (GET request method).
 
-### Form
+### <u>F</u>orm
 
 It is an attribute that captures the values ​​of the form fields and serializes them, as long as it contains the name attribute, returning a FormData object (GET/POST request method).
 
