@@ -44,11 +44,11 @@ var myObject2 = wd$("input");
 
 ### <u>f</u>orm
 
-It is an attribute that captures the values ​​of the form fields and serializes them, as long as it contains the name attribute, returning a string in the format "key1=value1&key2=value2 ..." (GET request method).
+It is an attribute that captures the values ​​of the form fields and serializes them, as long as it contains the name attribute, returning a string in the format `"key1=value1&key2=value2 ..."`.
 
 ### <u>F</u>orm
 
-It is an attribute that captures the values ​​of the form fields and serializes them, as long as it contains the name attribute, returning a FormData object (GET/POST request method).
+It is an attribute that captures the values ​​of the form fields and serializes them, as long as it contains the name attribute, returning a FormData object.
 
 ### items
 
@@ -83,7 +83,7 @@ action()
 
 ### getStyle
 
-It is a method that returns the computed style of the element. The css argument is the name of the style attribute to search. The function return is an array whose items correspond to the values ​​of the attribute indicated in the argument for each element.
+It is a method that returns the computed style of the element.
 
 ```js
 getStyle(css)
@@ -93,9 +93,17 @@ getStyle(css)
 
 ### handler
 
-```js
+It is a method that sets triggers for events to elements defined in the input. **Returns the object itself**.
 
+```js
+handler(input, remove)
 ```
+
+`input`: It is the object that indicates the events (keys) and respective triggers/methods (values). Event names are not case sensitive and may or may not be prefixed with "on". If there is more than one method to be set on the trigger, then the methods must be entered in arrays.
+
+`remove`: If true, the methods entered will be removed from the events.
+
+**Note**: there was a change in behavior in the method compared to the original version.
 
 ### item
 
@@ -109,9 +117,13 @@ item(index)
 
 ### load
 
-```js
+It is a method that loads HTML text content into the element similar to the innerHTML attribute. **Returns the object itself**.
 
+```js
+load(html)
 ```
+
+`html`: (optional) It's HTML content.
 
 ### page
 
@@ -121,9 +133,13 @@ item(index)
 
 ### repeat
 
-```js
+It is a method that clones the children of an HTML element from an **array of objects** whose keys indicate the reference and the respective value, the information to be replaced. Cloning will be performed if "model child elements" are defined. The number of clones will be equal to the number of items in the matrix and the reference in the child elements must be enclosed in double keys as follows: `{{key}}`. **Returns the object itself**.
 
+```js
+repeat(array)
 ```
+
+`array`: (optional) It is the array of objects.
 
 ### run
 
