@@ -8,7 +8,7 @@ In the case of String, to be considered a number, its content must be in numeric
 
 ### mask
 
-It is a method that returns the value of the string by applying mask from a regular expression.
+It is a method that returns the value of the string by applying mask from a regular expression. If the expression does not match the text, the method will return `false`.
 
 ```js
 mask(value)
@@ -28,7 +28,6 @@ var re = /^([0-9]|[0-1][0-9]|2[0-4])\:([0-5][0-9])$/
 wd(re).mask(1023);
 /* The above expression will return "10:23" */
 ```
-
 
 ### toString
 
