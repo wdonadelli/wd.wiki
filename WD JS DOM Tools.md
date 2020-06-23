@@ -31,7 +31,7 @@ The `css` argument must be a CSS selector and the `root` argument (optional) mus
 
 the two procedures below produce the same effect:
 
-```
+```js
 /* First procedure: */
 var query = document.querySelectorAll("input");
 var myObject1 = wd(query);
