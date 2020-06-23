@@ -27,7 +27,7 @@ mask(value)
 var re = /^([0-9]|[0-1][0-9]|2[0-4])\:([0-5][0-9])$/
 wd(re).mask(1023);
 /* The above expression will return "10:23" */
-*/
+```
 
 
 ### toString
