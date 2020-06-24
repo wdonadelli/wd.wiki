@@ -65,18 +65,18 @@ action(act)
 
 `act`: It is a string that represents the behavior to be applied to the element, as shown below:
 
-- open: If the element contains the open attribute, it will be set to true. Otherwise, the wd-open class will be added to the element becoming dependent on the style sheet.
-- close: If the element contains the open attribute, it will be set to false. Otherwise, the wd-open class, if any, will be removed from the element.
-- toggle-open: Toggles between "open" and "close".
-- tab: Displays only the element informed, your brothers will be hidden.
-- del: Removes the element from DOM.
-- show: Shows the element.
-- hide: Hides the element.
-- toggle-show: Toggles between "show" and "hide".
-- check: Check input elements of type radio or checkbox.
-- uncheck: Uncheck input elements of type radio or checkbox.
-- toggle-check: Toggles the check of the input elements of the type radio or checkbox.
-- clean: Clears the content of the element. 
+- _open_: If the element contains the open attribute, it will be set to true. Otherwise, the wd-open class will be added to the element becoming dependent on the style sheet.
+- _close_: If the element contains the open attribute, it will be set to false. Otherwise, the wd-open class, if any, will be removed from the element.
+- _toggle-open_: Toggles between "open" and "close".
+- _tab_: Displays only the element informed, your brothers will be hidden.
+- _del_: Removes the element from DOM.
+- _show_: Shows the element.
+- _hide_: Hides the element.
+- _toggle-show_: Toggles between "show" and "hide".
+- _check_: Check input elements of type radio or checkbox.
+- _uncheck_: Uncheck input elements of type radio or checkbox.
+- _toggle-check_: Toggles the check of the input elements of the type radio or checkbox.
+- _clean_: Clears the content of the element. 
 
 ### class
 
