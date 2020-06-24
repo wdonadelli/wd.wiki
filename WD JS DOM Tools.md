@@ -12,7 +12,6 @@ The following primitive values ​​define the object:
 - HTMLAllCollection
 - HTMLFormControlsCollection
 
-
 #### self-return
 
 Some methods of the object return themselves, so you can apply them in sequence.
@@ -58,32 +57,64 @@ It is an attributes that returns the number of elements contained in the set.
 
 ### action
 
+It is a method that defines actions for the element. **Returns the object itself**.
 
 ```js
-action()
+action(act)
 ```
+
+`act`: It is a string that represents the behavior to be applied to the element, as shown below:
+
+- open: If the element contains the open attribute, it will be set to true. Otherwise, the wd-open class will be added to the element becoming dependent on the style sheet.
+- close: If the element contains the open attribute, it will be set to false. Otherwise, the wd-open class, if any, will be removed from the element.
+- toggle-open: Toggles between "open" and "close".
+- tab: Displays only the element informed, your brothers will be hidden.
+- del: Removes the element from DOM.
+- show: Shows the element.
+- hide: Hides the element.
+- toggle-show: Toggles between "show" and "hide".
+- check: Check input elements of type radio or checkbox.
+- uncheck: Uncheck input elements of type radio or checkbox.
+- toggle-check: Toggles the check of the input elements of the type radio or checkbox.
+- clean: Clears the content of the element. 
 
 ### class
 
-```js
+It is a method that manipulates the `class` attribute. **Returns the object itself**.
 
+```js
+class(list)
 ```
+
+`list`: It is an object that accepts three keys: "add", "del" and "toggle", executed in this order. The key values ​​are strings that represent the value to be added, removed, or toggled, respectively. If there are more than one attribute to set, the values ​​must be separated by white space. If the value is null the value of the class attribute will be empty.
 
 ### data
 
-```js
+It is a method that that manipulates the data attribute. **Returns the object itself**.
 
+```js
+data(list)
 ```
+
+`list`: It is an object whose keys and values ​​represent the names of the attributes and their values, respectively. Composite attributes can be represented by dashes or camelCase. If the key's value is null, the attribute's value is removed from the element and if the argument is null, all keys in the "dataset" attribute are cleared.
 
 ### filter
 
-```js
+It is a method that that displays only child elements that display the textual content entered in the argument. **Returns the object itself**.
 
+```js
+filter(text, min, show)
 ```
+
+`text`: It is the text to be located in the element.
+
+`min`: (optional) It is the minimum number of characters for the method to be executed. The default value is zero.
+
+`show`: (optional) It is a Boolean value and defines whether the elements to be found will be displayed as long as the minimum number of characters is not reached. The default value is true.
 
 ### getStyle
 
-It is a method that returns the computed style of the element.
+It is a method that returns an array with the style of the component elements of the object. To know the requested style of a certain element, it is necessary to reference it by the array index.
 
 ```js
 getStyle(css)
@@ -101,7 +132,7 @@ handler(input, remove)
 
 `input`: It is the object that indicates the events (keys) and respective triggers/methods (values). Event names are not case sensitive and may or may not be prefixed with "on". If there is more than one method to be set on the trigger, then the methods must be entered in arrays.
 
-`remove`: If true, the methods entered will be removed from the events.
+`remove`: (optional) If true, the methods entered will be removed from the events.
 
 **Note**: there was a change in behavior in the method compared to the original version.
 
@@ -127,9 +158,15 @@ load(html)
 
 ### page
 
-```js
+It is a method that divides the child elements into defined quantity groups and display a given group, leaving the others inhibited.  **Returns the object itself**.
 
+```js
+page(page, size)
 ```
+
+`page`: It is a integer that indicates the group to be displayed. Zero indicates the first group, 1 the second group, -1 the last group, -2 the penultimate group, and so on. If the reported value exceeds the number of groups, the threshold group is displayed, that is, the first or last group, as the case may be.
+
+`size`: It is Integer that indicates the size of each group. If the number is greater than zero and less than or equal to one, the size of the group will be defined by percentage.
 
 ### repeat
 
@@ -143,24 +180,35 @@ repeat(array)
 
 ### run
 
-```js
+It is a method that runs through all the elements of the object and executes a specified script. **Returns the object itself**.
 
+```js
+run(method)
 ```
+
+`method`: The argument is the function to be performed for each element of the object. The function accepts an argument that will reference the elements individually.
 
 ### sort
 
-```js
+It is a method that sorts the child elements in ascending or descending order. **Returns the object itself**.
 
+```js
+sort(order, col)
 ```
+
+`order`: (optional) It is the number that indicates the order. If less than zero, decreasing, otherwise increasing. The default value is 1.
+
+`col`: (optional) It is a positive integer indicating the column to use as a reference to define the sort order. If the child elements to be sorted also have children (columns), you can use these elements as a parameter for sorting (for example, td elements, children of tr, from a table). The value starts at zero (first child) and cannot be greater than the number of children of the element to be sorted.
 
 ### style
 
-```js
+It is a method that manipulates the style attribute. **Returns the object itself**.
 
+```js
+style(list)
 ```
 
-
-
+`list`: It is an object whose keys and values ​​represent, respectively, CSS attributes and values. Keys can be in CSS or camelCase style. If the value is null the value of the style attribute will be empty. If the attribute does not exist, it can be ignored.
 
 ### toString
 
