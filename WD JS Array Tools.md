@@ -1,4 +1,4 @@
-# WD JS Shared Tools
+# WD JS Array Tools
 
 This object is returned in cases where the value of the `input` argument corresponds to an array. The `type` attribute returns "array".
 
@@ -10,8 +10,6 @@ There is no reference to the original array, that is, the object will create a c
 ### items
 
 Attribute that returns the length of the array.
-
-
 
 ## Methods
 

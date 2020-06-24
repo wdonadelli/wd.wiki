@@ -47,7 +47,7 @@ It is an attribute that captures the values ​​of the form fields and seriali
 
 ### <u>F</u>orm
 
-It is an attribute that captures the values ​​of the form fields and serializes them, as long as it contains the name attribute, returning a FormData object.
+It is an attribute that captures the values ​​of the form fields and serializes them, as long as it contains the name attribute, returning a FormData object. If the browser does not include the FormData object, the [`form`](#form) attribute will be returned.
 
 ### items
 
