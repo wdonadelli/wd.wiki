@@ -67,7 +67,7 @@ Method that returns the value of a specific index in the array.
 item(index)
 ```
 
-`index`: Index of the matrix to be returned. When the argument is not an integer, only the entire part will be considered. When the number is negative, the search is returned from the last item in the matrix (-1 returns the last item, -2 the penultimate item ...). If the index does not exist, it returns undefined.
+`index`: (optional) Index of the array to be returned. When the argument is not an integer, only the entire part will be considered. When the number is negative, the search is returned from the last item in the array (-1 returns the last item, -2 the penultimate item ...). If the index does not exist, it returns undefined. The default value is zero.
 
 
 

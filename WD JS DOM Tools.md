@@ -144,7 +144,7 @@ It is a method that returns the element contained in the element set from its nu
 item(index)
 ```
 
-`index`: (optional) It is a argument that indicates the element to return. If the number is less than zero, returns the element from the last element (-1 returns the last, -2 the second to last, and so on). If the value is not numeric, returns an array with all elements.
+`index`: (optional) It is a argument that indicates the element to return. The elements are organized as a list, each index in the list has a respective element. The operation of the method is similar to the method of the same name as the [WD JS Array Tools](wd-js-array-tools#item). The default value is zero.
 
 ### load
 
