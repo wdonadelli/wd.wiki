@@ -15,7 +15,7 @@ The purpose of the tribute is to load an external page.
 
 ## Target
 
-The element that contains it.
+Element content.
 
 ## Configuration
 
