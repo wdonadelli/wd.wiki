@@ -19,7 +19,7 @@ The purpose of the tribute is to load an external page.
 
 ## Attribute
 
-```html
+```
 wd-data-load="action{value}"
 ```
 
