@@ -86,3 +86,28 @@ Some attributes require that a specific group of elements be specified, the targ
 data-wd-tool="action{value}${css selectors}"
 ```
 
+## Sensitivity
+
+The tools are executed when certain events occur, as shown below.
+
+### Loading page
+
+Event linked to page loading.
+
+### Loading procedures
+
+Event linked to external data loading procedures.
+
+### Attribute change
+
+Event linked to changing the attribute value using the [data](WD-JS-DOM-Tools#data) method.
+
+
+
+
+
+
+
+
+
+
