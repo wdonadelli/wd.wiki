@@ -9,9 +9,9 @@ The purpose of the tribute is to clone the child elements from a list of objects
 
 ## Sensitivity
 
+- [Attribute change](WD-Attributes-Tools#attribute-change)
 - [Loading page](WD-Attributes-Tools#loading-page)
 - [Loading procedures](WD-Attributes-Tools#loading-procedures)
-- [Attribute change](WD-Attributes-Tools#attribute-change)
 
 ## Target
 
