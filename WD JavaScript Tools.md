@@ -13,7 +13,7 @@ The returned object has seven specific categories and a generic category whose a
 - [WD JS Shared Tools](WD-JS-Shared-Tools)
 - [WD JS Array Tools](WD-JS-Array-Tools)
 - [WD JS Date Tools](WD-JS-Date-Tools)
-- [WD JS HTML Tools](WD-JS-HTML-Tools)
+- [WD JS DOM Tools](WD-JS-DOM-Tools)
 - [WD JS Number Tools](WD-JS-Number-Tools)
 - [WD JS RegExp Tools](WD-JS-RegExp-Tools)
 - [WD JS Text Tools](WD-JS-Text-Tools)
