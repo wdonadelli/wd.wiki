@@ -30,12 +30,14 @@ data-wd-tool="1"
 
 ### Simple Action
 
-Occurs when the attribute's value needs to specify an action whose indication is defined by its name followed by the characters `{}`. The action may or may not require an argument. If required, the information must be inserted between the characters `{value}`. For example:
+Occurs when the attribute's value needs to specify an action whose indication is defined by its name followed by the characters `{}`. For example:
 
 ```html
 data-wd-tool="action{}"
 ```
-or
+### Simple Action with Argument
+
+It occurs when the action may require additional information, similar to a function argument. If necessary, information should be inserted between the characters `{value}`. For example:
 
 ```html
 data-wd-tool="action{value}"
@@ -57,7 +59,7 @@ Occurs when the attribute value can contain multiple groups of actions. The grou
 data-wd-tool="actionº{valueº}action¹{value¹}&actionº{value²}action¹{value³}..."
 ```
 
-### Action $
+### The Action $
 
 Some attributes require that a specific group of elements be specified, the targets of the action. This type of information is defined by the action `${}` whose value must be in the form of CSS selectors. For example:
 
