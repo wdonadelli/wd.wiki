@@ -11,11 +11,13 @@ The purpose of the tribute is to load an external page.
 
 - loading page
 - loading procedures
-- attribute change with the [data](WD-JS-DOM-Tools#data) method
+- attribute change ([data](WD-JS-DOM-Tools#data))
 
 ## Configuration
 
 - Simple Action with Argument
+
+## Attribute
 
 ```html
 wd-data-load="action{value}"
