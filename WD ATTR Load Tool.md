@@ -19,17 +19,13 @@ The purpose of the tribute is to load an external page.
 
 ## Attribute
 
-```
+```html
 wd-data-load="action{value}"
 ```
 
-### action
+`action`: Request method:
 
-Request method:
+- get
+- post
 
-- `get`
-- `post`
-
-### value
-
-External page path.
+`value`: External page path.
