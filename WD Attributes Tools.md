@@ -1,59 +1,66 @@
+# WD Attributes Tools
 
-WD Attributes Tools
+The **WD Attributes Tools** consists of a JavaScript library that incorporates in the HTML code some tools of the ["WD JS DOM Tools"](WD-JS-DOM-Tools) object through attributes informed in the body of the elements.
 
-The WD Attributes Tools consists of a JavaScript library that automates some methods of the WD JavaScript Tools HTML object as attributes to be inserted into HTML elements.
+The tool gives HTML more power by enabling dynamism in the code itself, reducing the demand for scripts.
 
-The tool gives HTML more power by integrating javascript methods into the code itself, reducing the demand for scripts.
-Attribute
+## Attribute
 
-The tool uses the HTML attribute data to define which action will be implemented. The attribute structure has the prefix "data-wd-" followed by the tool name as follows:
+To incorporate the methods in the code, the generic attribute `data` is used. The attribute structure has the prefix `data-wd-` followed by the name of the tool:
 
-data-wd-toolName="value"
+```html
+data-wd-tool="configuration"
+```
 
-The toolName represents the name of the tool to be implemented in the element having the following possibilities:
+Where `tool` represents the name of the tool and `configuration` the way to configure its behavior.
 
-    action
-    click
-    data
-    device
-    filter
-    load
-    mask
-    page
-    repeat
-    request
-    sort
-    sort-col
+Each attribute is sensitive to one or more events and can affect the element itself that contains it or influence the behavior of other elements .
 
-Each attribute is sensitive to a specific event whose possibilities depend on the attribute. The target element of the engine also depends on the attribute. See menu for details.
-Value
+## Configuration
 
-The value of the attributes depends on the tool used and can be in the following ways:
-Primitive value
+The way to set the attribute depends on the specified tool, and can be in the following ways:
 
-These are simple textual values ​​that can represent a numeral, a name, or code:
+### Simple Value
 
+Occurs when the attribute's value is straightforward, without specific settings, the value is represented by its content. For example:
+
+```html
 data-wd-tool="1"
+```
 
-Action and argument
+### Simple Action
 
-The attribute may require the indication of a subaction that may or may not require an argument. The subaction will be represented by its name followed by the characters {}. If this subaction requires argument, this value must be entered between the characters {}. The subaction can be single or multiple:
+Occurs when the attribute's value needs to specify an action whose indication is defined by its name followed by the characters `{}`. The action may or may not require an argument. If required, the information must be inserted between the characters `{value}`. For example:
 
-data-wd-tool="subaction{argument}"
-data-wd-tool="subaction1{argument1}subaction2{argument2}"
+```html
+data-wd-tool="action{}"
+```
+or
 
-Actions and targets
+```html
+data-wd-tool="action{value}"
+```
 
-The attribute may require that a target be set for the engine. The target will be represented by CSS selector and will be defined in the subargument argument $.
+### Multiple Actions
 
-data-wd-tool="${div, .class1, #id2}"
-data-wd-tool="subaction{argument}${div, .class1, #id2}"
-data-wd-tool="subaction1{argument1}subaction2{argument2}${div, .class1, #id2}"
+Occurs when the attribute's value can specify more than one action. For example:
 
-Groupings
+```html
+data-wd-tool="actionº{valueº}action¹{value¹}..."
+```
 
-The attribute may allow different subactions to be applied to different targets. For this situation, you will need to group the subactions with their targets. The separation of the groups will be made by the character &:
+### Multiple Configurations
 
-data-wd-tool="subaction1{argument1}${div, .class1, #id1}&subaction2{argument2}${.class2, #id1}"
+Occurs when the attribute value can contain multiple groups of actions. The groups of actions must be separated by the **&** character. For example:
 
+```html
+data-wd-tool="actionº{valueº}action¹{value¹}&actionº{value²}action¹{value³}..."
+```
 
+### Action $
+
+Some attributes require that a specific group of elements be specified, the targets of the action. This type of information is defined by the action `${}` whose value must be in the form of CSS selectors. For example:
+
+```html
+data-wd-tool="action{value}${css selectors}"
+```
