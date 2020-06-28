@@ -1,8 +1,27 @@
 # WD Attributes Tools
 
-The **WD Attributes Tools** consists of a JavaScript library that incorporates in the HTML code some tools of the ["WD JS DOM Tools"](WD-JS-DOM-Tools) object through attributes informed in the body of the elements.
+The **WD Attributes Tools** consists of a JavaScript library that incorporates in the HTML code some tools of the [WD JS DOM Tools](WD-JS-DOM-Tools) object through attributes informed in the body of the elements.
 
 The tool gives HTML more power by enabling dynamism in the code itself, reducing the demand for scripts.
+
+The following attributes are defined:
+
+- [WD ATTR Action Tool](WD ATTR Action Tool)
+- [WD ATTR Click Tool](WD ATTR Click Tool)
+- [WD ATTR Config Tool](WD ATTR Config Tool)
+- [WD ATTR Data Tool](WD ATTR Data Tool)
+- [WD ATTR Device Tool](WD ATTR Device Tool)
+- [WD ATTR File Tool](WD ATTR File Tool)
+- [WD ATTR Filter Tool](WD ATTR Filter Tool)
+- [WD ATTR Load Tool](WD ATTR Load Tool)
+- [WD ATTR Mask Tool](WD ATTR Mask Tool)
+- [WD ATTR Page Tool](WD ATTR Page Tool)
+- [WD ATTR Repeat Tool](WD ATTR Repeat Tool)
+- [WD ATTR Request Tool](WD ATTR Request Tool)
+- [WD ATTR Send Tool](WD ATTR Send Tool)
+- [WD ATTR Sort Tool](WD ATTR Sort Tool)
+- [WD ATTR Sort Column Tool](WD ATTR Sort Column Tool)
+
 
 ## Attribute
 
@@ -66,3 +85,4 @@ Some attributes require that a specific group of elements be specified, the targ
 ```html
 data-wd-tool="action{value}${css selectors}"
 ```
+
