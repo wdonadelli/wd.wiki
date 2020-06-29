@@ -1,6 +1,6 @@
 # WD ATTR Load Tool
 
-The purpose of the tribute is to load an external page.
+The purpose of the attribute is to load an external page.
 
 ## Linked Methods
 
@@ -24,7 +24,7 @@ Element content.
 ## Attribute
 
 ```html
-wd-data-load="action{value}"
+data-wd-load="action{value}"
 ```
 
 `action`: Request method:

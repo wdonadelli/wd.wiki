@@ -94,6 +94,10 @@ The tools are executed when certain events occur, as shown below.
 
 Event linked to changing the attribute value using the [data](WD-JS-DOM-Tools#data) method.
 
+### Click event
+
+Event linked to the click action on the element.
+
 ### Loading page
 
 Event linked to page loading.
@@ -102,13 +106,8 @@ Event linked to page loading.
 
 Event linked to external data loading procedures.
 
+### Screen resizing
 
-
-
-
-
-
-
-
+Event linked to the resizing of the screen.
 
 

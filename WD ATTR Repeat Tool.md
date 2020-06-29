@@ -24,7 +24,7 @@ Children of the element.
 ## Attribute
 
 ```html
-wd-data-repeat="action{value}"
+data-wd-repeat="action{value}"
 ```
 
 `action`: Request method:
