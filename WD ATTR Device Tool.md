@@ -4,7 +4,7 @@ The purpose of the tribute is to make the element responsive by defining classes
 
 ## Linked Methods
 
-- [class](WD-JS-Shared-Tools#class)
+- [class](WD-JS-DOM-Tools#class)
 
 ## Sensitivity
 
