@@ -28,7 +28,7 @@ data-wd-data="actionº{valueº}action¹{value¹}${cssº}&..."
 
 `value`: The respective key value of the object defined as the argument of the [data](WD-JS-DOM-Tools#data) method.
 
-`$`: CSS selector that defines the group of elements to be applied to the specified behavior. If undefined, it will be applied to the element itself.
+`$`: CSS selector that defines the group of elements to be applied to the specified behavior. If undefined, it will be applied to the element itself (see [](WD-Attributes-Tools#the-action-)).
 
 
 ## [Examples](https://wdonadelli.github.io/wd/examples/wd_attr_data_tool.html)
