@@ -4,7 +4,7 @@ The purpose of the attribute is to define the value of the `data-` attribute of 
 
 ## Linked Methods
 
-- [data](WD-JS-Shared-Tools#data)
+- [data](WD-JS-DOM-Tools#data)
 
 ## Sensitivity
 
@@ -24,9 +24,9 @@ Elements defined in the attribute.
 data-wd-data="actionº{valueº}action¹{value¹}${cssº}&..."
 ```
 
-`action`: Key name of the object defined as an argument of the [data](WD-JS-Action-Tools#data) method.
+`action`: Key name of the object defined as an argument of the [data](WD-JS-DOM-Tools#data) method.
 
-`value`: The respective key value of the object defined as the argument of the [data](WD-JS-Action-Tools#data) method.
+`value`: The respective key value of the object defined as the argument of the [data](WD-JS-DOM-Tools#data) method.
 
 `$`: CSS selector that defines the group of elements to be applied to the specified behavior. If undefined, it will be applied to the element itself.
 
