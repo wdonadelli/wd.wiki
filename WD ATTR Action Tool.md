@@ -4,7 +4,7 @@ The purpose of the attribute is to define the behavior of a certain group of ele
 
 ## Linked Methods
 
-- [action](WD-JS-Action-Tools#action)
+- [action](WD-JS-DOM-Tools#action)
 
 ## Sensitivity
 
@@ -24,7 +24,7 @@ Elements defined in the attribute.
 data-wd-action="actionº{valueº}action¹{value¹}..."
 ```
 
-`action`: Argument value of the [action](WD-JS-Action-Tools#action) method.
+`action`: Argument value of the [action](WD-JS-DOM-Tools#action) method.
 
 `value`: CSS selector that defines the group of elements to be applied to the specified behavior. If undefined, it will be applied to the element itself.
 
