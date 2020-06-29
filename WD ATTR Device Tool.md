@@ -24,7 +24,7 @@ The element itself.
 ## Attribute
 
 ```html
-data-wd-device="actionº{valueº}action¹{value¹}..."
+data-wd-device="action¹{value¹}action²{value²}..."
 ```
 
 `action`: Screen reference:

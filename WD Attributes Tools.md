@@ -67,7 +67,7 @@ data-wd-tool="action{value}"
 Occurs when the attribute's value can specify more than one action. For example:
 
 ```html
-data-wd-tool="actionº{valueº}action¹{value¹}..."
+data-wd-tool="action¹{value¹}action²{value²}..."
 ```
 
 ### Multiple Configurations
@@ -75,7 +75,7 @@ data-wd-tool="actionº{valueº}action¹{value¹}..."
 Occurs when the attribute value can contain multiple groups of actions. The groups of actions must be separated by the **&** character. For example:
 
 ```html
-data-wd-tool="actionº{valueº}action¹{value¹}&actionº{value²}action¹{value³}..."
+data-wd-tool="action¹{value¹}action²{value²}&action¹{value³}action²{value⁴}..."
 ```
 
 ### The Action $
@@ -110,4 +110,11 @@ Event linked to external data loading procedures.
 
 Event linked to the resizing of the screen.
 
+### Typing action
+
+Event linked to the action of typing in forms.
+
+### Value change
+
+Event linked to change of value in the form element.
 

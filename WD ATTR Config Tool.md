@@ -1,0 +1,43 @@
+# WD ATTR Config Tool
+
+The purpose of the attribute is to define some basic user interface settings.
+
+## Linked Methods
+
+_No associated method._.
+
+## Sensitivity
+
+- [Value change](WD-Attributes-Tools#value-change)
+
+## Target
+
+The `body` element.
+
+## Configuration
+
+- [Multiple Actions](WD-Attributes-Tools#multiple-actions)
+
+## Attribute
+
+```html
+data-wd-send="loading{value¹}bgcolor{value²}color{value³}fileSize{value⁴}fileTotal{value⁵}fileChar{value⁶}fileLen{value⁷}fileType{value⁸}"
+```
+
+`loading`: Defines the phrase during the web request.
+
+`bgcolor`: Defines the color of the window during the web request.
+
+`color`: Defines the font color during the web request.
+
+`fileSize`: Defines the restriction phrase for the individual file size. See [WD ATTR File Tool](WD-ATTR-File-Tool).
+
+`fileTotal`: Defines the total file size restriction phrase. See [WD ATTR File Tool](WD-ATTR-File-Tool).
+
+`fileChar`: Defines the restriction phrase of the characters not allowed in the file name. See [WD ATTR File Tool](WD-ATTR-File-Tool).
+
+`fileLen`: Defines the restriction phrase for the total number of files. See [WD ATTR File Tool](WD-ATTR-File-Tool).
+
+`fileType`: Defines the restriction phrase for the file type. See [WD ATTR File Tool](WD-ATTR-File-Tool).
+
+## [Examples](https://wdonadelli.github.io/wd/examples/wd_attr_config_tool.html)
