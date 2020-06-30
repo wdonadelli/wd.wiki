@@ -24,7 +24,7 @@ Children of the elements defined in the attribute.
 ## Attribute
 
 ```html
-data-wd-load="action{value}${css}&..."
+data-wd-filter="action{value}${css}&..."
 ```
 
 `action`: value linked to the `show` argument of the [filter](WD-JS-DOM-Tools#filter) method:

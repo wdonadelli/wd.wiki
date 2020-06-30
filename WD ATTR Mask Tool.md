@@ -24,7 +24,7 @@ Textual content of the element.
 ## Attribute
 
 ```html
-data-wd-load="value"
+data-wd-mask="value"
 ```
 
 `value`: Regular expression that defines the mask format.

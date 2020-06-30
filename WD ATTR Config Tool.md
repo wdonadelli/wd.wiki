@@ -12,7 +12,7 @@ _No associated method._.
 
 ## Target
 
-The `body` element.
+The `body` element. The attribute must be inserted from the document's body tag.
 
 ## Configuration
 
@@ -21,7 +21,7 @@ The `body` element.
 ## Attribute
 
 ```html
-data-wd-send="loading{value¹}bgcolor{value²}color{value³}fileSize{value⁴}fileTotal{value⁵}fileChar{value⁶}fileLen{value⁷}fileType{value⁸}"
+data-wd-config="loading{value¹}bgcolor{value²}color{value³}fileSize{value⁴}fileTotal{value⁵}fileChar{value⁶}fileLen{value⁷}fileType{value⁸}"
 ```
 
 `loading`: Defines the phrase during the web request.
@@ -39,5 +39,7 @@ data-wd-send="loading{value¹}bgcolor{value²}color{value³}fileSize{value⁴}fi
 `fileLen`: Defines the restriction phrase for the total number of files. See [WD ATTR File Tool](WD-ATTR-File-Tool).
 
 `fileType`: Defines the restriction phrase for the file type. See [WD ATTR File Tool](WD-ATTR-File-Tool).
+
+**All actions are optional.**
 
 ## [Examples](https://wdonadelli.github.io/wd/examples/wd_attr_config_tool.html)

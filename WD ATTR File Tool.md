@@ -6,7 +6,7 @@ If any restrictions are broken, a message will be displayed and the element will
 
 ## Linked Methods
 
-_No associated method._.
+- [message](WD-JS-Text-Tools#message)
 
 ## Sensitivity
 
@@ -14,7 +14,7 @@ _No associated method._.
 
 ## Target
 
-The element itself.
+The element itself. The attribute must be inserted inside the input tag of type file.
 
 ## Configuration
 
@@ -23,7 +23,7 @@ The element itself.
 ## Attribute
 
 ```html
-data-wd-send="size{value¹}type{value²}char{value³}char{value⁴}len{value⁵}total{value⁶}"
+data-wd-file="size{value¹}type{value²}char{value³}len{value⁴}total{value⁵}"
 ```
 
 `size`: Sets the maximum file size individually (in Bytes).

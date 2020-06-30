@@ -23,7 +23,7 @@ Children of the element.
 ## Attribute
 
 ```html
-data-wd-load="size{value¹}page{value²}"
+data-wd-page="size{value¹}page{value²}"
 ```
 
 `value¹`: value linked to the `size` argument of the [page](WD-JS-DOM-Tools#page) method.

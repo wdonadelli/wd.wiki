@@ -23,7 +23,7 @@ The element itself.
 ## Attribute
 
 ```html
-data-wd-send="action{path}method{function}"
+data-wd-request="action{path}method{function}"
 ```
 
 `action`: Request method:
