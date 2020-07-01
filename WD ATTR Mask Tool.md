@@ -27,6 +27,15 @@ Textual content of the element.
 data-wd-mask="value"
 ```
 
-`value`: Regular expression that defines the mask format.
+`value`: Regular expression that defines the mask format or the following shortcuts:
+
+- `YYYYMMDD`: Date in "9999-12-31" format.
+- `MMDDYYYY`: Date in "12/31/9999" format.
+- `DDMMYYYY`: Date in "31.12.9999" format.
+- `HHMMSS`: Time in "24:59:59" format.
+- `HHMM`: Time in "24h59" format.
+- `AMPM`: Time in "12:59am"/"12:59pm" format.
+
+**note**: It is just a mask, the attribute will not check the value.
 
 ## [Examples](https://wdonadelli.github.io/wd/examples/wd_attr_mask_tool.html)
