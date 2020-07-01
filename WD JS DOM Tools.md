@@ -76,6 +76,9 @@ action(act)
 - _check_: Check input elements of type radio or checkbox.
 - _uncheck_: Uncheck input elements of type radio or checkbox.
 - _toggle-check_: Toggles the check of the input elements of the type radio or checkbox.
+- _enable_: Enables the form element.
+- _disable_: Disables the form element.
+- _toggle-enable_: Change the enabling of form elements.
 - _clean_: Clears the content of the element. 
 
 ### class
