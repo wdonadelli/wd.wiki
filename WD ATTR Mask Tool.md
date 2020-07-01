@@ -36,6 +36,6 @@ data-wd-mask="value"
 - `HHMM`: Time in "24h59" format.
 - `AMPM`: Time in "12:59am"/"12:59pm" format.
 
-**note**: It is just a mask, the attribute will not check the value.
+**Note**: It is just a mask, the attribute will not check the value.
 
 ## [Examples](https://wdonadelli.github.io/wd/examples/wd_attr_mask_tool.html)
