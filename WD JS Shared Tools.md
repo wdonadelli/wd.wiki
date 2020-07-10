@@ -69,7 +69,7 @@ send(action, callback, method, async)
 
 The information to be sent depends on the content of the `input` attribute of the `wd` function:
 - If the data type is "text", this is the content to be sent. The format should be "field1=value1&field2=value2...".
-- If the data type is "dom", the information sent will be the information available in the HTML form elements that have the `value` attribute defined.
+- If the data type is "dom", the information sent will be the information available in the HTML form elements that have the `value` attribute defined (see [`form`](WD-JS-DOM-Tools#form) and [`Form`](WD-JS-DOM-Tools#Form)).
 - If the type is "null" or "undefined", no information will be sent to the request, but this will happen.
 - Otherwise, the information sent will be assigned to the key "value" whose value will correspond to the textual content of the information contained in the argument `input` in the format "value=textual content".
 

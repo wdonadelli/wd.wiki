@@ -40,6 +40,6 @@ data-wd-config="loading{value¹}bgcolor{value²}color{value³}fileSize{value⁴}
 
 `fileType`: Defines the restriction phrase for the file type. See [WD ATTR File Tool](WD-ATTR-File-Tool).
 
-**All actions are optional.**
+**Note**: All settings are optional.
 
 ## [Examples](https://wdonadelli.github.io/wd/examples/wd_attr_config_tool.html)

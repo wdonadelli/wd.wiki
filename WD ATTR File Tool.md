@@ -36,4 +36,6 @@ data-wd-file="size{value¹}type{value²}char{value³}len{value⁴}total{value⁵
 
 `total`: Defines the maximum total file size (in Bytes).
 
+**Note**: All settings are optional.
+
 ## [Examples](https://wdonadelli.github.io/wd/examples/wd_attr_file_tool.html)

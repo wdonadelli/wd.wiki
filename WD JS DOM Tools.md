@@ -45,9 +45,17 @@ var myObject2 = wd$("input");
 
 It is an attribute that captures the values ​​of the form fields and serializes them, as long as it contains the name attribute, returning a string in the format `"key1=value1&key2=value2 ..."`.
 
+**Note**: The behavior is slightly different from that applied to a form when submitting it. For the elements `select` and `file` (_input_), when empty, no information is captured. If there is multiple information, the first value will be assigned to its original `name` attribute. For the following information, the values ​​will be assigned to the name followed by an index that represents the sequence of the information:
+
+```js
+name=value01&name_1=value02&value_2=value03...
+```
+
 ### <u>F</u>orm
 
 It is an attribute that captures the values ​​of the form fields and serializes them, as long as it contains the name attribute, returning a FormData object. If the browser does not include the FormData object, the [`form`](#form) attribute will be returned.
+
+**Note**: The [`form`](#form) attribute note applies.
 
 ### items
 
