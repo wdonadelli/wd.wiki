@@ -59,10 +59,13 @@ force(attr...)
 The method displays a message box with the content of the "input" argument. It only works after the page loads and accepts HTML characters. The message is open for 6.5 seconds, to close it manually just click on the box.
 
 ```js
-message(type)
+message(type, time)
 ```
 
 `type`: (opicional) Accepts the values ​​(string) "alert", "info", "ok", "error" and defines the color of the text to be displayed in the message box.
+
+`time`: (opicional) Time, in seconds, of message duration (default 6.5s). If the value is infinite or less than or equal to zero, the message will not close automatically, making it necessary to click on the element.
+
 
 ### replace
 

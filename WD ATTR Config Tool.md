@@ -30,6 +30,8 @@ data-wd-config="loading{value¹}bgcolor{value²}color{value³}fileSize{value⁴}
 
 `color`: Defines the font color during the web request.
 
+`fileTitle`: Sets the title of the message box.. See [WD ATTR File Tool](WD-ATTR-File-Tool).
+
 `fileSize`: Defines the restriction phrase for the individual file size. See [WD ATTR File Tool](WD-ATTR-File-Tool).
 
 `fileTotal`: Defines the total file size restriction phrase. See [WD ATTR File Tool](WD-ATTR-File-Tool).

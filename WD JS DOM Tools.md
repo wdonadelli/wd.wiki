@@ -137,6 +137,8 @@ getStyle(css)
 
 It is a method that sets triggers for events to elements defined in the input. **Returns the object itself**.
 
+**Note**: see [trigger](#trigger) method.
+
 ```js
 handler(input, remove)
 ```
@@ -145,7 +147,7 @@ handler(input, remove)
 
 `remove`: (optional) If true, the methods entered will be removed from the events.
 
-**Note**: there was a change in behavior in the method compared to the original version.
+**Note**: there was a change in behavior in the method compared to the initial version (v2).
 
 ### item
 
@@ -227,6 +229,28 @@ It is a method that returns the browser default value.
 
 ```js
 toString()
+```
+
+### trigger
+
+It is a method that sets triggers for events to elements defined in the input.
+
+```js
+trigger(remove)
+```
+
+`remove`: (optional) If true, the methods entered will be removed from the events.
+
+The method returns an object whose key names (methods) represent the name of the event (without the "on" prefix) to be fired. Each object key requires an argument that corresponds to the function (`callback`) to be performed when triggering the event.
+
+```js
+trigger().event(callback)
+```
+
+When executing a method, the same object with the triggers is returned, allowing the execution of chain methods, as shown below:
+
+```js
+trigger().event¹(callback¹).event²(callback²)...
 ```
 
 ### valueOf
