@@ -18,13 +18,15 @@ Some styles have the suffix `-child` aimed at applying the characteristics of th
 wd-styleName-child
 ```
 
-The attributes were divided into the following characteristics:
+## Categories
 
-- [WD CSS Box](WD-CSS-Box-Style)
-- [WD CSS Color](WD-CSS-Color-Style)
-- [WD CSS Form](WD-CSS-Form-Style)
-- [WD CSS Icon](WD-CSS-Icon-Style)
-- [WD CSS Menu](WD-CSS-Menu-Style)
-- [WD CSS Section](WD-CSS-Section-Style)
-- [WD CSS Text](WD-CSS-Text-Style)
-- [WD CSS Window](WD-CSS-Window-Style)
+The attributes that define the CSS classes have been divided into the following characteristics:
+
+- [WD CSS Box Style](WD-CSS-Box-Style)
+- [WD CSS Color Style](WD-CSS-Color-Style)
+- [WD CSS Form Style](WD-CSS-Form-Style)
+- [WD CSS Icon Style](WD-CSS-Icon-Style)
+- [WD CSS Menu Style](WD-CSS-Menu-Style)
+- [WD CSS Section Style](WD-CSS-Section-Style)
+- [WD CSS Text Style](WD-CSS-Text-Style)
+- [WD CSS Window Style](WD-CSS-Window-Style)
