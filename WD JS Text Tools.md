@@ -103,7 +103,7 @@ request(callback, time).post()
 /* GET */
 request(callback, time).get()
 ```
-Use the expression "$(CSS Selector)" after the question mark ("?") of the path so that the data of the elements of the specified form, by name attribute, are captured automatically, as if the form had been submitted. See WDdom.form for more details.
+Use the expression _$(CSS Selector)_ after the question mark (_?_) of the path so that the data of the elements of the specified form, by name attribute, are captured automatically, as if the form had been submitted. See WDdom.form for more details.
 
 It is possible to capture the values ​​of form fields from the CSS selectors that represent them added after the question mark the following expression:
 
