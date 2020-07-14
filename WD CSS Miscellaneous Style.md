@@ -1,6 +1,7 @@
 # WD CSS Miscellaneous Style
 
 ¹ The suffix `-child` applies.
+
 ² The suffix `-child` does not applies.
 
 - `wd-list`: Preformats a list².

@@ -57,7 +57,7 @@ __Note__: The suffix `-child` does not applies.
 
 - `wd-box-row`: Defines the row that will contain the columns (parent element).
 
-### child element
+### Child Element
 
 - `wd-box-col-01`: Defines a column that will occupy 1 space out of 12 available.
 - `wd-box-col-02`: Defines a column that will occupy 2 spaces out of 12 available.
