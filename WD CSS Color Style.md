@@ -2,7 +2,7 @@
 
 Represents the style's color palette.
 
-__Note__: Todas as classes têm a opção do sufixo `-child`.
+__Note__: All classes have the option of the suffix `-child`.
 
 ## Foreground
 
