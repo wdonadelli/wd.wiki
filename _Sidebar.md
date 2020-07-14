@@ -31,4 +31,13 @@
 
 ### [WD Style Sheet](WD-Style-Sheet)
 
+- [WD CSS Box Style](WD-CSS-Box-Style)
+- [WD CSS Color Style](WD-CSS-Color-Style)
+- [WD CSS Form Style](WD-CSS-Form-Style)
+- [WD CSS Icon Style](WD-CSS-Icon-Style)
+- [WD CSS Menu Style](WD-CSS-Menu-Style)
+- [WD CSS Section Style](WD-CSS-Section-Style)
+- [WD CSS Text Style](WD-CSS-Text-Style)
+- [WD CSS Window Style](WD-CSS-Window-Style)
+
 ### [Examples](https://wdonadelli.github.io/wd/)
