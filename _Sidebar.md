@@ -39,5 +39,6 @@
 - [WD CSS Section Style](WD-CSS-Section-Style)
 - [WD CSS Text Style](WD-CSS-Text-Style)
 - [WD CSS Window Style](WD-CSS-Window-Style)
+- [WD CSS Miscellaneous Style](WD-CSS-Miscellaneous-Style)
 
 ### [Examples](https://wdonadelli.github.io/wd/)
