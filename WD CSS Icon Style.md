@@ -1,4 +1,4 @@
-# WD CSS Color Style
+# WD CSS Icon Style
 
 Defines a pre-positioned icon in the textual content. As they are HTML symbols, the icons may be different in different browsers as well as they may not be properly implemented.
 
