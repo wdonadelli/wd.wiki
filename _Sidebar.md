@@ -36,9 +36,9 @@
 - [WD CSS Form Style](WD-CSS-Form-Style)
 - [WD CSS Icon Style](WD-CSS-Icon-Style)
 - [WD CSS Menu Style](WD-CSS-Menu-Style)
+- [WD CSS Miscellaneous Style](WD-CSS-Miscellaneous-Style)
 - [WD CSS Section Style](WD-CSS-Section-Style)
 - [WD CSS Text Style](WD-CSS-Text-Style)
 - [WD CSS Window Style](WD-CSS-Window-Style)
-- [WD CSS Miscellaneous Style](WD-CSS-Miscellaneous-Style)
 
 ### [Examples](https://wdonadelli.github.io/wd/)
