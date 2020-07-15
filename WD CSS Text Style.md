@@ -31,7 +31,7 @@ __Note__: The suffix `-child` apply.
 
 ## Code
 
-__Note__: The suffix does not `-child` apply.
+__Note__: The suffix `-child` does not apply.
 
 ### Parent Element
 
@@ -80,13 +80,4 @@ __Note__: The suffix `-child` apply.
 - `wd-text-xlarge`: Defines the size of the text in the "xlarge" parameter.
 - `wd-text-xxlarge`: Defines the size of the text in the "xxlarge" parameter.
 
-
-
-
-
-
-
-
-
-
-## [Examples](https://wdonadelli.github.io/wd/examples/wd_css_icon_style.html)
+## [Examples](https://wdonadelli.github.io/wd/examples/wd_css_text_style.html)
