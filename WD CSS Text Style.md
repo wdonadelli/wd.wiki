@@ -35,15 +35,17 @@ __Note__: The suffix `-child` does not apply.
 
 ### Parent Element
 
-- `wd-code`: Defines a block element for defining the code.
+- `wd-code`: Defines an element for defining the code.
+
+__Note__: The `code` tag has identical characteristics.
 
 ### Child Elements
 
 Child elements are HTML tags that will have different formats within the container with the class `wd-code`.
 
 - `cite`: The HTML tag defines formatting for comments.
-- `code`: The HTML tag defines formatting HTML tags.
 - `em`: The HTML tag defines formatting to emphasize reserved words in the code.
+- `kbd`: The HTML tag defines formatting HTML tags.
 - `q`: The HTML tag defines formatting for strings.
 - `samp`: The HTML tag defines formatting for returns.
 - `var`: The HTML tag define formatting for values.
