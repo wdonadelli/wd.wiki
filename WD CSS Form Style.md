@@ -24,13 +24,13 @@ __Note__: The types _radio_ and _checkbox_ must be within a _label_ element. In 
 
 - `wd-input-msg`: Defines the characteristics of a message box for the form element.
 
-__Note__: Elements with warning or help messages must be siblings of the input element, whose class attribute must contain the `wd-input` class, and must be positioned after the reference element.
+__Note__: The message container must be the __next sibling__ of the form element (`wd-input` or `wd-button`)
 
 ### Child Elements
 
 - `wd-input-help`: Defines an auxiliary informational message for the data entry field.
 - `wd-input-warn`: Defines an auxiliary alert message for the data entry field.
 
-__Note__: Alert messages will be displayed when the reference element contains an invalid value. Help messages will be displayed when the reference element has focus. Alert message is preferred over help message.
+__Note__: Alert messages will be displayed when the form element (`wd-input`) contains an __invalid value and is in focus__. Help messages will be displayed when the form element (`wd-input` or `wd-button`) __is in focus__. The alert message overlaps the help message.
 
 ## [Examples](https://wdonadelli.github.io/wd/examples/wd_css_form_style.html)
