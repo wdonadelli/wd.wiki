@@ -5,7 +5,7 @@ Utility styles are those with a more specific configuration and greater power, w
 <!----------------------------------------------------------------------------->
 ## Align
 
-Sets the text alignment. The suffix `[-child](WD-Style-Sheet#inheritances)` applies.
+Sets the text alignment. The suffix [`-child`](WD-Style-Sheet#inheritances) applies.
 
 - `wd-align-left`: left
 - `wd-align-center`: center
@@ -18,7 +18,7 @@ Sets the text alignment. The suffix `[-child](WD-Style-Sheet#inheritances)` appl
 <!----------------------------------------------------------------------------->
 ## Background Color
 
-Sets the background color. The suffix `[-child](WD-Style-Sheet#inheritances)` applies.
+Sets the background color. The suffix [`-child`](WD-Style-Sheet#inheritances) applies.
 
 - `wd-bgcolor-black`: black
 - `wd-bgcolor-white`: white
@@ -35,7 +35,7 @@ Sets the background color. The suffix `[-child](WD-Style-Sheet#inheritances)` ap
 <!----------------------------------------------------------------------------->
 ## Border
 
-Sets the container border. The suffix `[-child](WD-Style-Sheet#inheritances)` applies.
+Sets the container border. The suffix [`-child`](WD-Style-Sheet#inheritances) applies.
 
 ### Quantitative behavior
 
@@ -59,7 +59,7 @@ Sets the container border. The suffix `[-child](WD-Style-Sheet#inheritances)` ap
 <!----------------------------------------------------------------------------->
 ## Color
 
-Sets the font color. The suffix `[-child](WD-Style-Sheet#inheritances)` applies.
+Sets the font color. The suffix [`-child`](WD-Style-Sheet#inheritances) applies.
 
 - `wd-color-black`: black
 - `wd-color-white`: white
@@ -189,7 +189,7 @@ Defines a pre-positioned icon in the textual content. As they are HTML symbols, 
 <!----------------------------------------------------------------------------->
 ## Margin
 
-Sets the container margin. The suffix `[-child](WD-Style-Sheet#inheritances)` applies.
+Sets the container margin. The suffix [`-child`](WD-Style-Sheet#inheritances) applies.
 
 ### Quantitative behavior
 
@@ -213,7 +213,7 @@ Sets the container margin. The suffix `[-child](WD-Style-Sheet#inheritances)` ap
 <!----------------------------------------------------------------------------->
 ## Padding
 
-Sets the container padding. The suffix `[-child](WD-Style-Sheet#inheritances)` applies.
+Sets the container padding. The suffix [`-child`](WD-Style-Sheet#inheritances) applies.
 
 ### Quantitative behavior
 
@@ -252,7 +252,7 @@ Specifies the placement of the child element within the container (parent). Spec
 <!----------------------------------------------------------------------------->
 ## Radius
 
-Sets the container border radius. The suffix `[-child](WD-Style-Sheet#inheritances)` applies.
+Sets the container border radius. The suffix [`-child`](WD-Style-Sheet#inheritances) applies.
 
 - `wd-radius-top`: top border radius (nw and ne)
 - `wd-radius-right`: right border radius (ne and se)
@@ -270,12 +270,12 @@ Sets shadow on the element.
 - `wd-shadow-in`: behavior defined when entering the mouse into the parent container.
 - `wd-shadow-out`: behavior defined when exiting with the mouse from the parent container.
 
-\* The suffix `[-child](WD-Style-Sheet#inheritances)` applies.
+\* The suffix [`-child`](WD-Style-Sheet#inheritances) applies.
 
 <!----------------------------------------------------------------------------->
 ## Size
 
-Sets the font size. The suffix `[-child](WD-Style-Sheet#inheritances)` applies.
+Sets the font size. The suffix [`-child`](WD-Style-Sheet#inheritances) applies.
 
 - `wd-size-xxsmall`: small (level 3)
 - `wd-size-xsmall`: small (level 2)
@@ -290,7 +290,7 @@ Sets the font size. The suffix `[-child](WD-Style-Sheet#inheritances)` applies.
 <!----------------------------------------------------------------------------->
 ## Text Formatting
 
-Styles in order to apply textual formatting, meeting the need to use specific HTML elements. The suffix `[-child](WD-Style-Sheet#inheritances)` applies.
+Styles in order to apply textual formatting, meeting the need to use specific HTML elements. The suffix [`-child`](WD-Style-Sheet#inheritances) applies.
 
 - `wd-b`: bold
 - `wd-u`: italic
@@ -301,7 +301,7 @@ Styles in order to apply textual formatting, meeting the need to use specific HT
 <!----------------------------------------------------------------------------->
 ## Case
 
-Defines about the font (uppercase / lowercase). The suffix `[-child](WD-Style-Sheet#inheritances)` applies.
+Defines about the font (uppercase / lowercase). The suffix [`-child`](WD-Style-Sheet#inheritances) applies.
 
 - `wd-case-upper`: uppercase
 - `wd-case-normal`: Cancels the effects of other
