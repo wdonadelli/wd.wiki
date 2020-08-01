@@ -300,7 +300,7 @@ Specifies the placement of the child element within the container (parent). Spec
 - `wd-place-sw`: southwest
 - `wd-place-w`: west
 - `wd-place-nw`: northwest
-- `wd-place-ctr`: northwest
+- `wd-place-ctr`: center
 
 <!----------------------------------------------------------------------------->
 ## Radius
