@@ -57,6 +57,54 @@ Sets the container border. The suffix [`-child`](WD-Style-Sheet#inheritances) ap
 - ...
 
 <!----------------------------------------------------------------------------->
+## Buddy
+
+Makes the element follow the vertical movement of the page within the boundaries of the parent container. It has low compatibility.
+
+`wd-buddy-top`: stuck at the top
+`wd-buddy-bottom`: stuck at the bottom
+
+<!----------------------------------------------------------------------------->
+## Case
+
+Defines about the font (uppercase / lowercase). The suffix [`-child`](WD-Style-Sheet#inheritances) applies.
+
+- `wd-case-upper`: uppercase
+- `wd-case-normal`: Cancels the effects of other
+- `wd-case-lower`: lowercase
+- `wd-case-title`: the first letter of each word is capitalized
+
+<!----------------------------------------------------------------------------->
+## Cloud
+
+Sets cloud on the element.
+
+- `wd-cloud`: defines behavior*
+- `wd-cloud-enter`: behavior defined when entering the element with the mouse*
+- `wd-cloud-leave`: defined behavior when removing the mouse from the element*
+- `wd-cloud-in`: behavior defined when entering the mouse into the parent container.
+- `wd-cloud-out`: behavior defined when exiting with the mouse from the parent container.
+
+\* The suffix [`-child`](WD-Style-Sheet#inheritances) applies.
+
+## Code
+
+Defines a space for writing computational coding. The highlights of the code are stylized using the HTML elements `cite`,` em`, `kbd`,` q`, `samp` and` var`.
+
+### Parent Element
+
+- `wd-code`: Defines an element for defining the code.
+
+### Child Elements
+
+- `cite`: The HTML tag defines formatting for comments.
+- `em`: The HTML tag defines formatting to emphasize reserved words in the code.
+- `kbd`: The HTML tag defines formatting HTML tags.
+- `q`: The HTML tag defines formatting for strings.
+- `samp`: The HTML tag defines formatting for returns.
+- `var`: The HTML tag define formatting for values.
+
+<!----------------------------------------------------------------------------->
 ## Color
 
 Sets the font color. The suffix [`-child`](WD-Style-Sheet#inheritances) applies.
@@ -72,14 +120,6 @@ Sets the font color. The suffix [`-child`](WD-Style-Sheet#inheritances) applies.
 - `wd-color-brown`: brown
 - `wd-color-pink`: pink
 - `wd-color-purple`: purple
-
-<!----------------------------------------------------------------------------->
-## Buddy
-
-Makes the element follow the vertical movement of the page within the boundaries of the parent container. It has low compatibility.
-
-`wd-buddy-top`: stuck at the top
-`wd-buddy-bottom`: stuck at the bottom
 
 <!----------------------------------------------------------------------------->
 ## Icon
@@ -211,6 +251,19 @@ Sets the container margin. The suffix [`-child`](WD-Style-Sheet#inheritances) ap
 - ...
 
 <!----------------------------------------------------------------------------->
+## Opaque
+
+Sets opacity on the element.
+
+- `wd-opaque`: defines behavior*
+- `wd-opaque-enter`: behavior defined when entering the element with the mouse*
+- `wd-opaque-leave`: defined behavior when removing the mouse from the element*
+- `wd-opaque-in`: behavior defined when entering the mouse into the parent container.
+- `wd-opaque-out`: behavior defined when exiting with the mouse from the parent container.
+
+\* The suffix [`-child`](WD-Style-Sheet#inheritances) applies.
+
+<!----------------------------------------------------------------------------->
 ## Padding
 
 Sets the container padding. The suffix [`-child`](WD-Style-Sheet#inheritances) applies.
@@ -273,6 +326,19 @@ Sets shadow on the element.
 \* The suffix [`-child`](WD-Style-Sheet#inheritances) applies.
 
 <!----------------------------------------------------------------------------->
+## Show/Hide
+
+
+- `wd-show`: leaves the element visible
+- `wd-hide`: leaves the element invisible
+- `wd-overlook`: neglects the element in the HTML document
+- `wd-show-box`: leaves the element visible when the mouse enters the parent element
+- `wd-hide-box`: leaves the element invisible when the mouse enters the parent element
+- `wd-show-print`: leaves the element visible during printing
+- `wd-hide-print`: leaves the element invisible during printing
+- `wd-overlook-print`: neglects the element in the HTML document when printing
+
+<!----------------------------------------------------------------------------->
 ## Size
 
 Sets the font size. The suffix [`-child`](WD-Style-Sheet#inheritances) applies.
@@ -299,11 +365,13 @@ Styles in order to apply textual formatting, meeting the need to use specific HT
 - `wd-mark`: highlighted
 
 <!----------------------------------------------------------------------------->
-## Case
+## Upon
 
-Defines about the font (uppercase / lowercase). The suffix [`-child`](WD-Style-Sheet#inheritances) applies.
+Defines highlighting for the element.
 
-- `wd-case-upper`: uppercase
-- `wd-case-normal`: Cancels the effects of other
-- `wd-case-lower`: lowercase
-- `wd-case-title`: the first letter of each word is capitalized
+- `wd-upon`: defines behavior*
+- `wd-upon-enter`: behavior defined when entering the element with the mouse*
+- `wd-upon-in`: behavior defined when entering the mouse into the parent container.
+- `wd-upon-toggle`: defines the behavior of the element's children alternately.
+
+\* The suffix [`-child`](WD-Style-Sheet#inheritances) applies.
