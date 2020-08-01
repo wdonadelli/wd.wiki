@@ -9,6 +9,7 @@ The purpose of the tribute is to apply a mask to the textual content of the elem
 ## Sensitivity
 
 - [Attribute change](WD-Attributes-Tools#attribute-change)
+- [Input event](WD-Attributes-Tools#input-event)
 - [Loading page](WD-Attributes-Tools#loading-page)
 - [Loading procedures](WD-Attributes-Tools#loading-procedures)
 - [Typing action](WD-Attributes-Tools#typing-action)

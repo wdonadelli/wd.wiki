@@ -14,7 +14,7 @@ The following primitive values ​​define the object:
 
 #### self-return
 
-Some methods of the object return themselves, so you can apply them in sequence.
+Some methods of the object return themselves, so you can apply them in sequence (cascading).
 
 #### querySelectorAll
 
@@ -41,22 +41,6 @@ var myObject2 = wd$("input");
 
 ## Attributes
 
-### <u>f</u>orm
-
-It is an attribute that captures the values ​​of the form fields and serializes them, as long as it contains the name attribute, returning a string in the format `"key1=value1&key2=value2 ..."`.
-
-**Note**: The behavior is slightly different from that applied to a form when submitting it. For the elements `select` and `file` (_input_), when empty, no information is captured. If there is multiple information, the first value will be assigned to its original `name` attribute. For the following information, the values ​​will be assigned to the name followed by an index that represents the sequence of the information:
-
-```js
-name=value01&name_1=value02&value_2=value03...
-```
-
-### <u>F</u>orm
-
-It is an attribute that captures the values ​​of the form fields and serializes them, as long as it contains the name attribute, returning a FormData object. If the browser does not include the FormData object, the [`form`](#form) attribute will be returned.
-
-**Note**: The [`form`](#form) attribute note applies.
-
 ### items
 
 It is an attributes that returns the number of elements contained in the set.
@@ -65,11 +49,13 @@ It is an attributes that returns the number of elements contained in the set.
 
 ### action
 
-It is a method that defines actions for the element. **Returns the object itself**.
+It is a method that defines actions for the element. **[Returns the object itself](#self-return)**.
 
 ```js
 action(act)
 ```
+
+**Note**: To increase compatibility, it is suggested that the name of the HTML element attributes be written in lower case.
 
 `act`: It is a string that represents the behavior to be applied to the element, as shown below:
 
@@ -91,7 +77,7 @@ action(act)
 
 ### class
 
-It is a method that manipulates the `class` attribute. **Returns the object itself**.
+It is a method that manipulates the `class` attribute. **[Returns the object itself](#self-return)**.
 
 ```js
 class(list)
@@ -101,7 +87,7 @@ class(list)
 
 ### data
 
-It is a method that that manipulates the data attribute. **Returns the object itself**.
+It is a method that that manipulates the data attribute. **[Returns the object itself](#self-return)**.
 
 ```js
 data(list)
@@ -111,7 +97,7 @@ data(list)
 
 ### filter
 
-It is a method that that displays only child elements that display the textual content entered in the argument. **Returns the object itself**.
+It is a method that that displays only child elements that display the textual content entered in the argument. **[Returns the object itself](#self-return)**.
 
 ```js
 filter(text, min, show)
@@ -135,19 +121,15 @@ getStyle(css)
 
 ### handler
 
-It is a method that sets triggers for events to elements defined in the input. **Returns the object itself**.
-
-**Note**: see [trigger](#trigger) method.
+It is a method that sets triggers for events to elements defined in the input. **[Returns the object itself](#self-return)**.
 
 ```js
 handler(input, remove)
 ```
 
-`input`: It is the object that indicates the events (keys) and respective triggers/methods (values). Event names are not case sensitive and may or may not be prefixed with "on". If there is more than one method to be set on the trigger, then the methods must be entered in arrays.
+`input`: It is the object that indicates the events (keys) and respective triggers/methods (values). Event names are not case sensitive and may or may not be prefixed with "on". For multiple triggers for the same event, the method must be called again in cascade form.
 
 `remove`: (optional) If true, the methods entered will be removed from the events.
-
-**Note**: there was a change in behavior in the method compared to the initial version (v2).
 
 ### item
 
@@ -161,7 +143,7 @@ item(index)
 
 ### load
 
-It is a method that loads HTML text content into the element similar to the innerHTML attribute. **Returns the object itself**.
+It is a method that loads HTML text content into the element similar to the innerHTML attribute. **[Returns the object itself](#self-return)**.
 
 ```js
 load(html)
@@ -171,7 +153,7 @@ load(html)
 
 ### page
 
-It is a method that divides the child elements into defined quantity groups and display a given group, leaving the others inhibited.  **Returns the object itself**.
+It is a method that divides the child elements into defined quantity groups and display a given group, leaving the others inhibited.  **[Returns the object itself](#self-return)**.
 
 ```js
 page(page, size)
@@ -183,7 +165,7 @@ page(page, size)
 
 ### repeat
 
-It is a method that clones the children of an HTML element from an **array of objects** whose keys indicate the reference and the respective value, the information to be replaced. Cloning will be performed if "model child elements" are defined. The number of clones will be equal to the number of items in the matrix and the reference in the child elements must be enclosed in double keys as follows: `{{key}}`. **Returns the object itself**.
+It is a method that clones the children of an HTML element from an **array of objects** whose keys indicate the reference and the respective value, the information to be replaced. Cloning will be performed if "model child elements" are defined. The number of clones will be equal to the number of items in the matrix and the reference in the child elements must be enclosed in double keys as follows: `{{key}}`. **[Returns the object itself](#self-return)**.
 
 ```js
 repeat(array)
@@ -193,7 +175,7 @@ repeat(array)
 
 ### run
 
-It is a method that runs through all the elements of the object and executes a specified script. **Returns the object itself**.
+It is a method that runs through all the elements of the object and executes a specified script. **[Returns the object itself](#self-return)**.
 
 ```js
 run(method)
@@ -203,7 +185,7 @@ run(method)
 
 ### sort
 
-It is a method that sorts the child elements in ascending or descending order. **Returns the object itself**.
+It is a method that sorts the child elements in ascending or descending order. **[Returns the object itself](#self-return)**.
 
 ```js
 sort(order, col)
@@ -215,7 +197,7 @@ sort(order, col)
 
 ### style
 
-It is a method that manipulates the style attribute. **Returns the object itself**.
+It is a method that manipulates the style attribute. **[Returns the object itself](#self-return)**.
 
 ```js
 style(list)
@@ -229,28 +211,6 @@ It is a method that returns the browser default value.
 
 ```js
 toString()
-```
-
-### trigger
-
-It is a method that sets triggers for events to elements defined in the input.
-
-```js
-trigger(remove)
-```
-
-`remove`: (optional) If true, the methods entered will be removed from the events.
-
-The method returns an object whose key names (methods) represent the name of the event (without the "on" prefix) to be fired. Each object key requires an argument that corresponds to the function (`callback`) to be performed when triggering the event.
-
-```js
-trigger().event(callback)
-```
-
-When executing a method, the same object with the triggers is returned, allowing the execution of chain methods, as shown below:
-
-```js
-trigger().event¹(callback¹).event²(callback²)...
 ```
 
 ### valueOf

@@ -43,16 +43,16 @@ send(action, callback, method, async)
 
 - `closed`: Boolean attribute that informs if the request has already been closed. Being `true` for closed request and `false` for ongoing request.
 - `status`: Attribute that informs the status of the request (string). The following values ​​are possible:
-	* "UNSENT" - requisition not started;
-	* "OPENED" - requisition initiated;
-	* "HEADERS" - header reading performed;
-	* "LOADING" - loading response;
-	* "UPLOADING" - updating information;
-	* "DONE" - successfully completed request;
-	* "NOTFOUND" - path/file not found;
-	* "ABORTED" - aborted request;
-	* "ERROR" - an error occurred in the request; and
-	* "TIMEOUT" - request waiting time ended.
+	* `UNSENT` - requisition not started;
+	* `OPENED` - requisition initiated;
+	* `HEADERS` - header reading performed;
+	* `LOADING` - loading response;
+	* `UPLOADING` - updating information;
+	* `DONE` - successfully completed request;
+	* `NOTFOUND` - path/file not found;
+	* `ABORTED` - aborted request;
+	* `ERROR` - an error occurred in the request; and
+	* `TIMEOUT` - request waiting time ended.
 - `time`: numeric attribute that returns the elapsed time of the request in milliseconds.
 - `size`: numeric attribute that informs the total size, in bytes, of the request, if available..
 - `loaded`: numeric attribute that informs the partial size, in bytes, of the request, if available.
@@ -68,10 +68,28 @@ send(action, callback, method, async)
 `async`: (optional) Boolean value that defines whether the request will be asynchronous (default) or synchronous. For synchronous requests, the value must be `true`.
 
 The information to be sent depends on the content of the `input` attribute of the `wd` function:
-- If the data type is "text", this is the content to be sent. The format should be "field1=value1&field2=value2...".
-- If the data type is "dom", the information sent will be the information available in the HTML form elements that have the `value` attribute defined (see [`form`](WD-JS-DOM-Tools#form) and [`Form`](WD-JS-DOM-Tools#Form)).
+
+#### dom
+
+If the data type is "dom", the information sent will be the information available in the HTML form elements that have the `name` attribute defined.
+
+If the submission method is `GET` (default), the information collected from the form elements will be sent by serialization, similar to `"key1=value1&key2=value2 ..."`.
+
+If the sending method is `POST`, the collection will be stored in an `FormData` object and, if the browser does not include the aforementioned object, the information will be obtained in the same way obtained by the `GET` method.
+
+**Note**: The behavior is slightly different from that applied to a form when submitting it. For the elements `select` and `file` (_input_), when empty, no information is captured. If there is multiple information, the first value will be assigned to its original `name` attribute. For the following information, the values ​​will be assigned to the name followed by an index that represents the sequence of the information:
+
+```js
+name=value01&name_1=value02&value_2=value03...
+```
+
+#### null/undefined
+
 - If the type is "null" or "undefined", no information will be sent to the request, but this will happen.
-- Otherwise, the information sent will be assigned to the key "value" whose value will correspond to the textual content of the information contained in the argument `input` in the format "value=textual content".
+
+#### Other types
+
+- Otherwise, the information sent will be assigned to the key "value" whose value will correspond to the textual content of the information contained in the argument `input` in the format `"value=textual content"`.
 
 ### toString
 

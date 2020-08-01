@@ -22,14 +22,6 @@ It is an attribute that returns textual content in "dash" case format (separated
 
 It is an attribute that returns textual content in lower case.
 
-### path
-
-It is an attribute that returns true if the entered text matches an accessible file or path.
-
-**Note¹**: If the name or address consists only of numbers (not advisable), enter an apostrophe in front of the text, that character will be disregarded.
-
-**Note²**: it is suggested to use the [`send`](wd-js-shared-tools#send) method.
-
 ### title
 
 It is an attribute that returns textual content in title case (the first letter of each word will be capitalized).
@@ -80,46 +72,6 @@ replace(oldValue, newValue, change)
 `newValue`: (opcional) substitution value, if it is null or undefined it will assume an empty string.
 
 `change`: (opcional) if true, it will also change the content of the object **without changing its type**.
-
-### request
-
-It is a method that works in a similar way to the [`send`](wd-js-shared-tools#send) method, however the response only occurs after the end of the request.
-
-The method returns an object containing the `post` and `get` methods, which define how to make the request.
-
-```js
-request(callback, time)
-```
-
-`callback`: (optional) It works in a similar way to the tribute of the same name of the [`send`](wd-js-shared-tools#send) method as well as the function argument that receives the same object plus the Boolean `error` attribute, which indicates the success of the request.
-
-`time`: (optional) Indicates the maximum waiting time for the request (in seconds). After this time, the request is aborted.
-
-The method will only be executed if one of the returned methods is executed:
-
-```js
-/* POST */
-request(callback, time).post()
-/* GET */
-request(callback, time).get()
-```
-Use the expression _$(CSS Selector)_ after the question mark (_?_) of the path so that the data of the elements of the specified form, by name attribute, are captured automatically, as if the form had been submitted. See WDdom.form for more details.
-
-It is possible to capture the values ​​of form fields from the CSS selectors that represent them added after the question mark the following expression:
-
-```js
-${CSS Selector}
-```
-
-**Example**:
-
-```js
-wd("target.php?${input, textarea}").request(callback, time).get();
-```
-
-**Note¹**: see [`path`](#path) attribute.
-
-**Note²**: it is suggested to use the [`send`](wd-js-shared-tools#send) method.
 
 ### toString
 

@@ -9,6 +9,7 @@ The purpose of the attribute is to filter the children of the defined elements t
 ## Sensitivity
 
 - [Attribute change](WD-Attributes-Tools#attribute-change)
+- [Input event](WD-Attributes-Tools#input-event)
 - [Loading page](WD-Attributes-Tools#loading-page)
 - [Loading procedures](WD-Attributes-Tools#loading-procedures)
 - [Typing action](WD-Attributes-Tools#typing-action)

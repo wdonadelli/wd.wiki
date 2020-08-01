@@ -17,7 +17,6 @@ The following attributes are defined:
 - [WD ATTR Mask Tool](WD-ATTR-Mask-Tool)
 - [WD ATTR Page Tool](WD-ATTR-Page-Tool)
 - [WD ATTR Repeat Tool](WD-ATTR-Repeat-Tool)
-- [WD ATTR Request Tool](WD-ATTR-Request-Tool)
 - [WD ATTR Send Tool](WD-ATTR-Send-Tool)
 - [WD ATTR Sort Tool](WD-ATTR-Sort-Tool)
 - [WD ATTR Sort Column Tool](WD-ATTR-Sort-Column-Tool)
@@ -97,6 +96,10 @@ Event linked to changing the attribute value using the [data](WD-JS-DOM-Tools#da
 ### Click event
 
 Event linked to the click action on the element.
+
+### Input event
+
+Event linked to the action of changing the value of forms.
 
 ### Loading page
 
