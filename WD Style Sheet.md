@@ -4,21 +4,43 @@ The __WD Style Sheet__ consists of a library written in CSS whose purpose is to 
 
 The tool relates **slightly** to the javascript tools resulting in integration between the two libraries.
 
-For the style to be enabled, an ancestor must contain the value of class `wd`. In case it does not have it, standard default or the one defined in the stylization for normalization will be applied. To apply the effects of the style to every HTML document, just insert it in the `html` tag.
+## Structure
 
-## Attributes
+For the style to be enabled, an ancestral element must contain the value of class `wd`. In case it does not have it, standard default or the one defined in the stylization for normalization will be applied. To apply the effects of the style to every HTML document, just insert it in the `html` tag.
 
-The class attribute starts with the prefix `wd-` followed by the style name:
+### Attributes
+
+The class attribute begins with the prefix `wd` followed by the style name separated by a dash:
+
+```css
+wd-name
+```
+
+### Parameters
+
+Some styles can contain parameters that specify a certain behavior. The parameter is specified after the style name separated by a dash:
+
+```css
+wd-name-parmeter
+```
+
+### Inheritances
+
+Some styles have the suffix `child` aimed at applying the characteristics of the style to the children of the element indicated with the class. The suffix is added to the end of the attribute separated by a dash::
 
 ```
-wd-styleName
+wd-name-child or wd-name-parmeter-child
 ```
 
-Some styles have the suffix `-child` aimed at applying the characteristics of the style to the children of the element indicated with the class:
+### Containers
 
-```
-wd-styleName-child
-```
+Some styles require that their ancestor be contemplated with some specific configuration to function. In these cases, both the parent container and the child elements will need class attributes to achieve proper behavior.
+
+### HTML Elements
+
+Some styles, usually specified in the ancestral element, are applied directly from the use of natural HTML elements, it is not necessary to specify class attributes in the child elements to achieve the defined behavior.
+
+Therefore, when preparing the HTML document it is important to use the elements (_tags_) for the purposes for which they were intended (preferential behavior) to achieve the expected result. For generic elements, use the `div` (block) and `span` (inline) tags.
 
 ## Categories
 

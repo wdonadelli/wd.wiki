@@ -44,7 +44,7 @@ The method promotes the alteration of the internal content of the object through
 force(attr...)
 ```
 
-`attr`: Variable argument that accepts the strings "title", "upper", "lower", "trim" and "clear" that represent the object's attributes (See the `change` attribute of the [`replace`](#replace) method).
+`attr`: Variable argument that accepts the strings "title", "upper", "lower", "trim" and "clear" that represent the object's attributes.
 
 ### message
 
