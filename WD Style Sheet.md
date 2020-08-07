@@ -46,7 +46,7 @@ Therefore, when preparing the HTML document it is important to use the elements 
 
 The attributes that define the CSS classes have been divided into the following characteristics:
 
-- [WD CSS Normalize](WD-CSS-Normalize)
-- [WD CSS Base](WD-CSS-Base)
-- [WD CSS Components](WD-CSS-Components)
-- [WD CSS Utilities](WD-CSS-Utilities)
+- [WD CSS Normalize](WD-CSS-Normalize-Style)
+- [WD CSS Base](WD-CSS-Base-Style)
+- [WD CSS Components](WD-CSS-Components-Style)
+- [WD CSS Utilities](WD-CSS-Utilities-Style)

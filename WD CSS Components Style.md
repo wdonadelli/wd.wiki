@@ -1,0 +1,167 @@
+# WD CSS Components
+
+Component styles are generally applied to containers, changing the behavior of the element or its children. The behavior is defined based on class attributes.
+
+<!----------------------------------------------------------------------------->
+## Block
+
+Displays the children of the element as blocks that occupy the horizontal space.
+
+### Parent Element
+
+- `wd-block`: Defines the behavior.
+
+<!----------------------------------------------------------------------------->
+## Code
+
+Defines a space for writing computational coding. The highlights of the code are stylized using the HTML elements `cite`,` em`, `kbd`,` q`, `samp` and` var`.
+
+### Parent Element
+
+- `wd-code`: Defines an element for defining the code.
+
+### Child Elements
+
+- `cite`: The HTML tag defines formatting for comments.
+- `em`: The HTML tag defines formatting to emphasize reserved words in the code.
+- `kbd`: The HTML tag defines formatting HTML tags.
+- `q`: The HTML tag defines formatting for strings.
+- `samp`: The HTML tag defines formatting for returns.
+- `var`: The HTML tag define formatting for values.
+
+<!----------------------------------------------------------------------------->
+## Columns
+
+These are buildings of horizontally aligned blocks.
+
+### Parent Element
+
+- `wd-row`: defines the parent container that will group the columns.
+
+### Child Elements
+
+- `wd-col-??`: defines the child container that will have the column behavior.
+
+The characters `??` define the column size. The size is represented by an integer from 01 to 12 (two digits) that indicate the number of spaces occupied among 12 available.
+
+### Ancestral element
+
+- `wd-col-center-??`: Centers the text of the indicated column.
+- `wd-col-right-??`: Align the text of the indicated column to the right.
+- `wd-col-left-??`: Left align the text of the indicated column.
+- `wd-col-blue-??`: Sets blue as the font color of the indicated column
+- `wd-col-red-??`: Defines red as the font color of the indicated column
+- `wd-col-green-??`: Sets green as the font color of the indicated column
+- `wd-col-mark-??`: Highlights the column of the indicated column
+
+The class attributes above must be placed in an element immediately ancestral to the container that has the class attribute `wd-row`, whose objective will be to group the rows of the columns, similar to the function of the element `tbody` of the `table` element. The attributes can even be used in the element `thead`, `tbody` and `tfoot` to organize the columns of the table, observing the limit of 12 columns only.
+
+The characters `??` indicate the column to have the behavior applied. The column is indicated by an integer from 01 to 12 (two digits) that represents its position in relation to the parent container, that is, "01" represents the first child, "02" the second child and so on.
+
+<!----------------------------------------------------------------------------->
+## Grid
+
+Sets the display of the child elements as inline blocks separated from each other by an empty space.
+
+### Parent Element
+
+- `wd-grid`: Suitable for textual content.
+- `wd-grid-box`: Suitable for element containers.
+
+<!----------------------------------------------------------------------------->
+## Input Messages
+
+Enables you to display an informational (`input`, `select`, `textarea`, `button`) or alert message (`input`, `select`, `textarea`) when the form element receives focus. The alert message takes precedence over the informational one and will be displayed if the value of the field does not comply with the specified (low compatibility).
+
+### Parent Element
+
+- `wd-form-msg`: Defines the characteristics of a message box for the form element.
+
+The message container must be the __next sibling__ of the form element.
+
+### Child Elements
+
+- `wd-form-msg-info`: Defines the textual content of the informational message.
+- `wd-form-msg-warn`: Defines the textual content of the alert message.
+
+<!----------------------------------------------------------------------------->
+## Report
+
+Formats textual content using predefined HTML tags.
+
+### Parent Element
+
+ - `wd-report`: Defines the container that will be formatted.
+ - `wd-itemize`: It is optional and must be used in conjunction with the class attribute `wd-report`, its purpose is to itemize the paragraphs and chapters.
+
+### Child Elements
+
+- `h1`: Defines the report title.
+- `h2`: Defines the report chapters.
+- `p`: Defines the report's paragraphs.
+- `blockquote`: Defines the long quote.
+- `section`: Defines the container for the report's sub-paragraphs (`p`).
+- `ol`: Defines sub-items whose hierarchy is itemized as follows: Roman numbers, alphabetic characters and numeric characters.
+- `ul`: Defines a list of items.
+
+__Note__: Subparagraphs must be inside the `section` container.
+
+<!----------------------------------------------------------------------------->
+## Tip Box
+
+It allows the creation of a hidden box that is displayed when resting the mouse or clicking on the element.
+
+### Parent Element
+
+- `wd-tip`: Creates the hidden box container.
+
+### Child Elements
+
+#### Hover
+
+- `wd-tip-hover-top`: Defines the content of the tip that will be displayed at the top when resting the mouse.
+- `wd-tip-hover-right`: Defines the hint content that will be displayed on the right when resting the mouse.
+- `wd-tip-hover-bottom`: Defines the content of the tip that will be displayed at the bottom when resting the mouse.
+- `wd-tip-hover-left`: Defines the content of the tip that will be displayed on the left when resting the mouse.
+
+#### Click
+
+- `wd-tip-click-top`: Defines the content of the tip that will be displayed at the top when clicking on the element.
+- `wd-tip-click-right`: Defines the hint content that will be displayed on the right when clicking on the element.
+- `wd-tip-click-bottom`: Defines the content of the tip that will be displayed at the bottom clicking on the element.
+- `wd-tip-click-left`: Defines the content of the tip that will be displayed on the left clicking on the element.
+
+To display the contents of the box with the click event, the parent container (`wd-tip`) will need to receive the class attribute `wd-open`. 
+
+See [action method](WD-JS-DOM-Tools#action) and [action attribute](WD-ATTR-Action-Tools).
+
+
+<!----------------------------------------------------------------------------->
+## Window
+
+Define resources for creating dialog boxes.
+
+### Background
+
+- `wd-modal`: Sets a background for displaying the dialog box, preventing the elements of the main window from being manipulated while the window is open.
+
+The element will open when it receives the class value `wd-open`. See [action method](WD-JS-DOM-Tools#action) and [action attribute](WD-ATTR-Action-Tool).
+
+### Dialog Box
+
+- `wd-window`: Defines a full-screen dialog (default).
+
+__Note__: The element will open when it receives the class value `wd-open`. See [action method](WD-JS-DOM-Tools#action) and [action attribute](WD-ATTR-Action-Tool). When it is inserted in a container with the value `wd-modal`, who should receive the value `wd-open` is the parent container only.
+
+#### Dialog Box Features
+
+- `wd-win-small`: Defines a small dialog.
+- `wd-win-medium`: Defines a medium dialog.
+- `wd-win-big`: Defines a large dialog.
+- `wd-win-top`: Defines a top dialog box.
+- `wd-win-right`: Defines a dialog box on the right.
+- `wd-win-bottom`: Defines a lower dialog box.
+- `wd-win-left`: Defines a dialog box on the left.
+- `wd-win-note`: Defines a dialog box for notes.
+
+All of the above values ​​must be used in conjunction with the `wd-window` value.
