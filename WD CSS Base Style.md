@@ -1,4 +1,4 @@
-# WD CSS Base
+# WD CSS Base Style
 
 The basic elements are stylized by applying the class value `wd` to an ancestral element, without the need to apply individual classes.
 

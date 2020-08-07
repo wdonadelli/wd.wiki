@@ -1,4 +1,4 @@
-# WD CSS Components
+# WD CSS Components Style
 
 Component styles are generally applied to containers, changing the behavior of the element or its children. The behavior is defined based on class attributes.
 

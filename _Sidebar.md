@@ -30,9 +30,9 @@
 
 ### [WD Style Sheet](WD-Style-Sheet)
 
-- [WD CSS Normalize](WD-CSS-Normalize-Style)
-- [WD CSS Base](WD-CSS-Base-Style)
-- [WD CSS Components](WD-CSS-Components-Style)
-- [WD CSS Utilities](WD-CSS-Utilities-Style)
+- [WD CSS Normalize Style](WD-CSS-Normalize-Style)
+- [WD CSS Base Style](WD-CSS-Base-Style)
+- [WD CSS Components Style](WD-CSS-Components-Style)
+- [WD CSS Utilities Style](WD-CSS-Utilities-Style)
 
 ### [Examples](https://wdonadelli.github.io/wd/)

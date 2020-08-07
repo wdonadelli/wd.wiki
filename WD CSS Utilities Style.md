@@ -1,4 +1,4 @@
-# WD CSS Utilities
+# WD CSS Utilities Style
 
 Utility styles are those with a more specific configuration and greater power, which can overlap more generic styles.
 

@@ -1,4 +1,4 @@
-# WD CSS Normalize
+# WD CSS Normalize Style
 
 Few elements are normalized by the library. Therefore, if it is necessary to establish a strict standardization to increase compatibility between browsers, an appropriate library must be found for this purpose.
 
