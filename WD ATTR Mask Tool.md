@@ -38,5 +38,3 @@ data-wd-mask="value"
 - `AMPM`: Time in "12:59am"/"12:59pm" format.
 
 **Note**: It is just a mask, the attribute will not check the value. In form elements (_input, textarea, select, button_), masks can only be applied to text input elements (_textarea, text, email, search, tel, url_) and buttons, except the "submit" type.
-
-## [Examples](https://wdonadelli.github.io/wd/examples/wd_attr_mask_tool.html)

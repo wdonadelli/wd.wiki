@@ -27,6 +27,3 @@ data-wd-sort="value"
 ```
 
 `value`: value linked to the `order` argument of the [sort](WD-JS-DOM-Tools#sort) method.
-
-
-## [Examples](https://wdonadelli.github.io/wd/examples/wd_attr_sort_tool.html)

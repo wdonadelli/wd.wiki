@@ -42,6 +42,3 @@ The attribute must be contained in the elements `td` or `th`, children of `tr`, 
 ```
 
 When the element with the attribute is clicked, its column will be sorted in ascending order. If you click again, the sort order will be reversed.
-
-
-## [Examples](https://wdonadelli.github.io/wd/examples/wd_attr_sort_column_tool.html)

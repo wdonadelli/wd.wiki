@@ -36,5 +36,3 @@ data-wd-filter="action{value}${css}&..."
 `value`: value linked to the `min` argument of the [filter](WD-JS-DOM-Tools#filter) method.
 
 `$`: CSS selector that defines the group of elements to be applied to the specified behavior (see [The Action $](WD-Attributes-Tools#the-action-)).
-
-## [Examples](https://wdonadelli.github.io/wd/examples/wd_attr_filter_tool.html)

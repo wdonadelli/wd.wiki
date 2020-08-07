@@ -220,5 +220,3 @@ It is a method that returns an array of the reported elements.
 ```js
 valueOf()
 ```
-
-## [Examples](https://wdonadelli.github.io/wd/examples/wd_js_dom_tools.html)

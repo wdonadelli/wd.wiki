@@ -33,5 +33,3 @@ data-wd-load="action{value}"
 - post
 
 `value`: External page path.
-
-## [Examples](https://wdonadelli.github.io/wd/examples/wd_attr_load_tool.html)

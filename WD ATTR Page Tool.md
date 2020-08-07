@@ -29,5 +29,3 @@ data-wd-page="size{value¹}page{value²}"
 `value¹`: value linked to the `size` argument of the [page](WD-JS-DOM-Tools#page) method.
 
 `value²`: value linked to the `page` argument of the [page](WD-JS-DOM-Tools#page) method.
-
-## [Examples](https://wdonadelli.github.io/wd/examples/wd_attr_page_tool.html)

@@ -27,5 +27,3 @@ data-wd-action="action¹{value¹}action²{value²}..."
 `action`: Argument value of the [action](WD-JS-DOM-Tools#action) method.
 
 `value`: CSS selector that defines the group of elements to be applied to the specified behavior. If undefined, it will be applied to the element itself.
-
-## [Examples](https://wdonadelli.github.io/wd/examples/wd_attr_action_tool.html)

@@ -27,5 +27,3 @@ data-wd-click=""
 ```
 
 _It requires no value._ 
-
-## [Examples](https://wdonadelli.github.io/wd/examples/wd_attr_click_tool.html)

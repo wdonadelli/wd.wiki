@@ -43,5 +43,3 @@ data-wd-device="action¹{value¹}action²{value²}..."
 	- Eliminates classes defined on desktop and tablet.
 
 `value`: Class names separated by space.
-
-## [Examples](https://wdonadelli.github.io/wd/examples/wd_attr_device_tool.html)

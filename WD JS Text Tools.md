@@ -88,5 +88,3 @@ The method returns the default value of the browser.
 ```js
 valueOf()
 ```
-
-## [Examples](https://wdonadelli.github.io/wd/examples/wd_js_text_tools.html)

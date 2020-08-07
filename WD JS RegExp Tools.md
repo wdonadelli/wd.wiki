@@ -44,5 +44,3 @@ It is a method that returns the browser default value.
 ```js
 valueOf()
 ```
-
-## [Examples](https://wdonadelli.github.io/wd/examples/wd_js_regexp_tools.html)

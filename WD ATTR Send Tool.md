@@ -35,5 +35,3 @@ data-wd-send="action{path}${css}callback{function}"
 `css`: (optional) CSS selector that defines the form elements for obtaining information (see [The Action $](WD-Attributes-Tools#the-action-)).
 
 `function`: (optional) Defines the function to be performed during the request. The function must be within the scope of the `window` object.
-
-## [Examples](https://wdonadelli.github.io/wd/examples/wd_attr_send_tool.html)

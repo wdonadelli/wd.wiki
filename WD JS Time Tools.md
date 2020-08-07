@@ -84,5 +84,3 @@ The valueOf method returns the number of seconds elapsed from 0 (00:00:00) until
 ```js
 valueOf()
 ```
-
-## [Examples](https://wdonadelli.github.io/wd/examples/wd_js_time_tools.html)
