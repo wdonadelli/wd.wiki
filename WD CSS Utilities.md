@@ -87,23 +87,6 @@ Sets cloud on the element.
 
 \* The suffix [`-child`](WD-Style-Sheet#inheritances) applies.
 
-## Code
-
-Defines a space for writing computational coding. The highlights of the code are stylized using the HTML elements `cite`,` em`, `kbd`,` q`, `samp` and` var`.
-
-### Parent Element
-
-- `wd-code`: Defines an element for defining the code.
-
-### Child Elements
-
-- `cite`: The HTML tag defines formatting for comments.
-- `em`: The HTML tag defines formatting to emphasize reserved words in the code.
-- `kbd`: The HTML tag defines formatting HTML tags.
-- `q`: The HTML tag defines formatting for strings.
-- `samp`: The HTML tag defines formatting for returns.
-- `var`: The HTML tag define formatting for values.
-
 <!----------------------------------------------------------------------------->
 ## Color
 
