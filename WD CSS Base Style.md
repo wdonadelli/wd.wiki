@@ -10,11 +10,15 @@ The `article` container has padding and vertical margin, except for the first an
 
 ## footer
 
-The `footer` element behaves like the [`header`](#header) element.
+The `footer` container has padding and vertical margin, except for the last child, where the upper and lower margins will be null, respectively.
+
+When a child of the [`article`](#article) container, the margin will adapt to the internal filling of the parent element, ignoring it and taking up all the space of the container up to the border.
+
+Child elements of `footer` have a vertical margin, except when they are the first or last child and when dealing with the [`nav`](#nav) element.
 
 ## header
 
-The `header` container has padding and vertical margin, except for the first and last child, where the upper and lower margins will be null, respectively.
+The `header` container has padding and vertical margin, except for the first child, where the upper and lower margins will be null, respectively.
 
 When a child of the [`article`](#article) container, the margin will adapt to the internal filling of the parent element, ignoring it and taking up all the space of the container up to the border.
 
@@ -37,7 +41,7 @@ The elements below will have custom formatting with the application of the `wd` 
 - blockquote (_margin_)
 - pre (_margin_)
 - code (_font_)
-- a (_underlined only when the mouse rests on the element._)
+- a (_color_)
 - hr (_border_)
 - figure (_margin_)
 - picture (_margin_)

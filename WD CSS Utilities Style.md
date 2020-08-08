@@ -20,17 +20,17 @@ Sets the text alignment. The suffix [`-child`](WD-Style-Sheet#inheritances) appl
 
 Sets the background color. The suffix [`-child`](WD-Style-Sheet#inheritances) applies.
 
-- `wd-bgcolor-black`: black
-- `wd-bgcolor-white`: white
-- `wd-bgcolor-grey`: grey
-- `wd-bgcolor-red`: red
-- `wd-bgcolor-green`: green
-- `wd-bgcolor-blue`: blue
-- `wd-bgcolor-yellow`: yellow
-- `wd-bgcolor-orange`: orange
-- `wd-bgcolor-brown`: brown
-- `wd-bgcolor-pink`: pink
-- `wd-bgcolor-purple`: purple
+- `wd-bg-black`: black
+- `wd-bg-white`: white
+- `wd-bg-grey`: grey
+- `wd-bg-red`: red
+- `wd-bg-green`: green
+- `wd-bg-blue`: blue
+- `wd-bg-yellow`: yellow
+- `wd-bg-orange`: orange
+- `wd-bg-brown`: brown
+- `wd-bg-pink`: pink
+- `wd-bg-purple`: purple
 
 <!----------------------------------------------------------------------------->
 ## Border
@@ -92,17 +92,17 @@ Sets cloud on the element.
 
 Sets the font color. The suffix [`-child`](WD-Style-Sheet#inheritances) applies.
 
-- `wd-color-black`: black
-- `wd-color-white`: white
-- `wd-color-grey`: grey
-- `wd-color-red`: red
-- `wd-color-green`: green
-- `wd-color-blue`: blue
-- `wd-color-yellow`: yellow
-- `wd-color-orange`: orange
-- `wd-color-brown`: brown
-- `wd-color-pink`: pink
-- `wd-color-purple`: purple
+- `wd-fg-black`: black
+- `wd-fg-white`: white
+- `wd-fg-grey`: grey
+- `wd-fg-red`: red
+- `wd-fg-green`: green
+- `wd-fg-blue`: blue
+- `wd-fg-yellow`: yellow
+- `wd-fg-orange`: orange
+- `wd-fg-brown`: brown
+- `wd-fg-pink`: pink
+- `wd-fg-purple`: purple
 
 <!----------------------------------------------------------------------------->
 ## Icon
