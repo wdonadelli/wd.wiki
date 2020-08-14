@@ -42,11 +42,25 @@ Some styles, usually specified in the ancestral element, are applied directly fr
 
 Therefore, when preparing the HTML document it is important to use the elements (_tags_) for the purposes for which they were intended (preferential behavior) to achieve the expected result. For generic elements, use the `div` (block) and `span` (inline) tags.
 
+### Complementary Attributes
+
+Some class attributes have complementary attributes to change the default behavior.
+
+## Normalize
+
+Few elements are normalized by the library. Therefore, if it is necessary to establish a strict standardization to increase compatibility between browsers, an appropriate library must be found for this purpose.
+
+## Base
+
+Some elements are styled by the library using the `wd` class attribute.
+
+These stylizations act on the appearance of the elements (colors, font, alignment), their dimensions (padding, margin), display (display) and effects (shadow, opacity, border).
+
+Among the elements that receive such stylizations, we highlight the browser (`nav`), headers (`h1-6`), blocks of text (`p`, `pre`, `blockquote`), image (`figure`, `figcaption`, `img`), lists (`ul`, `ol`, `dl`), table (`table`) and form elements (`input`, `textarea`, `select`, `fieldset`, `button`).
+
 ## Categories
 
 The attributes that define the CSS classes have been divided into the following characteristics:
 
-- [WD CSS Normalize Style](WD-CSS-Normalize-Style)
-- [WD CSS Base Style](WD-CSS-Base-Style)
 - [WD CSS Components Style](WD-CSS-Components-Style)
 - [WD CSS Utilities Style](WD-CSS-Utilities-Style)
