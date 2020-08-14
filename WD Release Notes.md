@@ -1,6 +1,6 @@
 # WD Release Notes
 
-## v3.0.0 2020-08-14
+## v3.0.0
 
 After implementing changes in the names of the methods and attributes of the JavaScript library, as well as changes in behavior and simplification in the names of the attributes of the CSS library, there was a need to upgrade.
 
@@ -22,4 +22,4 @@ Links to version 1 (deprecated):
 - [Javascript](https://wdonadelli.github.io/wd/v1/wd/wd.js)
 - [Style Sheet](https://wdonadelli.github.io/wd/v1/wd/wd.css)
 
-_Willian Donadelli_ (<wdonadelli@gmail.com>)
+_Willian Donadelli_ (<wdonadelli@gmail.com>), 2020-08-14
