@@ -12,16 +12,7 @@ Links to the project:
 
 - [GitHub Page](https://github.com/wdonadelli/wd)
 - [License](https://github.com/wdonadelli/wd/blob/master/LICENSE)
-
-Links to version 2 (current version):
-
-- [Javascript](https://wdonadelli.github.io/wd/v2/wd.js)
-- [Style Sheet](https://wdonadelli.github.io/wd/v2/wd.css)
-- [Examples](https://wdonadelli.github.io/wd/)
-- [Log records]()
-
-Links to version 1 (deprecated):
-
-- [Manual](https://wdonadelli.github.io/wd/v1/manual.html)
-- [Javascript](https://wdonadelli.github.io/wd/v1/wd.js)
-- [Style Sheet](https://wdonadelli.github.io/wd/v1/wd.css)
+- [Javascript](https://wdonadelli.github.io/wd/v3/wd/wd.js)
+- [Style Sheet](https://wdonadelli.github.io/wd/v3/wd/wd.css)
+- [Release Notes](WD Release Notes)
+- [Examples](https://wdonadelli.github.io/wd/v3)

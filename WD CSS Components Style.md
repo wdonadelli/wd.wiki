@@ -69,9 +69,9 @@ Sets the display of the child elements as inline blocks separated from each othe
 - `wd-grid-box`: Suitable for element containers.
 
 <!----------------------------------------------------------------------------->
-## Input Messages
+## Form Input Messages
 
-Enables you to display an informational (`input`, `select`, `textarea`, `button`) or alert message (`input`, `select`, `textarea`) when the form element receives focus. The alert message takes precedence over the informational one and will be displayed if the value of the field does not comply with the specified (low compatibility).
+Enables you to display an informational (`input`, `select`, `textarea`, `button`) or alert message (`input`, `select`, `textarea`) when the form element receives focus. The alert message has priority over the informational message and will be displayed if the value of the field does not comply with the specified (low compatibility).
 
 ### Parent Element
 
@@ -164,4 +164,10 @@ __Note__: The element will open when it receives the class value `wd-open`. See 
 - `wd-win-left`: Defines a dialog box on the left.
 - `wd-win-note`: Defines a dialog box for notes.
 
-All of the above values ​​must be used in conjunction with the `wd-window` value.
+**Note**: All of the above values ​​must be used in conjunction with the `wd-window` value. The default behavior displays a full-screen window.
+
+## Flyer
+
+Defines a block of elements that fits the child elements `header`, `footer` and `nav`. It also works as a container for other elements with the same class attribute.
+
+- `wd-flyer`: defines the behavior in the container

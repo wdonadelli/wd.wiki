@@ -2,11 +2,11 @@
 
 The __WD Style Sheet__ consists of a library written in CSS whose purpose is to provide the styling of the developing application by means of basic class attributes.
 
-The tool relates **slightly** to the javascript tools resulting in integration between the two libraries.
+The tool relates **slightly** to the JavaScript tools resulting in integration between the two libraries.
 
 ## Structure
 
-For the style to be enabled, an ancestral element must contain the value of class `wd`. In case it does not have it, standard default or the one defined in the stylization for normalization will be applied. To apply the effects of the style to every HTML document, just insert it in the `html` tag.
+For the style to be enabled, an ancestral element must contain the value of the `wd` class. If not, the standard style or the one defined in the normalization will be applied. To apply the style effects to any HTML document, just insert it in the `html` tag.
 
 ### Attributes
 
@@ -48,13 +48,13 @@ Some class attributes have complementary attributes to change the default behavi
 
 ## Normalize
 
-Few elements are normalized by the library. Therefore, if it is necessary to establish a strict standardization to increase compatibility between browsers, an appropriate library must be found for this purpose.
+Few elements are normalized by the library. Therefore, if it is necessary to establish a strict standardization to increase compatibility between browsers, an appropriate library should be linked for this purpose.
 
 ## Base
 
 Some elements are styled by the library using the `wd` class attribute.
 
-These stylizations act on the appearance of the elements (colors, font, alignment), their dimensions (padding, margin), display (display) and effects (shadow, opacity, border).
+These stylizations act on the appearance of the elements (colors, font, alignment), their dimensions (padding, margin), display (display, position) and effects (shadow, opacity, border).
 
 Among the elements that receive such stylizations, we highlight the browser (`nav`), headers (`h1-6`), blocks of text (`p`, `pre`, `blockquote`), image (`figure`, `figcaption`, `img`), lists (`ul`, `ol`, `dl`), table (`table`) and form elements (`input`, `textarea`, `select`, `fieldset`, `button`).
 
@@ -64,3 +64,4 @@ The attributes that define the CSS classes have been divided into the following 
 
 - [WD CSS Components Style](WD-CSS-Components-Style)
 - [WD CSS Utilities Style](WD-CSS-Utilities-Style)
+- [WD CSS Structural Style](WD-CSS-Structural-Style)

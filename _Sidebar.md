@@ -32,5 +32,6 @@
 
 - [WD CSS Components Style](WD-CSS-Components-Style)
 - [WD CSS Utilities Style](WD-CSS-Utilities-Style)
+- [WD CSS Structural Style](WD-CSS-Structural-Style)
 
 ### [Examples](https://wdonadelli.github.io/wd/)
