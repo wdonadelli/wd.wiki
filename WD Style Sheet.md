@@ -56,7 +56,7 @@ Some elements are styled by the library using the `wd` class attribute.
 
 These stylizations act on the appearance of the elements (colors, font, alignment), their dimensions (padding, margin), display (display, position) and effects (shadow, opacity, border).
 
-Among the elements that receive such stylizations, we highlight the browser (`nav`), headers (`h1-6`), blocks of text (`p`, `pre`, `blockquote`), image (`figure`, `figcaption`, `img`), lists (`ul`, `ol`, `dl`), table (`table`) and form elements (`input`, `textarea`, `select`, `fieldset`, `button`).
+Among the elements that receive such stylizations, we highlight the browser (`nav`), headers/footers (`h1-6`, `header`, `footer`), blocks of text (`p`, `pre`, `blockquote`), image (`figure`, `figcaption`, `img`), lists (`ul`, `ol`, `dl`), table (`table`) and form elements (`input`, `textarea`, `select`, `fieldset`, `button`).
 
 ## Categories
 

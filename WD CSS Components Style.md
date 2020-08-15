@@ -168,6 +168,6 @@ __Note__: The element will open when it receives the class value `wd-open`. See 
 
 ## Flyer
 
-Defines a block of elements that fits the child elements `header`, `footer` and `nav`. It also works as a container for other elements with the same class attribute.
+Defines a block of elements that fits the child elements `header`, `footer` and `nav`.
 
 - `wd-flyer`: defines the behavior in the container
