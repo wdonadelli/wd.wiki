@@ -66,7 +66,8 @@ Sets the display of the child elements as inline blocks separated from each othe
 ### Parent Element
 
 - `wd-grid`: Suitable for textual content.
-- `wd-grid-box`: Suitable for element containers.
+- `wd-hgrid`: Suitable for element containers (horizontal).
+- `wd-vgrid`: Suitable for element containers (vertical).
 
 <!----------------------------------------------------------------------------->
 ## Form Input Messages
@@ -92,19 +93,23 @@ Formats textual content using predefined HTML tags.
 ### Parent Element
 
  - `wd-report`: Defines the container that will be formatted.
- - `wd-itemize`: It is optional and must be used in conjunction with the class attribute `wd-report`, its purpose is to itemize the paragraphs and chapters.
+ - `wd-itemize`: It is optional and must be used in conjunction with the class attribute `wd-report`, its purpose is to itemize the paragraphs.
 
 ### Child Elements
 
 - `h1`: Defines the report title.
-- `h2`: Defines the report chapters.
+- `h2`: Defines the subtitle of the report
+- `h3`: Defines the numberable chapters of the report.
 - `p`: Defines the report's paragraphs.
 - `blockquote`: Defines the long quote.
-- `section`: Defines the container for the report's sub-paragraphs (`p`).
 - `ol`: Defines sub-items whose hierarchy is itemized as follows: Roman numbers, alphabetic characters and numeric characters.
 - `ul`: Defines a list of items.
+- `table`: Defines a table.
+- `caption`: Defines the indication of the table.
+- `figure`: Defines an image container.
+- `figcaption`: Defines the indication of the figure.
 
-__Note__: Subparagraphs must be inside the `section` container.
+__Note__: Use the `title` attribute to define the text that will be prefixed, before the number, in the chapters (`h3`), paragraphs (`p`) and table and image indicators (`caption` and `figcaption`).
 
 <!----------------------------------------------------------------------------->
 ## Tip Box
