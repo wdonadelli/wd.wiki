@@ -22,7 +22,6 @@ It is an attribute that returns the integer part of the number.
 
 It is an attribute that returns "integer" for integers (negative, positive, and zero), "real" for non-integer numbers, and "infinity" for `Infinity` and `-Infinity` values.
 
-
 ## Methods
 
 ### coin
@@ -37,6 +36,17 @@ coin(currency, locale)
 
 `locale`: (optional)  It consists of a string representing the location (e.g. "pt-BR"). If not set, the location will be the one entered in the lang attribute of the html tag, the value provided by the browser or "en-US"
 
+### e10
+
+It is a method that returns a string in scientific notation.
+
+```js
+e10(n, html)
+```
+
+`n`: (optional) It indicates the number of decimal places to be displayed in the notation.
+
+`html`: (optional) If true, returns the value in html format, otherwise the return will be in text format.
 
 ### fixed
 
@@ -59,19 +69,6 @@ locale(locale)
 ```
 
 `locale`: (optional) The argument serves the same purpose as the [`coin`](#coin) method of the same name.
-
-
-### power10
-
-It is a method that returns a string in scientific notation.
-
-```js
-power10(n, html)
-```
-
-`n`: (optional) It indicates the number of decimal places to be displayed in the notation.
-
-`html`: (optional) If true, returns the value in html format, otherwise the return will be in text format.
 
 ### round
 
