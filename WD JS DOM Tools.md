@@ -63,7 +63,8 @@ action(act)
 - _close_: If the element contains the open attribute, it will be set to false. Otherwise, the wd-open class, if any, will be removed from the element.
 - _toggle-open_: Toggles between "open" and "close".
 - _tab_: Displays only the element informed, your brothers will be hidden.
-- _del_: Removes the element from DOM.
+- _next_: Similar to the "tab" action, but displays the next sibling element. The input element must be the parent element of the sibling elements.
+- _prev_: Like the "next" action, but displays the previous sibling element.
 - _show_: Shows the element.
 - _hide_: Hides the element.
 - _toggle-show_: Toggles between "show" and "hide".
@@ -74,6 +75,7 @@ action(act)
 - _disable_: Disables the form element.
 - _toggle-enable_: Change the enabling of form elements.
 - _clean_: Clears the content of the element. 
+- _del_: Removes the element from DOM.
 
 ### class
 
