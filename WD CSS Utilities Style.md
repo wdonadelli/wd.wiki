@@ -41,14 +41,14 @@ Sets the background color. The suffix [`-child`](WD-Style-Sheet#inheritances) ap
 
 Sets an image as the background.
 
-- `wd-bg-image`: 
-- `wd-bg-photo`: 
-- `wd-bg-paper`: 
-- `wd-bg-figures`: 
+- `wd-bg-image`: the image will occupy the entire container
+- `wd-bg-photo`: the image will fit into the container
+- `wd-bg-paper`: a still image will be defined
+- `wd-bg-figures`: the image will multiply side by side 
 
 To define the image it is necessary to use the attribute `style`:
 
-```
+```html
 style="background-image: url(examples/image.png);"
 ```
 
