@@ -32,6 +32,26 @@ Sets the background color. The suffix [`-child`](WD-Style-Sheet#inheritances) ap
 - `wd-bg-pink`: pink
 - `wd-bg-purple`: purple
 
+
+
+
+
+<!----------------------------------------------------------------------------->
+## Background Image
+
+Sets an image as the background.
+
+- `wd-bg-image`: 
+- `wd-bg-photo`: 
+- `wd-bg-paper`: 
+- `wd-bg-figures`: 
+
+To define the image it is necessary to use the attribute `style`:
+
+```
+style="background-image: url(examples/image.png);"
+```
+
 <!----------------------------------------------------------------------------->
 ## Border
 
