@@ -49,7 +49,7 @@ Sets an image as the background.
 To define the image it is necessary to use the attribute `style`:
 
 ```html
-style="background-image: url(examples/image.png);"
+<element style="background-image: url(image path);">
 ```
 
 <!----------------------------------------------------------------------------->
