@@ -81,8 +81,8 @@ Sets the container border. The suffix [`-child`](WD-Style-Sheet#inheritances) ap
 
 Makes the element follow the vertical movement of the page within the boundaries of the parent container. It has low compatibility.
 
-`wd-buddy-top`: stuck at the top
-`wd-buddy-bottom`: stuck at the bottom
+- `wd-buddy-top`: stuck at the top
+- `wd-buddy-bottom`: stuck at the bottom
 
 <!----------------------------------------------------------------------------->
 ## Case
@@ -93,6 +93,7 @@ Defines about the font (uppercase / lowercase). The suffix [`-child`](WD-Style-S
 - `wd-case-normal`: Cancels the effects of other
 - `wd-case-lower`: lowercase
 - `wd-case-title`: the first letter of each word is capitalized
+- `wd-case-caps`: it is the union of the `wd-case-upper` and `wd-case-title` attributes
 
 <!----------------------------------------------------------------------------->
 ## Cloud
