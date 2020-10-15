@@ -11,6 +11,14 @@ Displays the children of the element as blocks that occupy the horizontal space.
 
 - `wd-block`: Defines the behavior.
 
+```html
+<nav class="wd-block">
+	<span>Horizontal element 1</span>
+	<span>Horizontal element 2</span>
+	...
+</ul>
+```
+
 <!----------------------------------------------------------------------------->
 ## Code
 
