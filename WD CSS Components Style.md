@@ -204,6 +204,14 @@ It allows the creation of a hidden box that is displayed when resting the mouse 
 - `wd-tip-hover-bottom`: Defines the content of the tip that will be displayed at the bottom when resting the mouse.
 - `wd-tip-hover-left`: Defines the content of the tip that will be displayed on the left when resting the mouse.
 
+```html
+<div class="wd-tip">
+	<button type="button" >Hover</button>
+	<div class="wd-tip-hover-top">Hello!</div>
+</div>
+```
+
+
 #### Click
 
 - `wd-tip-click-top`: Defines the content of the tip that will be displayed at the top when clicking on the element.
@@ -215,6 +223,12 @@ To display the contents of the box with the click event, the parent container (`
 
 See [action method](WD-JS-DOM-Tools#action) and [action attribute](WD-ATTR-Action-Tools).
 
+```html
+<div class="wd-tip" id="parent">
+	<button type="button" data-wd-action="toggle-open{#parent}">Click</button>
+	<div class="wd-tip-hover-top">Hello!</div>
+</div>
+```
 
 <!----------------------------------------------------------------------------->
 ## Window
@@ -246,8 +260,27 @@ __Note__: The element will open when it receives the class value `wd-open`. See 
 
 **Note**: All of the above values ​​must be used in conjunction with the `wd-window` value. The default behavior displays a full-screen window.
 
+```html
+<div class="wd-modal">
+	<div class="wd-window wd-win-medium">
+		<h3>Hello!</h3>
+	</div>
+</div>
+```
+
 ## Flyer
 
 Defines a block of elements that fits the child elements `header`, `footer` and `nav`.
 
 - `wd-flyer`: defines the behavior in the container
+
+```html
+<section class="wd-flyer">
+	<header>
+		<h2>Header</h2>
+	</header>
+	
+	<p>Paragraph...</p>
+	...
+</section>
+```
