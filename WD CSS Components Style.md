@@ -37,6 +37,17 @@ Defines a space for writing computational coding. The highlights of the code are
 - `samp`: The HTML tag defines formatting for returns.
 - `var`: The HTML tag define formatting for values.
 
+```html
+<pre class="wd-code">
+	<cite>//comment text</cite>
+	<em>reserved words</em>
+	<kbd>html tag</kbd>
+	<q>string</q>
+	<samp>returns</samp>
+	<var>values</var>
+</pre>
+```
+
 <!----------------------------------------------------------------------------->
 ## Columns
 
@@ -52,6 +63,15 @@ These are buildings of horizontally aligned blocks.
 
 The characters `??` define the column size. The size is represented by an integer from 01 to 12 (two digits) that indicate the number of spaces occupied among 12 available.
 
+```html
+<div class="wd-row">
+	<div class="wd-col-06">06/12</div>
+	<div class="wd-col-03">03/12</div>
+	<div class="wd-col-02">02/12</div>
+	<div class="wd-col-01">01/12</div>
+</div>
+```
+
 ### Ancestral element
 
 - `wd-col-center-??`: Centers the text of the indicated column.
@@ -66,6 +86,24 @@ The class attributes above must be placed in an element immediately ancestral to
 
 The characters `??` indicate the column to have the behavior applied. The column is indicated by an integer from 01 to 12 (two digits) that represents its position in relation to the parent container, that is, "01" represents the first child, "02" the second child and so on.
 
+```html
+<table>
+	...
+	<tbody class="wd-col-center-02 wd-col-right-03 wd-col-left-04 wd-col-blue-05 wd-col-red-06 wd-col-green-07 wd-col-mark-08">
+		<tr>
+			<td>Col 1 (normal)</td>
+			<td>Col 2 (center)</td>
+			<td>Col 3 (right)</td>
+			<td>Col 4 (left)</td>
+			<td>Col 5 (blue)</td>
+			<td>Col 6 (red)</td>
+			<td>Col 7 (green)</td>
+			<td>Col 8 (mark)</td>
+		</tr>
+		...
+</table>
+```
+
 <!----------------------------------------------------------------------------->
 ## Grid
 
@@ -76,6 +114,14 @@ Sets the display of the child elements as inline blocks separated from each othe
 - `wd-grid`: Suitable for textual content.
 - `wd-hgrid`: Suitable for element containers (horizontal).
 - `wd-vgrid`: Suitable for element containers (vertical).
+
+```html
+<div class="wd-grid">
+	<span>Item 1</span>
+	<span>Item 2</span>
+	...
+</div>
+```
 
 <!----------------------------------------------------------------------------->
 ## Form Input Messages
