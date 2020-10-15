@@ -101,6 +101,7 @@ The characters `??` indicate the column to have the behavior applied. The column
 			<td>Col 8 (mark)</td>
 		</tr>
 		...
+	</tbody>
 </table>
 ```
 
@@ -139,6 +140,14 @@ The message container must be the __next sibling__ of the form element.
 - `wd-form-msg-info`: Defines the textual content of the informational message.
 - `wd-form-msg-warn`: Defines the textual content of the alert message.
 
+```html
+<input type="text" required="" />
+<div class="wd-form-msg">
+	<span class="wd-form-msg-info">Informational message</span>
+	<span class="wd-form-msg-warn">Alert message</span>
+</div>
+```
+
 <!----------------------------------------------------------------------------->
 ## Report
 
@@ -164,6 +173,18 @@ Formats textual content using predefined HTML tags.
 - `figcaption`: Defines the indication of the figure.
 
 __Note__: Use the `title` attribute to define the text that will be prefixed, before the number, in the chapters (`h3`), paragraphs (`p`) and table and image indicators (`caption` and `figcaption`).
+
+```html
+<section class="wd-report">
+	<h1>Title</h1>
+	<h2>Subtitle</h2>
+	<h3>The First Chapter</h3>
+	<p>Paragraph...</p>
+	...
+	<h3>The Second Chapter</h3>
+	...
+</section>
+```
 
 <!----------------------------------------------------------------------------->
 ## Tip Box
