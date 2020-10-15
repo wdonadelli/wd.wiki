@@ -25,6 +25,7 @@
 - [WD ATTR Page Tool](WD-ATTR-Page-Tool)
 - [WD ATTR Repeat Tool](WD-ATTR-Repeat-Tool)
 - [WD ATTR Send Tool](WD-ATTR-Send-Tool)
+- [WD ATTR Slide Tool](WD-ATTR-Slide-Tool)
 - [WD ATTR Sort Tool](WD-ATTR-Sort-Tool)
 - [WD ATTR Sort Column Tool](WD-ATTR-Sort-Column-Tool)
 
