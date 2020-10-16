@@ -27,7 +27,7 @@ The following attributes are defined:
 To incorporate the methods in the code, the generic attribute `data` is used. The attribute structure has the prefix `data-wd-` followed by the name of the tool:
 
 ```html
-data-wd-tool="configuration"
+<div data-wd-tool="configuration"></div>
 ```
 
 Where `tool` represents the name of the tool and `configuration` the way to configure its behavior.
@@ -43,7 +43,7 @@ The way to set the attribute depends on the specified tool, and can be in the fo
 Occurs when the attribute's value is straightforward, without specific settings, the value is represented by its content. For example:
 
 ```html
-data-wd-tool="1"
+<div data-wd-tool="1"></div>
 ```
 
 ### Simple Action
@@ -51,14 +51,14 @@ data-wd-tool="1"
 Occurs when the attribute's value needs to specify an action whose indication is defined by its name followed by the characters `{}`. For example:
 
 ```html
-data-wd-tool="action{}"
+<div data-wd-tool="action{}"></div>
 ```
 ### Simple Action with Argument
 
 It occurs when the action may require additional information, similar to a function argument. If necessary, information should be inserted between the characters `{value}`. For example:
 
 ```html
-data-wd-tool="action{value}"
+<div data-wd-tool="action{value}"></div>
 ```
 
 ### Multiple Actions
@@ -66,7 +66,7 @@ data-wd-tool="action{value}"
 Occurs when the attribute's value can specify more than one action. For example:
 
 ```html
-data-wd-tool="action¹{value¹}action²{value²}..."
+<div data-wd-tool="action¹{value¹}action²{value²}..."></div>
 ```
 
 ### Multiple Configurations
@@ -74,7 +74,7 @@ data-wd-tool="action¹{value¹}action²{value²}..."
 Occurs when the attribute value can contain multiple groups of actions. The groups of actions must be separated by the **&** character. For example:
 
 ```html
-data-wd-tool="action¹{value¹}action²{value²}&action¹{value³}action²{value⁴}..."
+<div data-wd-tool="action¹{value¹}action²{value²}&action¹{value³}action²{value⁴}..."></div>
 ```
 
 ### The Action $
@@ -82,7 +82,7 @@ data-wd-tool="action¹{value¹}action²{value²}&action¹{value³}action²{value
 Some attributes require that a specific group of elements be specified, the targets of the action. This type of information is defined by the action `${}` whose value must be in the form of CSS selectors. For example:
 
 ```html
-data-wd-tool="action{value}${css selectors}"
+<div data-wd-tool="action{value}${css selectors}"></div>
 ```
 
 ## Sensitivity
