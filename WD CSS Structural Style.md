@@ -10,9 +10,32 @@ Defines the margins of the `main` element, if any.
 - `wd-left`: Aligns the `main` element to the left, leaving the page content separate from this border.
 - `wd-right`: Aligns the `main` element to the right, leaving the page content separate from this border.
 
+```html
+<body class="wd-center">
+	<header>
+		<h1>Header</h1>
+	</header>
+
+	<main>
+		...
+	</main>
+</body>
+```
+
 ## Fixed
 
 Sets the elements `header` and` footer`, children of `body`, at the top and bottom of the page, respectively.
 
 - `wd-fixed`: defines the behavior.
 
+```html
+<body class="wd-fixed">
+	<header>
+		<h1>Header</h1>
+	</header>
+
+	<main>
+		...
+	</main>
+</body>
+```

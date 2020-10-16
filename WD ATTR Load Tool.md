@@ -24,7 +24,7 @@ Element content.
 ## Attribute
 
 ```html
-data-wd-load="action{value}"
+<div data-wd-load="action{value}"></div>
 ```
 
 `action`: Request method:

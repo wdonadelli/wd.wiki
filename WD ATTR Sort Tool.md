@@ -23,7 +23,11 @@ Children of the element.
 ## Attribute
 
 ```html
-data-wd-sort="value"
+<ul data-wd-sort="value">
+	<li>Item 3</li>
+	<li>Item 1</li>
+	<li>Item 2</li>
+</ul>
 ```
 
 `value`: value linked to the `order` argument of the [sort](WD-JS-DOM-Tools#sort) method.

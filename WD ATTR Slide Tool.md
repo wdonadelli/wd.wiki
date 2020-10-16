@@ -23,7 +23,11 @@ Children of the element.
 ## Attribute
 
 ```html
-data-wd-slide="time"
+<div data-wd-slide="time">
+	<div>Slide 1</div>
+	<div>Slide 2</div>
+	<div>Slide 3</div>
+</div>
 ```
 
 `time`: Time interval of transitions between child elements. The value must be an integer greater than zero, the default value is 1000 milliseconds.

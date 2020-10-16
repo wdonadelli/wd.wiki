@@ -21,7 +21,7 @@ The element itself.
 ## Attribute
 
 ```html
-data-wd-send="action{path}${css}callback{function}"
+<button type="button" data-wd-send="action{path}${css}callback{function}">Send</button>
 ```
 
 `action`: Request method:

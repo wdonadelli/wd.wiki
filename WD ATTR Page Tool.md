@@ -23,7 +23,12 @@ Children of the element.
 ## Attribute
 
 ```html
-data-wd-page="size{value¹}page{value²}"
+<div data-wd-page="size{value¹}page{value²}">
+	<div>Item 1</div>
+	<div>Item 2</div>
+	<div>Item 3</div>
+	...
+</div>
 ```
 
 `value¹`: value linked to the `size` argument of the [page](WD-JS-DOM-Tools#page) method.

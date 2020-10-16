@@ -23,7 +23,7 @@ The element itself. The attribute must be inserted inside the input tag of type 
 ## Attribute
 
 ```html
-data-wd-file="size{value¹}type{value²}char{value³}len{value⁴}total{value⁵}"
+<input type="file" data-wd-file="size{value¹}type{value²}char{value³}len{value⁴}total{value⁵}" multiple="" />
 ```
 
 `size`: Sets the maximum file size individually (in Bytes).

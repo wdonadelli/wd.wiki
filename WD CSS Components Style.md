@@ -13,10 +13,10 @@ Displays the children of the element as blocks that occupy the horizontal space.
 
 ```html
 <nav class="wd-block">
-	<span>Horizontal element 1</span>
-	<span>Horizontal element 2</span>
+	<span>Horizontal Block 1</span>
+	<span>Horizontal Block 2</span>
 	...
-</ul>
+</nav>
 ```
 
 <!----------------------------------------------------------------------------->
@@ -224,9 +224,9 @@ To display the contents of the box with the click event, the parent container (`
 See [action method](WD-JS-DOM-Tools#action) and [action attribute](WD-ATTR-Action-Tools).
 
 ```html
-<div class="wd-tip" id="parent">
-	<button type="button" data-wd-action="toggle-open{#parent}">Click</button>
-	<div class="wd-tip-hover-top">Hello!</div>
+<div class="wd-tip" id="tip">
+	<button type="button" data-wd-action="toggle-open{#tip}">Click</button>
+	<div class="wd-tip-click-top">Hello!</div>
 </div>
 ```
 

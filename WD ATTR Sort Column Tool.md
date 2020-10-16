@@ -35,10 +35,14 @@ The attribute must be contained in the elements `td` or `th`, children of `tr`, 
 <table>
 	<thead>
 		<tr>
-			<th data-wd-sort-col="">....
+			<th data-wd-sort-col="">Column 1</th>
+			...
 		</tr>
 	</thead>
-	<tbody>...
+	<tbody>
+	...
+	</tbody>
+</table>
 ```
 
 When the element with the attribute is clicked, its column will be sorted in ascending order. If you click again, the sort order will be reversed.

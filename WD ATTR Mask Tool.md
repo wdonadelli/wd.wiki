@@ -25,7 +25,7 @@ Textual content of the element.
 ## Attribute
 
 ```html
-data-wd-mask="value"
+<input type="text" data-wd-mask="value" />
 ```
 
 `value`: Regular expression that defines the mask format or the following shortcuts:

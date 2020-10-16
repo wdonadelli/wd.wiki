@@ -8,28 +8,37 @@ The tool relates **slightly** to the JavaScript tools resulting in integration b
 
 For the style to be enabled, an ancestral element must contain the value of the `wd` class. If not, the standard style or the one defined in the normalization will be applied. To apply the style effects to any HTML document, just insert it in the `html` tag.
 
+```html
+<!DOCTYPE html>
+<html class="wd">
+...
+```
+
 ### Attributes
 
 The class attribute begins with the prefix `wd` followed by the style name separated by a dash:
 
-```css
-wd-name
+```html
+<div class="wd-name">...</div>
 ```
 
 ### Parameters
 
 Some styles can contain parameters that specify a certain behavior. The parameter is specified after the style name separated by a dash:
 
-```css
-wd-name-parmeter
+```html
+<div class="wd-name-parmeter">...</div>
 ```
 
 ### Inheritances
 
 Some styles have the suffix `child` aimed at applying the characteristics of the style to the children of the element indicated with the class. The suffix is added to the end of the attribute separated by a dash::
 
-```
-wd-name-child or wd-name-parmeter-child
+```html
+<div class="wd-name-child">...</div>
+
+<div class="wd-name-parmeter-child">...</div>
+
 ```
 
 ### Containers

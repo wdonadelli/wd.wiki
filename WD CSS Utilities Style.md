@@ -32,10 +32,6 @@ Sets the background color. The suffix [`-child`](WD-Style-Sheet#inheritances) ap
 - `wd-bg-pink`: pink
 - `wd-bg-purple`: purple
 
-
-
-
-
 <!----------------------------------------------------------------------------->
 ## Background Image
 
@@ -49,7 +45,7 @@ Sets an image as the background.
 To define the image it is necessary to use the attribute `style`:
 
 ```html
-<tag style="background-image: url(image path);" >...
+<div style="background-image: url(image path); height: 200px;" class="wd-bg-image">Image</div>
 ```
 
 <!----------------------------------------------------------------------------->
@@ -107,6 +103,20 @@ Sets cloud on the element.
 - `wd-cloud-out`: behavior defined when exiting with the mouse from the parent container.
 
 \* The suffix [`-child`](WD-Style-Sheet#inheritances) applies.
+
+```html
+<div class="wd-cloud-enter">
+	<span>...</span>
+	<span>Parent element gains effect when hovering.</span>
+	<span>...</span>
+</div>
+
+<div>
+	<span>...</span>
+	<span class="wd-cloud-in">I gain the effect by hovering the mouse over the parent element.</span>
+	<span>...</span>
+</div>
+```
 
 <!----------------------------------------------------------------------------->
 ## Color
@@ -267,6 +277,8 @@ Sets opacity on the element.
 
 \* The suffix [`-child`](WD-Style-Sheet#inheritances) applies.
 
+See the example of the [`cloud`](#cloud) section.
+
 <!----------------------------------------------------------------------------->
 ## Padding
 
@@ -306,6 +318,12 @@ Specifies the placement of the child element within the container (parent). Spec
 - `wd-place-nw`: northwest
 - `wd-place-ctr`: center
 
+```html
+<div style="position: relative; height: 200px;">
+	<span class="wd-place-ctr">Center</span>
+</div>
+```
+
 <!----------------------------------------------------------------------------->
 ## Radius
 
@@ -329,9 +347,10 @@ Sets shadow on the element.
 
 \* The suffix [`-child`](WD-Style-Sheet#inheritances) applies.
 
+See the example of the [`cloud`](#cloud) section.
+
 <!----------------------------------------------------------------------------->
 ## Show/Hide
-
 
 - `wd-show`: leaves the element visible
 - `wd-hide`: leaves the element invisible
@@ -379,3 +398,5 @@ Defines highlighting for the element.
 - `wd-upon-toggle`: defines the behavior of the element's children alternately.
 
 \* The suffix [`-child`](WD-Style-Sheet#inheritances) applies.
+
+See the example of the [`cloud`](#cloud) section.

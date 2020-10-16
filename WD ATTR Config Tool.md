@@ -21,7 +21,8 @@ The `body` element. The attribute must be inserted from the document's body tag.
 ## Attribute
 
 ```html
-data-wd-config="loading{value¹}bgcolor{value²}color{value³}fileSize{value⁴}fileTotal{value⁵}fileChar{value⁶}fileLen{value⁷}fileType{value⁸}"
+<body data-wd-config="loading{value¹}bgcolor{value²}color{value³}fileSize{value⁴}fileTotal{value⁵}fileChar{value⁶}fileLen{value⁷}fileType{value⁸}" >
+	...
 ```
 
 `modalMsg`: Defines the phrase during the web request.

@@ -21,7 +21,7 @@ Elements defined in the attribute.
 ## Attribute
 
 ```html
-data-wd-action="action¹{value¹}action²{value²}..."
+<button type="button" data-wd-action="action¹{value¹}action²{value²}...">Action</button>
 ```
 
 `action`: Argument value of the [action](WD-JS-DOM-Tools#action) method.

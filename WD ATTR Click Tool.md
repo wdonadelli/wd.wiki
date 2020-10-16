@@ -23,7 +23,7 @@ The element itself.
 ## Attribute
 
 ```html
-data-wd-click=""
+<button type="button" data-wd-click="">Clicked</button>
 ```
 
 _It requires no value._ 
