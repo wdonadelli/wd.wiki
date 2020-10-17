@@ -247,6 +247,16 @@ The element will open when it receives the class value `wd-open`. See [action me
 
 __Note__: The element will open when it receives the class value `wd-open`. See [action method](WD-JS-DOM-Tools#action) and [action attribute](WD-ATTR-Action-Tool). When it is inserted in a container with the value `wd-modal`, who should receive the value `wd-open` is the parent container only.
 
+```html
+<button type="button" data-wd-action="open{#window}">Open</button>
+
+<aside class="wd-window" id="window">
+	<h3>Hello!</h3>
+	<button type="button" data-wd-action="close{#window}">Close</button>
+</aside>
+```
+
+
 #### Dialog Box Features
 
 - `wd-win-small`: Defines a small dialog.
@@ -262,9 +272,9 @@ __Note__: The element will open when it receives the class value `wd-open`. See 
 
 ```html
 <div class="wd-modal">
-	<div class="wd-window wd-win-medium">
+	<aside class="wd-window wd-win-medium">
 		<h3>Hello!</h3>
-	</div>
+	</aside>
 </div>
 ```
 
