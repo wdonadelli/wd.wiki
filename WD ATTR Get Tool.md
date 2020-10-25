@@ -1,4 +1,4 @@
-# WD ATTR Set Tool
+# WD ATTR Get Tool
 
 The purpose of the attribute is to define the textual content (`textContent`/`value`) of the element from the content of another specified element.
 
