@@ -19,12 +19,12 @@ Element content.
 
 ## Configuration
 
-- [Simple Action with Argument](WD-Attributes-Tools#simple-action-with-argument)
+- [Multiple Actions](WD-Attributes-Tools#multiple-actions)
 
 ## Attribute
 
 ```html
-<div data-wd-load="action{value}"></div>
+<div data-wd-load="action{value}${css}"></div>
 ```
 
 `action`: Request method:
@@ -33,3 +33,5 @@ Element content.
 - post
 
 `value`: External page path.
+
+`$`: (Optional) If a CSS selector is informed that indicates form elements, the data contained in the fields will be sent in the request. (see [The Action $](WD-Attributes-Tools#the-action-)).

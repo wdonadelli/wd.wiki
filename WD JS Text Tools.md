@@ -18,6 +18,16 @@ It is an attribute that returns the textual content without accents of the alpha
 
 It is an attribute that returns textual content in "dash" case format (separated by a dash).
 
+### fJSON
+
+It is an attribute that returns textual content in JSON format in a JavaScript object.
+
+### fTABLE
+
+It is an attribute that returns textual content in CSV format in a JavaScript object.
+
+The columns of the CSV file must be separated by the character `\t` and the lines by the character `\n`. The column titles will be transformed into [dash values](#dash).
+
 ### lower
 
 It is an attribute that returns textual content in lower case.

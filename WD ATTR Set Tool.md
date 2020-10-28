@@ -16,13 +16,18 @@ Content of the elements defined in the attribute.
 
 ## Configuration
 
-- [Simple Action with Argument](WD-Attributes-Tools#simple-action-with-argument)
+- [Multiple Configurations](WD-Attributes-Tools#multiple-configurations)
 
 ## Attribute
 
 ```html
-<div data-wd-set="${css}">Content</div>
-<button type="button" data-wd-set="${css}" value="Content" >SET</button>
+<div data-wd-set="text{content}value{content}${css¹}&${css²}...">Content</div>
 ```
 
-`$`: CSS selector that defines the group of elements to be applied to the specified behavior. (see [The Action $](WD-Attributes-Tools#the-action-)).
+`text`: (Optional) Defines the textual content of the defined elements
+
+`value`: (Optional) Defines the `value` attribute in the case of a form element.
+
+`content`: Value of textual content or attribute, as appropriate.
+
+`$`: CSS selector that defines the group of elements to be applied to the specified behavior. If undefined, it will be applied to the element itself (see [The Action $](WD-Attributes-Tools#the-action-)).

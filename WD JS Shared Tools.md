@@ -60,6 +60,7 @@ send(action, callback, method, async)
 - `text`: attribute that returns the textual content of the request, if any, its default value being null.
 - `xml`: attribute that returns the tree of the XML content of the request, if any, its default value being null.
 - `json`: attribute that returns the JSON content of the request, if any, its default value being null.
+- `csv`: attribute that returns the contents of an object csv file, if any, its default value being null.
 - `request`: attribute that returns the request's constructor object (the expected object is XMLHttpRequest).
 - `abort()`: method that causes the interruption of the request.
 
