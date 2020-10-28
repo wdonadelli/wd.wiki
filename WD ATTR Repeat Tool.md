@@ -8,8 +8,8 @@ To use the CSV file, the columns must be separated by the character `\t` and the
 
 - [send](WD-JS-Shared-Tools#send)
 - [repeat](WD-JS-DOM-Tools#repeat)
-- [fTABLE](WD-JS-Text-Tools#ftable)
-- [fJSON](WD-JS-Text-Tools#fjson)
+- [json](WD-JS-Text-Tools#json)
+- [csv](WD-JS-Text-Tools#csv)
 
 ## Sensitivity
 
@@ -53,7 +53,7 @@ Children of the element.
 ]
 ```
 
-###Example CSV file
+### Example CSV file
 
 ```csv
 name	age
