@@ -1,6 +1,6 @@
 # WD ATTR Set Tool
 
-The purpose of the attribute is to define the textual content (`textContent`/`value`) of the element to another specified element.
+The purpose of the attribute is to define the textual content (`text`) or values of the `value` and `class` attributes of the specified element.
 
 ## Linked Methods
 
@@ -21,13 +21,15 @@ Content of the elements defined in the attribute.
 ## Attribute
 
 ```html
-<div data-wd-set="text{content}value{content}${css¹}&${css²}...">Content</div>
+<div data-wd-set="attr¹{value¹}attr²{value²}${css¹}&attr${css}...">Content</div>
 ```
 
-`text`: (Optional) Defines the textual content of the defined elements
+`attr`: Content to be defined:
 
-`value`: (Optional) Defines the `value` attribute in the case of a form element.
+- text
+- value
+- class
 
-`content`: Value of textual content or attribute, as appropriate.
+`value`: Value of textual content or attribute, as appropriate.
 
 `$`: CSS selector that defines the group of elements to be applied to the specified behavior. If undefined, it will be applied to the element itself (see [The Action $](WD-Attributes-Tools#the-action-)).

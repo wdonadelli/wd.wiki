@@ -235,12 +235,6 @@ See [action method](WD-JS-DOM-Tools#action) and [action attribute](WD-ATTR-Actio
 
 Define resources for creating dialog boxes.
 
-### Background
-
-- `wd-modal`: Sets a background for displaying the dialog box, preventing the elements of the main window from being manipulated while the window is open.
-
-The element will open when it receives the class value `wd-open`. See [action method](WD-JS-DOM-Tools#action) and [action attribute](WD-ATTR-Action-Tool).
-
 ### Dialog Box
 
 - `wd-window`: Defines a centralized dialog box.
@@ -254,17 +248,20 @@ The element will open when it receives the class value `wd-open`. See [action me
 __Note__: The element will open when it receives the class value `wd-open`. See [action method](WD-JS-DOM-Tools#action) and [action attribute](WD-ATTR-Action-Tool). When it is inserted in a container with the value `wd-modal`, who should receive the value `wd-open` is the parent container only.
 
 ```html
-<button type="button" data-wd-action="open{#window}">Open</button>
-
-<aside class="wd-window" id="window">
+<aside class="wd-window wd-open">
 	<h3>Hello!</h3>
-	<button type="button" data-wd-action="close{#window}">Close</button>
 </aside>
 ```
 
+### Background
+
+- `wd-modal`: Sets a background for displaying the dialog box, preventing the elements of the main window from being manipulated while the window is open.
+
+The element will open when it receives the class value `wd-open`. See [action method](WD-JS-DOM-Tools#action) and [action attribute](WD-ATTR-Action-Tool).
+
 ```html
-<div class="wd-modal">
-	<aside class="wd-window wd-win-medium">
+<div class="wd-modal wd-open">
+	<aside class="wd-window">
 		<h3>Hello!</h3>
 	</aside>
 </div>
