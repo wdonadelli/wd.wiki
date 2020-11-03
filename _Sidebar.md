@@ -20,7 +20,6 @@
 - [WD ATTR Device Tool](WD-ATTR-Device-Tool)
 - [WD ATTR File Tool](WD-ATTR-File-Tool)
 - [WD ATTR Filter Tool](WD-ATTR-Filter-Tool)
-- [WD ATTR Get Tool](WD-ATTR-Get-Tool)
 - [WD ATTR Load Tool](WD-ATTR-Load-Tool)
 - [WD ATTR Mask Tool](WD-ATTR-Mask-Tool)
 - [WD ATTR Page Tool](WD-ATTR-Page-Tool)

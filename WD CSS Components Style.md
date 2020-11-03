@@ -243,7 +243,13 @@ The element will open when it receives the class value `wd-open`. See [action me
 
 ### Dialog Box
 
-- `wd-window`: Defines a full-screen dialog (default).
+- `wd-window`: Defines a centralized dialog box.
+- `wd-window-full`: Defines a full-screen dialog.
+- `wd-window-top`: Defines a top dialog box.
+- `wd-window-right`: Defines a dialog box on the right.
+- `wd-window-bottom`: Defines a lower dialog box.
+- `wd-window-left`: Defines a dialog box on the left.
+
 
 __Note__: The element will open when it receives the class value `wd-open`. See [action method](WD-JS-DOM-Tools#action) and [action attribute](WD-ATTR-Action-Tool). When it is inserted in a container with the value `wd-modal`, who should receive the value `wd-open` is the parent container only.
 
@@ -255,20 +261,6 @@ __Note__: The element will open when it receives the class value `wd-open`. See 
 	<button type="button" data-wd-action="close{#window}">Close</button>
 </aside>
 ```
-
-
-#### Dialog Box Features
-
-- `wd-win-small`: Defines a small dialog.
-- `wd-win-medium`: Defines a medium dialog.
-- `wd-win-big`: Defines a large dialog.
-- `wd-win-top`: Defines a top dialog box.
-- `wd-win-right`: Defines a dialog box on the right.
-- `wd-win-bottom`: Defines a lower dialog box.
-- `wd-win-left`: Defines a dialog box on the left.
-- `wd-win-note`: Defines a dialog box for notes.
-
-**Note**: All of the above values ​​must be used in conjunction with the `wd-window` value. The default behavior displays a full-screen window.
 
 ```html
 <div class="wd-modal">
