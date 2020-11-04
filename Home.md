@@ -16,3 +16,9 @@ Links to the project:
 - [Style Sheet](https://wdonadelli.github.io/wd/v3/wd/wd.css)
 - [Release Notes](WD-Release-Notes)
 - [Examples](https://wdonadelli.github.io/wd/v3)
+
+## Bibliographic References
+
+ZAKAS, Nicholas C. **Princípio de Orientação a Objetos em Javascript**. 1. ed. Novatec,2014.
+
+JARGAS, Aurelio Marinho. **Expressões Regulares**: uma abordagem divertida. 5. ed. Novatec, 2016.

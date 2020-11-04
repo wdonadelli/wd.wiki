@@ -21,7 +21,7 @@ Content of the elements defined in the attribute.
 ## Attribute
 
 ```html
-<div data-wd-set="attr¹{value¹}attr²{value²}${css¹}&attr${css}...">Content</div>
+<div data-wd-set="attr¹{value¹}attr²{value²}${css¹}&...">Content</div>
 ```
 
 `attr`: Content to be defined:
