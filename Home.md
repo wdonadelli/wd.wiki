@@ -22,3 +22,11 @@ Links to the project:
 ZAKAS, Nicholas C. **Princípio de Orientação a Objetos em Javascript**. 1. ed. Novatec,2014.
 
 JARGAS, Aurelio Marinho. **Expressões Regulares**: uma abordagem divertida. 5. ed. Novatec, 2016.
+
+SILVA, Maurício Samy. **Fundamentos de HTML5 e CSS3**, 1. ed. Novatec, 2015.
+
+LINDSTROM, Steve. **Refatoração de CSS**: organize suas folhas de estilo com sucesso. 1. ed. Novatec, 2017.
+
+BASSETT, Lindsay. **Introdução ao JSON**: um guia para JSON que vai direto ao ponto. 1. ed. Novatec, 2015.
+
+SILVA, Maurício Samy. **JavaScript**: guia do programador. 4. ed. Novatec, 2015
