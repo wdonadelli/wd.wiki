@@ -25,8 +25,8 @@ Links to the project:
 - LINDSTROM, Steve. **Refatoração de CSS**: organize suas folhas de estilo com sucesso. 1. ed. Novatec, 2017.
 - BASSETT, Lindsay. **Introdução ao JSON**: um guia para JSON que vai direto ao ponto. 1. ed. Novatec, 2015.
 - SILVA, Maurício Samy. **JavaScript**: guia do programador. 4. ed. Novatec, 2015.
-- MDN WEB DOCS, available at [](https://developer.mozilla.org/).
-- W3SCHOOLS.COM, available at [](https://www.w3schools.com/).
-- STACKOVERFLOW, available at [](https://stackoverflow.com/).
+- MDN WEB DOCS, available at [https://developer.mozilla.org/]().
+- W3SCHOOLS.COM, available at [https://www.w3schools.com/]().
+- STACKOVERFLOW, available at [https://stackoverflow.com/]().
 
 Among other inspiring and collaborative minds on the world wide web.
