@@ -16,6 +16,15 @@ Sets the text alignment. The suffix [`-child`](WD-Style-Sheet#inheritances) appl
 - `wd-align-bottom`: at the bottom
 
 <!----------------------------------------------------------------------------->
+## Attributes
+
+Displays the content of the attribute after its textual content.
+
+- `wd-attr-cite`: displays the cite
+- `wd-attr-href`: displays the link
+- `wd-attr-title`: displays the title
+
+<!----------------------------------------------------------------------------->
 ## Background Color
 
 Sets the background color. The suffix [`-child`](WD-Style-Sheet#inheritances) applies.

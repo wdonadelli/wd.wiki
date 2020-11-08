@@ -106,6 +106,22 @@ The characters `??` indicate the column to have the behavior applied. The column
 ```
 
 <!----------------------------------------------------------------------------->
+## Details
+
+Defines a hidden block element that will be displayed if it contains the class attribute `wd-open`. See [action method](WD-JS-DOM-Tools#action) and [action attribute](WD-ATTR-Action-Tools).
+
+- `wd-details`: defines the behavior in the container
+
+```html
+<div class="wd-details">
+	<p>Hidden content</p>
+</div>
+<div class="wd-details wd-open">
+	<p>Displayed content</p>
+</div>
+```
+
+<!----------------------------------------------------------------------------->
 ## Grid
 
 Sets the display of the child elements as inline blocks separated from each other by an empty space.
@@ -210,7 +226,6 @@ It allows the creation of a hidden box that is displayed when resting the mouse 
 	<div class="wd-tip-hover-top">Hello!</div>
 </div>
 ```
-
 
 #### Click
 
