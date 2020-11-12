@@ -22,4 +22,4 @@ Links to version 1 (deprecated):
 - [Javascript](https://wdonadelli.github.io/wd/v1/wd/wd.js)
 - [Style Sheet](https://wdonadelli.github.io/wd/v1/wd/wd.css)
 
-_Willian Donadelli_ (<wdonadelli@gmail.com>), 2020-08-14
+_Willian Donadelli_ (<wdonadelli@gmail.com>), 2020-11-11
