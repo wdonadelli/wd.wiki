@@ -31,7 +31,7 @@ Returns a list containing the names (string) of the methods and attributes of th
 
 ### send
 
-Tool to execute web requests.
+Tool to execute web requests. Returns the object itself.
 
 ```js
 send(action, callback, method, async)

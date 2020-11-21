@@ -1,5 +1,32 @@
 # WD Release Notes
 
+## v3.2.0
+
+### CSS
+
+- Created the class attribute `wd-border-box` (`wd-border-box-child`).
+- The formatting of the child elements (`h1`, `h2` and `blockquote`) of the class attribute `wd-report` was changed.
+- The formatting of the `code` element has been changed.
+- The formatting of the class element `wd-attr-href` has been changed.
+- The formatting of the class element `wd-icon-...` has been changed.
+- The formatting of the textual content of the buttons has been changed to not allow line breaks.
+- The display of the container formed by the class attribute `wd-code` has been changed to not allow line breaks and allow horizontal movement.
+
+### JS
+
+- Changed the return of the `send` method, now the object itself is returned.
+- Changed the return of web requests to incorporate treatment of known errors.
+
+_2020-11-20_
+
+## Versioning notes
+
+The general version of the library is obtained from the sum of the innovations and corrections of the libraries individually.
+
+For example, if the _wd.js_ library is at _v3.1.2_ and the _wd.css_ library is at _v3.0.1_, the general version is _v3.1.3_.
+
+_2020-11-18_
+
 ## v3.0.0
 
 After implementing changes in the names of the methods and attributes of the JavaScript library, as well as changes in behavior and simplification in the names of the attributes of the CSS library, there was a need to upgrade.

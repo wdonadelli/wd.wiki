@@ -81,6 +81,11 @@ Sets the container border. The suffix [`-child`](WD-Style-Sheet#inheritances) ap
 - `wd-xxborder-top`: top border (level 3)
 - ...
 
+### Closing the block
+
+- `wd-border-box`: Adds a thin transparent border to close the block in situations where the dimensions of the child element exceed the limits of the parent element due to the `box-sizing` attribute being set to `border-box`.
+
+
 <!----------------------------------------------------------------------------->
 ## Buddy
 
