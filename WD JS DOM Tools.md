@@ -108,8 +108,8 @@ data(list)
 
 ```js
 wd(document.body).data({
-	value:   "value 1",
-	myValue: "value 2"
+	value:   "value 1", /* data-value="value 1" */
+	myValue: "value 2"  /* data-my-value="value 2" */
 });
 
 wd$("div").data(null);
