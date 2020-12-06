@@ -108,7 +108,7 @@ data(list)
 
 ```js
 wd(document.body).data({
-	value:   "value 1", /* data-value="value 1" */
+	value:   "value 1", /* data-value="value 1"    */
 	myValue: "value 2"  /* data-my-value="value 2" */
 });
 
@@ -212,6 +212,12 @@ run(method)
 
 `method`: The argument is the function to be performed for each element of the object. The function accepts an argument that will reference the elements individually.
 
+```js
+wd$("div").run(function(x) {
+	x.style.color = "#000000"
+});
+```
+
 ### sort
 
 It is a method that sorts the child elements in ascending or descending order. **[Returns the object itself](#self-return)**.
@@ -233,6 +239,13 @@ style(list)
 ```
 
 `list`: It is an object whose keys and values ​​represent, respectively, CSS attributes and values. Keys can be in CSS or camelCase style. If the value is null the value of the style attribute will be empty. If the attribute does not exist, it can be ignored.
+
+```js
+wd$("div").style({
+	backgroundColor: "#000000",
+	color: "#FFFFFF"
+});
+```
 
 ### toString
 
