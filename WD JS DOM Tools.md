@@ -87,6 +87,15 @@ class(list)
 
 `list`: It is an object that accepts three keys: "add", "del" and "toggle", executed in this order. The key values ​​are strings that represent the value to be added, removed, or toggled, respectively. If there are more than one attribute to set, the values ​​must be separated by white space. If the value is null the value of the class attribute will be empty.
 
+```js
+wd(document.body).class({
+	add: "css1 css2",
+	del: "css3"
+});
+
+wd$("div").class(null);
+```
+
 ### data
 
 It is a method that that manipulates the data attribute. **[Returns the object itself](#self-return)**.
@@ -96,6 +105,15 @@ data(list)
 ```
 
 `list`: It is an object whose keys and values ​​represent the names of the attributes and their values, respectively. Composite attributes can be represented by dashes or camelCase. If the key's value is null, the attribute's value is removed from the element and if the argument is null, all keys in the "dataset" attribute are cleared.
+
+```js
+wd(document.body).data({
+	value:   "value 1",
+	myValue: "value 2"
+});
+
+wd$("div").data(null);
+```
 
 ### filter
 
@@ -136,7 +154,7 @@ handler(input, remove)
 ```js
 wd(window).handler({
 	click: function1,
-	load: function2
+	load:  function2
 }).handler({
 	click: function3
 });
