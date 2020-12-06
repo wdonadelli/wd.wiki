@@ -11,13 +11,14 @@
 - The formatting of the class element `wd-icon-...` has been changed.
 - The formatting of the textual content of the buttons has been changed to not allow line breaks.
 - The display of the container formed by the class attribute `wd-code` has been changed to not allow line breaks and allow horizontal movement.
+- Added the possibility of line numbering with the element `span` in `wd-code`.
 
 ### JS
 
 - Changed the return of the `send` method, now the object itself is returned.
 - Changed the return of web requests to incorporate treatment of known errors.
 
-_2020-11-20_
+_2020-12-05_
 
 ## Versioning notes
 

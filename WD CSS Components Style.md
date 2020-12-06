@@ -36,6 +36,7 @@ Defines a space for writing computational coding. The highlights of the code are
 - `q`: The HTML tag defines formatting for strings.
 - `samp`: The HTML tag defines formatting for returns.
 - `var`: The HTML tag define formatting for values.
+- `span`: defines a numbered line (must be a direct child of the container and contain all the elements of that line)
 
 ```html
 <pre class="wd-code">

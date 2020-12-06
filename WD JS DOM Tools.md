@@ -133,6 +133,15 @@ handler(input, remove)
 
 `remove`: (optional) If true, the methods entered will be removed from the events.
 
+```js
+wd(window).handler({
+	click: function1,
+	load: function2
+}).handler({
+	click: function3
+});
+```
+
 ### item
 
 It is a method that returns the element contained in the element set from its numeric reference information.
