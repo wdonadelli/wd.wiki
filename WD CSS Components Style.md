@@ -107,25 +107,6 @@ The characters `??` indicate the column to have the behavior applied. The column
 ```
 
 <!----------------------------------------------------------------------------->
-## Grid
-
-Sets the display of the child elements as inline blocks separated from each other by an empty space.
-
-### Parent Element
-
-- `wd-grid`: Suitable for textual content.
-- `wd-hgrid`: Suitable for element containers (horizontal).
-- `wd-vgrid`: Suitable for element containers (vertical).
-
-```html
-<div class="wd-grid">
-	<span>Item 1</span>
-	<span>Item 2</span>
-	...
-</div>
-```
-
-<!----------------------------------------------------------------------------->
 ## Form Input Messages
 
 Enables you to display an informational (`input`, `select`, `textarea`, `button`) or alert message (`input`, `select`, `textarea`) when the form element receives focus. The alert message has priority over the informational message and will be displayed if the value of the field does not comply with the specified (low compatibility).
@@ -148,6 +129,45 @@ The message container must be the __next sibling__ of the form element.
 	<span class="wd-form-msg-warn">Alert message</span>
 </div>
 ```
+
+<!----------------------------------------------------------------------------->
+## Grid
+
+Sets the display of the child elements as inline blocks separated from each other by an empty space.
+
+### Parent Element
+
+- `wd-grid`: Suitable for textual content.
+- `wd-hgrid`: Suitable for element containers (horizontal).
+- `wd-vgrid`: Suitable for element containers (vertical).
+
+```html
+<div class="wd-grid">
+	<span>Item 1</span>
+	<span>Item 2</span>
+	...
+</div>
+```
+
+<!----------------------------------------------------------------------------->
+## In Line
+
+Sets the display of child elements as horizontally aligned sliding blocks.
+
+### Parent Element
+
+- `wd-line`: Suitable for generic element containers
+- `wd-hline`: Suitable for element containers (horizontal).
+- `wd-vline`: Suitable for element containers (vertical).
+
+```html
+<div class="wd-hline">
+	<span>Item 1</span>
+	<span>Item 2</span>
+	...
+</div>
+```
+
 
 <!----------------------------------------------------------------------------->
 ## Report

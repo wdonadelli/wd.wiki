@@ -254,6 +254,16 @@ Defines a pre-positioned icon in the textual content. As they are HTML symbols, 
 - `wd-icon-tv`: Icon representing a TV.
 - `wd-icon-cam`: Icon representing a camera.
 
+### Custom
+
+- `wd-icon-custom`: It allows the definition of an icon from an image.
+
+To define the image it is necessary to use the attribute `style`:
+
+```html
+<h1><span style="background-image: url(image path);" class="wd-icon-custom"></span> My Icon</h1>
+```
+
 <!----------------------------------------------------------------------------->
 ## Margin
 
