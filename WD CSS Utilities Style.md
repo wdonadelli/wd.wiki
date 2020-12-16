@@ -256,12 +256,10 @@ Defines a pre-positioned icon in the textual content. As they are HTML symbols, 
 
 ### Custom
 
-- `wd-icon-custom`: It allows the definition of an icon from an image.
-
-To define the image it is necessary to use the attribute `style`:
+- `wd-icon-custom`: It allows the definition of an icon from an image (`img` object).
 
 ```html
-<h1><span style="background-image: url(image path);" class="wd-icon-custom"></span> My Icon</h1>
+<h1><img src="image path" class="wd-icon-custom" /> My Icon</h1>
 ```
 
 <!----------------------------------------------------------------------------->
