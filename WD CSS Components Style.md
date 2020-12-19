@@ -133,13 +133,14 @@ The message container must be the __next sibling__ of the form element.
 <!----------------------------------------------------------------------------->
 ## Grid
 
-Sets the display of the child elements as inline blocks separated from each other by an empty space.
+Sets the display of child elements as inline blocks aligned in the center.
 
 ### Parent Element
 
-- `wd-grid`: Suitable for textual content.
-- `wd-hgrid`: Suitable for element containers (horizontal).
-- `wd-vgrid`: Suitable for element containers (vertical).
+- `wd-grid`: Defines short title inline blocks.
+- `wd-hgrid`: Defines inline blocks of the landscape type.
+- `wd-sgrid`: Defines inline blocks of the square type.
+- `wd-vgrid`: Defines inline portrait blocks.
 
 ```html
 <div class="wd-grid">
@@ -152,13 +153,14 @@ Sets the display of the child elements as inline blocks separated from each othe
 <!----------------------------------------------------------------------------->
 ## In Line
 
-Sets the display of child elements as horizontally aligned sliding blocks.
+Sets the display of child elements as horizontally aligned inline blocks (without line break).
 
 ### Parent Element
 
-- `wd-line`: Suitable for generic element containers
-- `wd-hline`: Suitable for element containers (horizontal).
-- `wd-vline`: Suitable for element containers (vertical).
+- `wd-line`: Defines inline blocks in a generic way.
+- `wd-hline`: Defines inline blocks of the landscape type.
+- `wd-sline`: Defines inline blocks of the square type.
+- `wd-vline`: Defines inline portrait blocks.
 
 ```html
 <div class="wd-hline">

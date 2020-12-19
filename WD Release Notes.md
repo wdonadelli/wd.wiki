@@ -12,14 +12,15 @@
 - The formatting of the textual content of the buttons has been changed to not allow line breaks.
 - The display of the container formed by the class attribute `wd-code` has been changed to not allow line breaks and allow horizontal movement.
 - Added the possibility of line numbering with the element `span` in `wd-code`.
-- Created the `wd-icon-custom`, `wd-line`, `wd-vline` and `wd-hline` class attributes.
+- Created the `wd-icon-custom`, `wd-line`, `wd-hline`, `wd-sline`, `wd-vline` and `wd-sgrid` class attributes.
+- Removed the default margin for the class attribute `wd-grid` and related classes.
 
 ### JS
 
 - Changed the return of the `send` method, now the object itself is returned.
 - Changed the return of web requests to incorporate treatment of known errors.
 
-_2020-12-12_
+_2020-12-18_
 
 ## Versioning notes
 
