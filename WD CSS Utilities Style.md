@@ -40,6 +40,8 @@ Sets the background color. The suffix [`-child`](WD-Style-Sheet#inheritances) ap
 - `wd-bg-brown`: brown
 - `wd-bg-pink`: pink
 - `wd-bg-purple`: purple
+- `wd-bg-none`: transparent
+- `wd-bg-basic`: black and white
 
 <!----------------------------------------------------------------------------->
 ## Background Image
