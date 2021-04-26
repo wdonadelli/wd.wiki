@@ -2,7 +2,7 @@
 
 This object is returned in cases where the value of the `input` argument corresponds to a numeric value. The `type` attribute returns "number".
 
-In the case of String, to be considered a number, its content must be in numeric format and the values ​`​Infinite` and `-Infinite` must be accompanied by the respective signs (+/-).
+In the case of String, to be considered a number, its content must be in numeric format and the values ​`​Infinite` and `-Infinite` must be accompanied by the respective signs (+/-). Percentage values are also considered numbers (`"10%"` is equal to `0.1`, e.g.).
 
 ## Attributes
 

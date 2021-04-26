@@ -8,6 +8,7 @@
 - Update of the `format` method for information framed as a date.
 - Creation of the `matrix` method for objects framed as arrays.
 - Creation of the `data-wd-edit` attribute.
+- Percentage values are now considered numbers.
 - Small repairs with less impact.
 
 ### CSS v3.2.0
