@@ -58,9 +58,17 @@ It is a attribute that gets the number of days in a month.
 
 ### year
 
-It is a attribute that that gets/sets the value of the year (1-9999). If you set a value beyond the limits, the date will be adapted.
+It is a attribute that gets/sets the value of the year (1-9999). If you set a value beyond the limits, the date will be adapted.
 
 You can use the shortcut attribute `y`.
+
+### wDays
+
+It is an attribute that returns the number of working days until the present date.
+
+### wDaysYear
+
+It is an attribute that returns the number of working days in the year.
 
 ## Methods
 
@@ -88,7 +96,9 @@ format(string, locale)
 - #w short name of the day of week.
 - #W long name of the day of week.
 - %l days in the year.
-- %c days remaining for the end of the year. 
+- %c days remaining for the end of the year.
+- %b Business days in the year until the specified date.
+- %B Business days in the year.
 
 `locale`: (optional) Consists of a string representing the location (e.g. "pt-BR"). If not set, the location will be the one entered in the lang attribute of the html tag, the provided browser value or "en-US".
 

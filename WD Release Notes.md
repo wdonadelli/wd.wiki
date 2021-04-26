@@ -1,8 +1,32 @@
 # WD Release Notes
 
+## v3.4.0
+
+### JS v3.2.0
+
+- Creation of the `wDays` and `wDaysYear` attributes for the information framed as a date.
+- Update of the `format` method for information framed as a date.
+- Creation of the `matrix` method for objects framed as arrays.
+- Creation of the `data-wd-edit` attribute.
+- Small repairs with less impact.
+
+### CSS v3.2.0
+
+-
+-
+-
+-
+-
+-
+-
+-
+
+_Awaiting publication_
+
+
 ## v3.2.0
 
-### CSS
+### CSS v3.1.0
 
 - Created the class attribute `wd-border-box` (`wd-border-box-child`).
 - The formatting of the child elements (`h1`, `h2` and `blockquote`) of the class attribute `wd-report` was changed.
@@ -16,7 +40,7 @@
 - Removed the default margin for the class attribute `wd-grid` and related classes.
 - Color palette has been changed.
 
-### JS
+### JS v3.1.0
 
 - Changed the return of the `send` method, now the object itself is returned.
 - Changed the return of web requests to incorporate treatment of known errors.

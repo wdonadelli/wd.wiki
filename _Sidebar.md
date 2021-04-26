@@ -18,6 +18,7 @@
 - [WD ATTR Config Tool](WD-ATTR-Config-Tool)
 - [WD ATTR Data Tool](WD-ATTR-Data-Tool)
 - [WD ATTR Device Tool](WD-ATTR-Device-Tool)
+- [WD ATTR Edit Tool](WD-ATTR-Edit-Tool)
 - [WD ATTR File Tool](WD-ATTR-File-Tool)
 - [WD ATTR Filter Tool](WD-ATTR-Filter-Tool)
 - [WD ATTR Load Tool](WD-ATTR-Load-Tool)

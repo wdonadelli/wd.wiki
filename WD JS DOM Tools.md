@@ -180,6 +180,20 @@ load(html)
 
 `html`: (optional) It's HTML content.
 
+### matrix
+
+It is a method that obtains the data from tables (tag table) and converts them to the format of numbers or text, as the case may be.
+
+```js
+matrix()
+```
+
+The method returns a list of objects, the size of which depends on the number of tables entered in the input field, containing the following attributes:
+
+- `title`: Records the name of the table.
+- `header`: List containing the column names of the table.
+- `matrix`: Two-dimensional list whose primary index identifies the rows and the secondary index identifies the columns (`[rows, columns]`).
+
 ### page
 
 It is a method that divides the child elements into defined quantity groups and display a given group, leaving the others inhibited.  **[Returns the object itself](#self-return)**.
