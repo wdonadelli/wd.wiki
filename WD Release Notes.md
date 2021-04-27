@@ -13,14 +13,8 @@
 
 ### CSS v3.2.0
 
--
--
--
--
--
--
--
--
+- Creation of class attributes wd-plain, wd-plain-child, wd-b-none, wd-b-none-child, wd-i-none, wd-i-none-child, wd-line-none, wd-line-none-child, wd-mark-none, wd-mark-none-child, wd-fg-none, wd-padding-none, wd-padding-none-child, wd-margin-none, wd-margin-none-child, wd-border-none, wd-border-none-child, wd-radius-none, wd-radius-none-child, wd-shadow-none, wd-shadow-none-child, wd-cloud-none, wd-cloud-none-child, wd-shadow-none, wd-shadow-none-child, wd-cloud-none, wd-cloud-none-child, wd-opaque-none and wd-opaque-none-child.
+- Changing color schemes.
 
 _Awaiting publication_
 

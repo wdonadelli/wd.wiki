@@ -69,6 +69,7 @@ Sets the container border. The suffix [`-child`](WD-Style-Sheet#inheritances) ap
 - `wd-border`: border (level 1)
 - `wd-xborder`: border (level 2)
 - `wd-xxborder`: border (level 3)
+- `wd-border-none`: without border.
 
 ### Qualitative behavior
 
@@ -117,6 +118,7 @@ Sets cloud on the element.
 - `wd-cloud-leave`: defined behavior when removing the mouse from the element*
 - `wd-cloud-in`: behavior defined when entering the mouse into the parent container.
 - `wd-cloud-out`: behavior defined when exiting with the mouse from the parent container.
+- `wd-cloud-none`: without cloud/shadow.
 
 \* The suffix [`-child`](WD-Style-Sheet#inheritances) applies.
 
@@ -150,6 +152,7 @@ Sets the font color. The suffix [`-child`](WD-Style-Sheet#inheritances) applies.
 - `wd-fg-brown`: brown
 - `wd-fg-pink`: pink
 - `wd-fg-purple`: purple
+- `wd-fg-none`: basic black
 
 <!----------------------------------------------------------------------------->
 ## Icon
@@ -274,6 +277,7 @@ Sets the container margin. The suffix [`-child`](WD-Style-Sheet#inheritances) ap
 - `wd-margin`: margin (level 1)
 - `wd-xmargin`: margin (level 2)
 - `wd-xxmargin`: margin (level 3)
+- `wd-margin-none`: without margin.
 
 ### Qualitative behavior
 
@@ -298,6 +302,7 @@ Sets opacity on the element.
 - `wd-opaque-leave`: defined behavior when removing the mouse from the element*
 - `wd-opaque-in`: behavior defined when entering the mouse into the parent container.
 - `wd-opaque-out`: behavior defined when exiting with the mouse from the parent container.
+- `wd-opaque-none`: without opacity.
 
 \* The suffix [`-child`](WD-Style-Sheet#inheritances) applies.
 
@@ -313,6 +318,7 @@ Sets the container padding. The suffix [`-child`](WD-Style-Sheet#inheritances) a
 - `wd-padding`: padding (level 1)
 - `wd-xpadding`: padding (level 2)
 - `wd-xxpadding`: padding (level 3)
+- `wd-padding-none`: without padding.
 
 ### Qualitative behavior
 
@@ -357,6 +363,7 @@ Sets the container border radius. The suffix [`-child`](WD-Style-Sheet#inheritan
 - `wd-radius-right`: right border radius (ne and se)
 - `wd-radius-bottom`: bottom border radius (se and sw)
 - `wd-radius-left`: left border radius (sw and nw)
+- `wd-radius-none`: without border radius.
 
 <!----------------------------------------------------------------------------->
 ## Shadow
@@ -368,6 +375,7 @@ Sets shadow on the element.
 - `wd-shadow-leave`: defined behavior when removing the mouse from the element*
 - `wd-shadow-in`: behavior defined when entering the mouse into the parent container.
 - `wd-shadow-out`: behavior defined when exiting with the mouse from the parent container.
+- `wd-shadow-none`: without cloud/shadow.
 
 \* The suffix [`-child`](WD-Style-Sheet#inheritances) applies.
 
@@ -410,6 +418,14 @@ Styles in order to apply textual formatting, meeting the need to use specific HT
 - `wd-i`: underlined
 - `wd-s`: strikethrough
 - `wd-mark`: highlighted
+
+To cancel formatting:
+
+- `wd-b-none`: bold
+- `wd-i-none`: italic
+- `wd-line-none`: underlined and strikethrough
+- `wd-mark-none`: highlighted
+- `wd-plain`: all
 
 <!----------------------------------------------------------------------------->
 ## Upon
