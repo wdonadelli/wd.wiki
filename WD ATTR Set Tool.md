@@ -26,9 +26,13 @@ Content of the elements defined in the attribute.
 
 `attr`: Content to be defined:
 
-- text
-- value
-- class
+- text (set)
+- value (set)
+- class (set)
+- join (add text)
+- acss (add CSS atribute)
+- dcss (del CSS atribute)
+- tcss (toggle CSS atribute)
 
 `value`: Value of textual content or attribute, as appropriate.
 

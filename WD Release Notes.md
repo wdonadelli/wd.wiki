@@ -8,6 +8,7 @@
 - Update of the `format` method for information framed as a date.
 - Creation of the `matrix` method for objects framed as arrays.
 - Creation of the `data-wd-edit` attribute.
+- Creation of the `join`, `acss`, `dcss` and `tcss` attributes to the `data-wd-set` attribute.
 - Percentage values are now considered numbers.
 - Small repairs with less impact.
 
@@ -17,7 +18,6 @@
 - Changing color schemes.
 
 _Awaiting publication_
-
 
 ## v3.2.0
 
