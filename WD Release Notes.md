@@ -1,75 +1,37 @@
-# WD Release Notes
+# WD Release Notes v4
 
-## v3.4.0
+For this version update, some methods and attributes had their functioning, their nomenclature or their concepts changed compared to the previous version.
 
-### JS v3.2.0
+The most significant change is the complete abandonment of the attempt to make the libraries compatible with the Internet Explorer browser.
 
-- Creation of the `wDays` and `wDaysYear` attributes for the information framed as a date.
-- Update of the `format` method for information framed as a date.
-- Creation of the `matrix` method for objects framed as arrays.
-- Creation of the `data-wd-edit` attribute.
-- Creation of the `join`, `acss`, `dcss` and `tcss` attributes to the `data-wd-set` attribute.
-- Percentage values are now considered numbers.
-- Small repairs with less impact.
+We tried not to use tools whose implementation is relatively recent, but it is not possible to guarantee such positioning, which suggests the use of updated browsers.
 
-### CSS v3.2.0
+The current version is practically incompatible with the previous version, which is discontinued due to the difficulty in keeping it running.
 
-- Creation of class attributes wd-plain, wd-plain-child, wd-b-none, wd-b-none-child, wd-i-none, wd-i-none-child, wd-line-none, wd-line-none-child, wd-mark-none, wd-mark-none-child, wd-fg-none, wd-padding-none, wd-padding-none-child, wd-margin-none, wd-margin-none-child, wd-border-none, wd-border-none-child, wd-radius-none, wd-radius-none-child, wd-shadow-none, wd-shadow-none-child, wd-cloud-none, wd-cloud-none-child, wd-shadow-none, wd-shadow-none-child, wd-cloud-none, wd-cloud-none-child, wd-opaque-none and wd-opaque-none-child.
-- Changing color schemes.
+## Project Versioning Rule
 
-_2021-04-28_
+The global version of the library is obtained from the sum of the innovations and corrections of the individual libraries, sharing the main value.
 
-## v3.2.0
+For example, if the Javascript library version is 4.1.2 and the CSS library version is 4.0.1, the project version is 4.1.3.
 
-### CSS v3.1.0
+The versioning components, from left to right, are integers separated by the dot character that represent: _main identifier_._innovations_._corrections_.
 
-- Created the class attribute `wd-border-box` (`wd-border-box-child`).
-- The formatting of the child elements (`h1`, `h2` and `blockquote`) of the class attribute `wd-report` was changed.
-- The formatting of the `code` element has been changed.
-- The formatting of the class element `wd-attr-href` has been changed.
-- The formatting of the class element `wd-icon-...` has been changed.
-- The formatting of the textual content of the buttons has been changed to not allow line breaks.
-- The display of the container formed by the class attribute `wd-code` has been changed to not allow line breaks and allow horizontal movement.
-- Added the possibility of line numbering with the element `span` in `wd-code`.
-- Created the `wd-icon-custom`, `wd-line`, `wd-hline`, `wd-sline`, `wd-vline`, `wd-sgrid`, `wd-bg-none` and `wd-bg-basic` class attributes.
-- Removed the default margin for the class attribute `wd-grid` and related classes.
-- Color palette has been changed.
+## Previous versions
 
-### JS v3.1.0
+If you want to follow the evolution of the project, you can consult the previous versions (all discontinued) through the links below:
 
-- Changed the return of the `send` method, now the object itself is returned.
-- Changed the return of web requests to incorporate treatment of known errors.
+- [Docs](https://wdonadelli.github.io/wd/docs/)
+- [Sources](https://wdonadelli.github.io/wd/v1/wd/source)
+- [Labs](https://wdonadelli.github.io/wd/lab/v3)
 
-_2020-12-20_
+## Old YouTube Demo Videos (v2)
 
-## Versioning notes
+- [WD Web Libraries - Ordering DOM](https://youtu.be/DcuxvjcYz3U)
+- [WD Web Libraries - Search filter](https://youtu.be/7A_kB5yXU7U)
+- [WD Web Libraries - Sorting table columns](https://youtu.be/Zfy83ThpUjI)
+- [WD Web Libraries - Responsive style](https://youtu.be/lBXmARk2Gp8)
+- [WD Web Libraries - Loading external pages](https://youtu.be/ixHghH22Bhs)
+- [WD Web Libraries - building standard blocks by repetition](https://youtu.be/Up1B6ZwE89k)
+- [WD Web Libraries - Inserting masks](https://youtu.be/R7oTG-KK9yE)
 
-The general version of the library is obtained from the sum of the innovations and corrections of the libraries individually.
-
-For example, if the _wd.js_ library is at _v3.1.2_ and the _wd.css_ library is at _v3.0.1_, the general version is _v3.1.3_.
-
-_2020-11-18_
-
-## v3.0.0
-
-After implementing changes in the names of the methods and attributes of the JavaScript library, as well as changes in behavior and simplification in the names of the attributes of the CSS library, there was a need to upgrade.
-
-With the change in the version, it was decided to deactivate features from the previous version in order to eliminate duplicates and simplify the tools.
-
-A new [manual](https://github.com/wdonadelli/wd/wiki) has been added to the GitHub wiki area as well as an area for demonstrating [examples](https://wdonadelli.github.io/wd/v3).
-
-If you want to view previous versions, the links below can be used:
-
-Links to version 2 (deprecated):
-
-- [Manual](https://wdonadelli.github.io/wd/v2)
-- [Javascript](https://wdonadelli.github.io/wd/v2/wd/wd.js)
-- [Style Sheet](https://wdonadelli.github.io/wd/v2/wd/wd.css)
-
-Links to version 1 (deprecated):
-
-- [Manual](https://wdonadelli.github.io/wd/v1/)
-- [Javascript](https://wdonadelli.github.io/wd/v1/wd/wd.js)
-- [Style Sheet](https://wdonadelli.github.io/wd/v1/wd/wd.css)
-
-_Willian Donadelli_ (<wdonadelli@gmail.com>), 2020-11-11
+_Willian Donadelli_ (<wdonadelli@gmail.com>)

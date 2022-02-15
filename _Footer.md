@@ -1,1 +1,1 @@
-WD Web Libraries v3.4.0 ([Release Notes](WD-Release-Notes))
+WD Web Libraries v4.0.0 ([Release Notes](WD-Release-Notes))
