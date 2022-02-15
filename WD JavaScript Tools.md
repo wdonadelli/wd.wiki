@@ -1,8 +1,8 @@
 # WD JavaScript Tools
 
-Este módulo de biblioteca consiste em um conjunto de ferramentas JavaScript implementadas através de métodos e atributos que, dependendo da natureza do elemento, retornam um determinado objeto com atributos e métodos específicos.
+This library module consists of a set of JavaScript tools implemented through methods and attributes that, depending on the nature of the element, return a given object with specific attributes and methods.
 
-O conjunto de ferramentas é chamado pela função `wd`, uma constante. Essa função recebe um argumento que definirá o objeto a ser retornado e as respectivas ferramentas vinculantes. Sua sintax é a seguinte:
+The toolset is called by the `wd` function, a constant. This function takes an argument that will define the object to be returned and the respective binding tools. Its syntax is as follows:
 
 ```js
 wd(value)
@@ -11,6 +11,10 @@ wd(value)
 ## Element Types
 
 The generic attribute `type` returns the nature of the element given in the argument in string format.
+
+```js
+wd(value).type
+```
 
 The argument, depending on its nature, can be informed in the standard JavaScript format or in the form of a String with certain characteristics. Whitespace, in the case of Strings, at the beginning and at the end <u>will be ignored</u>.
 
@@ -51,35 +55,22 @@ Below is a table informing the existing types:
 |Javascript String object that doesn't fit into other types.|text||
 |Types not previously specified|unknown||
 
+## WD Static Methods and Properties
 
+The `wd` function has the following static properties of type "getter":
 
+|Properties|Type|Description|
+|:---------|:--:|:----------|
+|`wd.version`|Getter|Returns the library version identifier.|
+|`wd.lang`|Getter|Returns the language defined on the page or by the browser.|
+|`wd.today`|Getter|Returns an object of type "date" whose value is the current date.|
+|`wd.now`|Getter|Returns an object of type "time" whose value is the current time.|
+|`wd.$(text css, dom root = document)`|Method|Returns the equivalent of `wd(root.querySelector(css)`.|
+|`wd.$$(text css, dom root = document)`|Method|Returns the equivalent of `wd(root.querySelectorAll(css)`.|
 
+## Categories
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-The returned object has seven specific categories and a generic category whose attributes and methods are shared with the others. These categories are divided as follows:
+For organizational purposes, the tool categories have been defined according to the returned object as follows:
 
 - [WD JS Shared Tools](WD-JS-Shared-Tools)
 - [WD JS Array Tools](WD-JS-Array-Tools)
