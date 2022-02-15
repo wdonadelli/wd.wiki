@@ -19,8 +19,8 @@ Below is a table informing the existing types:
 |Description|Type|Example|
 |:----------|:--:|:-----:|
 |JavaScript null value|null||
-|Empty string|null|`""` `''`|
-|String with blank characters|null|`"   "` `'   '`|
+|Empty string|null|`""`|
+|String with blank characters|null|`"   "`|
 |JavaScript undefined value|undefined||
 |Javascript boolean value|boolean||
 |Javascript Boolean object|boolean||
@@ -40,13 +40,13 @@ Below is a table informing the existing types:
 |String in date format: DD/MM/YYYY|date|`"15/04/2010"`|
 |String in date format: MM.DD.YYYY|date|`"04.15.2010"`|
 |String in date format: YYYY-MM-DD|date|`"2010-04-15"`|
-|String in time format: HH:MM AMPM|time|`"9:45pm" "09:45 AM"`|
-|String in time format: HH:MM:SS|time|`"9:45" "09:45" "24:45:00" "00:45"`|
+|String in time format: HH:MM AMPM|time|`"9:45pm"`, `"09:45 AM"`|
+|String in time format: HH:MM:SS|time|`"9:45"`, `"09:45"`, `"24:45:00"`, `"00:45"`|
 |Javascript number value, except NaN|number||
 |Javascript Number object, except NaN;|number||
-|String in number format, except NaN and Infinity|number|`" 1 " "-3e10" ".45"`|
-|String in factorial format|number|`"1!" "3!"`|
-|String in percentage format|number|`"-4.56%" "3.4e-2%"`|
+|String in number format, except NaN and Infinity|number|`"1"`, `"-3e10"`, `".45"`|
+|String in factorial format|number|`"1!"`, `"3!"`|
+|String in percentage format|number|`"-4.56%"`, `"3.4e-2%"`|
 |Javascript string value that doesn't fit into other types.|text||
 |Javascript String object that doesn't fit into other types.|text||
 |Types not previously specified|unknown||
