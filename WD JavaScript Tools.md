@@ -100,8 +100,8 @@ Below is an informative table regarding the values returned referring to the `to
 |object||default object behavior|object JSON format|
 |text||default string behavior|default string behavior|
 |number||default number behavior|default number behavior|
-|number|`Infinity`|default number behavior|`\"&#x002B;&#x221E;\"`|
-|number|`-Infinity`|default number behavior|`\"&#x2212;&#x221E;\"`|
+|number|`Infinity`|default number behavior|"&#x002B;&#x221E;"|
+|number|`-Infinity`|default number behavior|"&#x2212;&#x221E;"|
 |time||`3600*HH + 60*MM + SS`|`"HH:MM:SS"`|
 |data||`[Date Object].valueOf() / (24*60*60*1000)`|`"YYYY-MM-DD"`|
 |array||array copy|array JSON format|
