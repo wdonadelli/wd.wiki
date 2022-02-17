@@ -96,24 +96,123 @@ Below is an informative table regarding the values returned referring to the `to
 |null||`0`|`""`|
 |boolean|`true`|`1`|`"True"`|
 |boolean|`false`|`0`|`"False"`|
-|function||default behavior|default behavior|
-|object||default behavior|JSON format|
-|text||default behavior|default behavior|
-|number||default behavior|default behavior|
-|number|`Infinity`|default behavior|&#x002B;&#x221E;|
-|number|`-Infinity`|default behavior|&#x2212;&#x221E;|
+|function||default function behavior|default function behavior|
+|object||default object behavior|object JSON format|
+|text||default string behavior|default string behavior|
+|number||default number behavior|default number behavior|
+|number|`Infinity`|default number behavior|`"&#x002B;&#x221E;"`|
+|number|`-Infinity`|default number behavior|`"&#x2212;&#x221E;"`|
 |time||`3600*HH + 60*MM + SS`|`"HH:MM:SS"`|
 |data||`[Date Object].valueOf() / (24*60*60*1000)`|`"YYYY-MM-DD"`|
 |array||array copy|array JSON format|
 |dom||a copy of the array with the HTML elements|default array behavior|
 |unknown||default behavior|default behavior|
 
+### send
+
+```js
+wd(value).send(action, callback, method, async)
+```
+
+Tool to execute web requests. Returns the object itself.
+
+|Argument|JS Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`action`|String|Yes|Defines the path/file for sending information.|
+|`callback`|Function|No|Defines the function to be performed during the request (default: `null`).|
+|`method`|String|No|Defines the type of request to be made (default: `"POST"`).|
+|`async`|Boolean|No|Defines whether the request will be asynchronous (default: `true`).|
+
+The `callback` argument accepts an argument that will receive the status of the request, an object with the following characteristics:
+
+|Name|Value|Type|Description|
+|:--:|:---:|:--:|:----------|
+|closed|Boolean|Value|Informs if the request has already been closed.|
+|status|String|Value|Informs the status of the request.|
+|total|Number|Value|Informs the total size (bytes) of the request, if available|
+|loaded|Number|Informs the partial size (bytes) of the request, if available.|
+|request|Object|Value|Returns the request's constructor object (`XMLHttpRequest`).|
+|abort|Function|Void|Stop the request.|
+|time|Getter|Number|Returns the elapsed time of the request in milliseconds.|
+|progress|Getter|Number|Informs, when convenient, the progress of the request (from `0` to `1`).|
+|text|Getter|String|Returns the textual content of the request, if any, its default value being `null`.|
+|xml|Getter|XML DOM|Returns the tree of the XML content of the request, if any, its default value being `null`.|
+|json|Getter|JSON Object|Returns the JSON content of the request, if any, its default value being `null`.|
+|csv|Getter|Array|Returns the contents of a CSV file in array form, if any, its default value being `null`.|
+
+Possible values for the `status` attribute are:
+
+|Value|Description|
+|:---:|:----------|
+|`"UNSENT"`|Requisition not started.|
+|`"OPENED"`|Requisition initiated.|
+|`"HEADERS"`|Header reading performed.|
+|`"LOADING"`|Loading response.|
+|`"UPLOADING"`Updating information.|
+|`"DONE"`|Successfully completed request.|
+|`"NOTFOUND"`|Path/file not found.|
+|`"ABORTED"`|Aborted request.|
+|`"ERROR"`|An error occurred in the request.|
+|`"TIMEOUT"`|Request waiting time ended.|
 
 
+```js
+wd(value).send(
+	"MyFile.php",
+	function(x) {
+		if (x.close)
+			console.log(x.text);
+	},
+	"GET"
+)
+```
 
-For organizational purposes, the tool categories have been defined according to the returned object as follows:
+The information to be sent depends on the content of the `value` argument of the `wd` function:
 
-- [WD JS Shared Tools](WD-JS-Shared-Tools)
+If the data type is `dom`, the information sent will be that available in the HTML form elements that have the `name` attribute defined.
+
+If the send method is `POST`, the data will be stored in a `FormData` object. If the browser does not support the mentioned object, the information will be obtained in the form of textual serialization (`"key1=value1&key2=value2 ..."`), in the same way when the method is `GET`.
+
+**Note**: The behavior is slightly different than when submitting a standard HTML form. For `select` and `file` (`input`) elements, when empty, no information is captured. If there is multiple information, the first value will be assigned to the original `name` attribute. For the following information, values will be assigned to the name followed by an index representing the sequence of information (`"name=value01&name_1=value02&value_2=value03..."`)
+
+If the data type is `number`, the information sent will be that provided by the `valueOf` method.
+
+For the other types of data, the information sent will be that provided by the `toString` method.
+
+The information sent will be in the form of an attribute/value pair `{"value": data}` (POST/FormData) or `"value=data"`.
+
+### signal
+
+```js
+wd(value).signal(title)
+```
+
+Emits a temporary message on the screen with the content of the `value` argument.
+
+|Argument|JS Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`title`|String|No|Defines the message title (default empty).|
+
+### notify
+
+```js
+wd(value).notify(title)
+```
+
+It works the same as the [signal](#signal) method, but issues a notification to the user. If the browser does not contemplate such a task, the [signal](#signal) method is called.
+
+### finite
+
+```js
+wd(value).finite
+```
+
+Attribute (getter) that returns `true` if the `value` argument is a number other than infinity.
+
+## Specific Methods and Attributes
+
+For types `null`, `undefined`, `function`, `boolean`, `object`, `regexp` and `unknown` there are no specific methods. For the others, see the modules below:
+
 - [WD JS Array Tools](WD-JS-Array-Tools)
 - [WD JS Date Tools](WD-JS-Date-Tools)
 - [WD JS DOM Tools](WD-JS-DOM-Tools)

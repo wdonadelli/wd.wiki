@@ -2,7 +2,6 @@
 
 ### [WD JavaScript Tools](WD-JavaScript-Tools)
 
-- [WD JS Shared Tools](WD-JS-Shared-Tools)
 - [WD JS Array Tools](WD-JS-Array-Tools)
 - [WD JS Date Tools](WD-JS-Date-Tools)
 - [WD JS DOM Tools](WD-JS-DOM-Tools)
