@@ -8,13 +8,30 @@ The toolset is called by the `wd` function, a constant. This function takes an a
 wd(value)
 ```
 
-## Element Types
+## WD Static Methods and Properties
 
-The generic attribute `type` returns the nature of the element given in the argument in string format.
+The `wd` function has the following static properties of type "getter":
+
+|Properties|Type|Description|
+|:---------|:--:|:----------|
+|`wd.version`|Getter|Returns the library version identifier.|
+|`wd.lang`|Getter|Returns the language defined on the page or by the browser.|
+|`wd.today`|Getter|Returns an object of type "date" whose value is the current date.|
+|`wd.now`|Getter|Returns an object of type "time" whose value is the current time.|
+|`wd.$(css, root = document)`|Method|Returns the equivalent of `wd(root.querySelector(css))`.|
+|`wd.$$(css, root = document)`|Method|Returns the equivalent of `wd(root.querySelectorAll(css))`.|
+
+## Inherited Methods and Attributes
+
+Below are the methods and attributes common to all objects, regardless of the element informed in the argument.
+
+### type
 
 ```js
 wd(value).type
 ```
+
+The `type` attribute returns the nature of the element given in the argument in string format.
 
 The argument, depending on its nature, can be informed in the standard JavaScript format or in the form of a String with certain characteristics. Whitespace, in the case of Strings, at the beginning and at the end <u>will be ignored</u>.
 
@@ -55,20 +72,44 @@ Below is a table informing the existing types:
 |Javascript String object that doesn't fit into other types.|text||
 |Types not previously specified|unknown||
 
-## WD Static Methods and Properties
+### valueOf
 
-The `wd` function has the following static properties of type "getter":
+```js
+wd(value).valueOf()
+```
 
-|Properties|Type|Description|
-|:---------|:--:|:----------|
-|`wd.version`|Getter|Returns the library version identifier.|
-|`wd.lang`|Getter|Returns the language defined on the page or by the browser.|
-|`wd.today`|Getter|Returns an object of type "date" whose value is the current date.|
-|`wd.now`|Getter|Returns an object of type "time" whose value is the current time.|
-|`wd.$(css, root = document)`|Method|Returns the equivalent of `wd(root.querySelector(css))`.|
-|`wd.$$(css, root = document)`|Method|Returns the equivalent of `wd(root.querySelectorAll(css))`.|
+Method that returns the numeric representation of the element (see [toString](#tostring) method):
 
-## Categories
+### toString
+
+```js
+wd(value).toString()
+```
+
+Method that returns the textual representation of the element.
+
+Below is an informative table regarding the values returned referring to the `toString` and [valueOf](#valueof) methods.
+
+|Type|Value|valueOf|toString|
+|:--:|:---:|:-----:|:------:|
+|undefined||`Infinity`|`"?"`|
+|null||`0`|`""`|
+|boolean|`true`|`1`|`"True"`|
+|boolean|`false`|`0`|`"False"`|
+|function||default behavior|default behavior|
+|object||default behavior|JSON format|
+|text||default behavior|default behavior|
+|number||default behavior|default behavior|
+|number|`Infinity`|&#x002B;&#x221E;|default behavior|
+|number|`-Infinity`|&#x2212;&#x221E;|default behavior|
+|time||`3600*HH + 60*MM + SS`|`"HH:MM:SS"`|
+|data||`[Date Object].valueOf() / (24*60*60*1000)`|`"YYYY-MM-DD"`|
+|array||array copy|array JSON format|
+|dom||a copy of the array with the HTML elements|default array behavior|
+|unknown||default behavior|default behavior|
+
+
+
 
 For organizational purposes, the tool categories have been defined according to the returned object as follows:
 
