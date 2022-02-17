@@ -100,8 +100,8 @@ Below is an informative table regarding the values returned referring to the `to
 |object||default object behavior|object JSON format|
 |text||default string behavior|default string behavior|
 |number||default number behavior|default number behavior|
-|number|`Infinity`|default number behavior|`"&#x002B;&#x221E;"`|
-|number|`-Infinity`|default number behavior|`"&#x2212;&#x221E;"`|
+|number|`Infinity`|default number behavior|`\"&#x002B;&#x221E;\"`|
+|number|`-Infinity`|default number behavior|`\"&#x2212;&#x221E;\"`|
 |time||`3600*HH + 60*MM + SS`|`"HH:MM:SS"`|
 |data||`[Date Object].valueOf() / (24*60*60*1000)`|`"YYYY-MM-DD"`|
 |array||array copy|array JSON format|
@@ -125,20 +125,20 @@ Tool to execute web requests. Returns the object itself.
 
 The `callback` function accepts an argument that will receive the status of the request, an object with the following characteristics:
 
-|Name|Value|Type|Description|
+|Name|JS Type|Type|Description|
 |:--:|:---:|:--:|:----------|
-|closed|Boolean|Value|Informs if the request has already been closed.|
-|status|String|Value|Informs the status of the request.|
-|total|Number|Value|Informs the total size (bytes) of the request, if available|
-|loaded|Number|Value|Informs the partial size (bytes) of the request, if available.|
-|request|Object|Value|Returns the request's constructor object (`XMLHttpRequest`).|
-|abort|Void|Function|Stop the request.|
-|time|Number|Getter|Returns the elapsed time of the request in milliseconds.|
-|progress|Number|Getter|Informs, when convenient, the progress of the request (from `0` to `1`).|
-|text|String|Getter|Returns the textual content of the request, if any, its default value being `null`.|
-|xml|XML DOM|Getter|Returns the tree of the XML content of the request, if any, its default value being `null`.|
-|json|JSON Object|Getter|Returns the JSON content of the request, if any, its default value being `null`.|
-|csv|Array|Getter|Returns the contents of a CSV file in array form, if any, its default value being `null`.|
+|`closed`|Boolean|Value|Informs if the request has already been closed.|
+|`status`|String|Value|Informs the status of the request.|
+|`total`|Number|Value|Informs the total size (bytes) of the request, if available|
+|`loaded`|Number|Value|Informs the partial size (bytes) of the request, if available.|
+|`request`|Object|Value|Returns the request's constructor object (`XMLHttpRequest`).|
+|`abort`|Void|Function|Stop the request.|
+|`time`|Number|Getter|Returns the elapsed time of the request in milliseconds.|
+|`progress`|Number|Getter|Informs, when convenient, the progress of the request (from `0` to `1`).|
+|`text`|String|Getter|Returns the textual content of the request, if any, its default value being `null`.|
+|`xml`|XML DOM|Getter|Returns the tree of the XML content of the request, if any, its default value being `null`.|
+|`json`|JSON Object|Getter|Returns the JSON content of the request, if any, its default value being `null`.|
+|`csv`|Array|Getter|Returns the contents of a CSV file in array form, if any, its default value being `null`.|
 
 Possible values for the `status` attribute are:
 
