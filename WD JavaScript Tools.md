@@ -123,22 +123,22 @@ Tool to execute web requests. Returns the object itself.
 |`method`|String|No|Defines the type of request to be made (default: `"POST"`).|
 |`async`|Boolean|No|Defines whether the request will be asynchronous (default: `true`).|
 
-The `callback` argument accepts an argument that will receive the status of the request, an object with the following characteristics:
+The `callback` function accepts an argument that will receive the status of the request, an object with the following characteristics:
 
 |Name|Value|Type|Description|
 |:--:|:---:|:--:|:----------|
 |closed|Boolean|Value|Informs if the request has already been closed.|
 |status|String|Value|Informs the status of the request.|
 |total|Number|Value|Informs the total size (bytes) of the request, if available|
-|loaded|Number|Informs the partial size (bytes) of the request, if available.|
+|loaded|Number|Value|Informs the partial size (bytes) of the request, if available.|
 |request|Object|Value|Returns the request's constructor object (`XMLHttpRequest`).|
-|abort|Function|Void|Stop the request.|
-|time|Getter|Number|Returns the elapsed time of the request in milliseconds.|
-|progress|Getter|Number|Informs, when convenient, the progress of the request (from `0` to `1`).|
-|text|Getter|String|Returns the textual content of the request, if any, its default value being `null`.|
-|xml|Getter|XML DOM|Returns the tree of the XML content of the request, if any, its default value being `null`.|
-|json|Getter|JSON Object|Returns the JSON content of the request, if any, its default value being `null`.|
-|csv|Getter|Array|Returns the contents of a CSV file in array form, if any, its default value being `null`.|
+|abort|Void|Function|Stop the request.|
+|time|Number|Getter|Returns the elapsed time of the request in milliseconds.|
+|progress|Number|Getter|Informs, when convenient, the progress of the request (from `0` to `1`).|
+|text|String|Getter|Returns the textual content of the request, if any, its default value being `null`.|
+|xml|XML DOM|Getter|Returns the tree of the XML content of the request, if any, its default value being `null`.|
+|json|JSON Object|Getter|Returns the JSON content of the request, if any, its default value being `null`.|
+|csv|Array|Getter|Returns the contents of a CSV file in array form, if any, its default value being `null`.|
 
 Possible values for the `status` attribute are:
 
@@ -148,7 +148,7 @@ Possible values for the `status` attribute are:
 |`"OPENED"`|Requisition initiated.|
 |`"HEADERS"`|Header reading performed.|
 |`"LOADING"`|Loading response.|
-|`"UPLOADING"`Updating information.|
+|`"UPLOADING"`|Updating information.|
 |`"DONE"`|Successfully completed request.|
 |`"NOTFOUND"`|Path/file not found.|
 |`"ABORTED"`|Aborted request.|
@@ -173,7 +173,7 @@ If the data type is `dom`, the information sent will be that available in the HT
 
 If the send method is `POST`, the data will be stored in a `FormData` object. If the browser does not support the mentioned object, the information will be obtained in the form of textual serialization (`"key1=value1&key2=value2 ..."`), in the same way when the method is `GET`.
 
-**Note**: The behavior is slightly different than when submitting a standard HTML form. For `select` and `file` (`input`) elements, when empty, no information is captured. If there is multiple information, the first value will be assigned to the original `name` attribute. For the following information, values will be assigned to the name followed by an index representing the sequence of information (`"name=value01&name_1=value02&value_2=value03..."`)
+**Note**: The behavior is slightly different than when submitting a standard HTML form. For `select` and `file` (`input`) elements, when empty, no information is captured. If there is multiple information, the first value will be assigned to the original `name` attribute. For the following information, values will be assigned to the name followed by an index representing the sequence of information (`"name=value01&name_1=value02&name_2=value03..."`)
 
 If the data type is `number`, the information sent will be that provided by the `valueOf` method.
 
