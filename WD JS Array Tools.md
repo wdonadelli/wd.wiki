@@ -113,8 +113,8 @@ Returns statistical data from an matrix (multidimensional array).
 
 |Argument|JS Type|Mandatory|Description|
 |:------:|:-----:|:-------:|:----------|
-|`x`|Number (integer)|Yes|Indicates the line that will be treated as the x-axis.|
-|`y`|Number (integer)|Perhaps|Indicates the line that will be treated as the y-axis.|
+|`x`|Number/String|Yes|Indicates the line that will be treated as the x-axis.|
+|`y`|Number (finite)|Perhaps|Indicates the line that will be treated as the y-axis.|
 
 The returned value is an object containing attributes and a method whose values return statistical data. There are information that depend only on the `x` argument and others that also depend on the `y` argument.
 
@@ -154,7 +154,7 @@ a.data(0).dev("geo"); /* return 1.711060379917402 */
 
 The `dev` method has a mandatory argument (`String`) that must inform the parameter to calculate the standard deviation. This parameter is the attribute name. For example, to obtain the standard deviation of the arithmetic mean, the name of the respective attribute (`"avg"`) must be used as an argument.
 
-### Complex statistical data (x and y)
+### Complex Statistical Data (x and y)
 
 |Attribute|Type|Description|
 |:-------:|:--:|:----------|
@@ -178,7 +178,7 @@ The `cmp` attribute will return an object whose attributes will correspond to th
 a.data(2,3).cmp;
 /*
 x = ["a", "b", "b", "c", "c", "c"]
-y =	[4, 3, 6, 9, 5, 3]
+y = [4, 3, 6, 9, 5, 3]
 
 Returns {
 	a: {amt: 4, occ: 1, avg: 4, per: 0.13333333333333333},
@@ -203,7 +203,7 @@ Regressions return the following information:
 a.data(0,1).rlin;
 /*
 x = [0, 1, 2, 3, 4, 5]
-y =	[0, 2, 4, 6, 8, 10]
+y = [0, 2, 4, 6, 8, 10]
 
 Returns {
 	a: 2,
@@ -214,7 +214,7 @@ Returns {
 	m: "y = (2.00)x+(0)"
 }
 */
-a.data(0,1).rgeo;
+a.data(0,1).rexp;
 /*
 Returns {
 	a: 1.6112956831566838,
