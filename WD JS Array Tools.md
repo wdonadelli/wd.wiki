@@ -1,134 +1,315 @@
 # WD JS Array Tools
 
-This object is returned in cases where the value of the `input` argument corresponds to an array. The `type` attribute returns "array".
-
 There is no reference to the original array, that is, the object will create a copy of the array informed in the input argument to perform its manipulations.
 
 
 ## Attributes
 
-### items
+|Name|JS Type|Type|Descrition|
+|:--:|:-----:|:--:|:---------|
+|`sort`|Array|Getter|Returns the sorted array.|
+|`unique`|Array|Getter|Returns the array with no repeated values.|
 
-Attribute that returns the length of the array.
-
-## Methods
-
-### add
-
-Method for adding items to the array. The returned value is the new array.
+## add
 
 ```js
-add(items...)
+wd(array).add(...)
 ```
 
-`items`: The method has a variable number of arguments. Each informed argument will be added to the array.
-
-### count
-
-Method that returns the number of times the item appears in the array.
+Returns an array with the values given as an argument.
 
 ```js
-count(item)
+let a = wd([1,2,1,2,3]);
+a.add(100);   /* returns [1,2,1,2,3,100] */
+a.add(20,10); /* returns [1,2,1,2,3,20,10] */
 ```
 
-`item`: value to be found in the array.
-
-
-### del
-
-Method for removing items from the array. The returned value is the new array.
+## cell
 
 ```js
-del(items...)
+wd(matrix).cell(...)
 ```
 
-`items`: The method has a variable number of arguments. Each informed argument will be removed from the array, in all occurrences of the value.
+Returns an array containing the values defined by addresses given as arguments within an array of arrays (multidimensional array).
 
-
-### inside
-
-Method that reports the existence of a value within the array, two results can be returned, boolean or array.
+Addresses are formed by **integers** that represent rows and columns separated by the character `":"`. Row or column boundaries are defined by the `"-"` character. The address has the following configuration:
 
 ```js
-inside(value, indexes)
+"[start row]-[end row]:[start column]-[end column]"
 ```
 
-
-`value`: value to be found in the array.
-
-`indexes`: (optional) If its value is `true`, the function will return an array whose items indicate the position where the value was located in the array. Otherwise, the function will return `true` if the value was found within the array and `false` if it was not found.
-
-
-### item
-
-Method that returns the value of a specific index in the array.
+The table below shows example addresses:
 
 ```js
-item(index)
+/* "01" - row = 0, col = 1 */
+let matrix = [
+	["00", "01", "02", "03", "04"],
+	["10", "11", "12", "13", "14"],
+	["20", "21", "22", "23", "24"],
+	["30", "31", "32", "33", "34"],
+];
 ```
 
-`index`: (optional) Index of the array to be returned. When the argument is not an integer, only the entire part will be considered. When the number is negative, the search is returned from the last item in the array (-1 returns the last item, -2 the penultimate item ...). If the index does not exist, it returns undefined. The default value is zero.
-
-
-
-### replace
-
-Method that replaces all occurrences of one value with another within the array. The returned value is the new array.
+|Address|Description|Result|
+|:-----:|:----------|:----:|
+|`"2:"`|Returns the entire row.|`["20","21","22","23","24"]`|
+|`":2"`|Returns the entire column.|`["02","12","22","32"]]`|
+|`"1-2:"`|Returns items from one row to another.|`["10","11","12","13","14","20","21","22","23","24"]`|
+|`":1-2"`|Returns items from one column to another.|`["01","02","11","12","21","22","31","32"]`|
+|`"1-2:1-2"`|Returns items from one row to another bounded by columns.|`["11","12","21","22"]`|
+|`"1:2"`|Returns a specific address.|`["12"]`|
+|`"2-:"`|Returns items from a given row.|`["20","21","22","23","24","30","31","32","33","34"]`|
+|`"-2:"`|Returns items up to a given row.|`["00","01","02,"03","04","10","11","12","13","14","20","21","22","23","24"]`|
+|`":2-"`|Returns items from a given column.|`["2","03","04","12","13","14","22","23","24","32","33","34"]`|
+|`":-2`|Returns items up to a given column.|`["00","01","02","10","11","12","20","21","22","30","31","32"]`|
 
 ```js
-replace(item, value)
+let a = wd(matrix);
+a.cell("0:1-2");          /* returns ["01","02"] */
+a.cell("0:1-2", "3:0-2"); /* returns ["01","02","30","31","32"] */
 ```
 
-`item`: Value to be replaced.
-
-`value`: New item value.
-
-
-### sort
-
-The method returns the array in ascending order, obeying the following sequence of data types: null values, numbers, time, date, text and other information. It does not change the object's array.
+## check
 
 ```js
-unique(unique)
+wd(array).check(...)
 ```
 
-`unique`: (optional) if the value is `true`, the [`unique`](#unique) method is executed.
+Returns true, if all values given as an argument are present in the array. Otherwise, it returns false.
 
-
-### toggle
-
-Method that removes an item from the array, if the value exists, or adds an item if it does not exist (see the [add](#add) and [del](#del) methods). The returned value is the new array.
 
 ```js
-toggle(items...)
+let a = wd([1,2,1,2,3]);
+a.check(2,1); /* returns true */
+a.check(-2);  /* returns false */
 ```
 
-`items`: The method has a variable number of arguments like the [add](#add) and [del](#del) methods.
-
-
-### unique
-
-The method returns an array with no repeated items. Do not change the object's array.
+## count
 
 ```js
-unique(sort)
+wd(array).count(value)
 ```
 
-`sort`: (optional) if the value is `true`, the [`sort`](#sort) method is executed.
+Returns the number of times the item appears in the array.
 
+|Argument|JS Type|Mandatory|Description|
+|:------:|:-----:|:-------:|:----------|
+|`value`|Any|No|Value to be found and quantified in the array.|
 
-### toString
-
-The method returns the value of the array in JSON format.
 
 ```js
-toString()
+let a = wd([1,2,1,2,3]);
+a.count(2); /* returns 2 */
+a.count(5); /* returns 0 */
 ```
 
-### valueOf
-
-The method returns the object's array.
+## data
 
 ```js
-unique(sort)
+wd(matrix).data(x, y)
+```
+
+Returns statistical data from an matrix (multidimensional array).
+
+|Argument|JS Type|Mandatory|Description|
+|:------:|:-----:|:-------:|:----------|
+|`x`|Number (integer)|Yes|Indicates the line that will be treated as the x-axis.|
+|`y`|Number (integer)|Perhaps|Indicates the line that will be treated as the y-axis.|
+
+The returned value is an object containing attributes and a method whose values return statistical data. There are information that depend only on the `x` argument and others that also depend on the `y` argument.
+
+### Simple Statistical Data (x only)
+
+|Attribute|Type|Description|
+|:-------:|:--:|:----------|
+|`sum`|Getter|Returns the sum of values.|
+|`min`|Getter|Returns the smallest value.|
+|`max`|Getter|Returns the largest value.|
+|`avg`|Getter|Returns the average of values.|
+|`med`|Getter|Returns the median of values.|
+|`geo`|Getter|Returns the geometric mean of the values.|
+|`harm`|Getter|Returns the harmonic mean of the values.|
+|`dev`|Function|Returns the standard deviation of the above information.|
+
+```js
+let matrix = [
+	[0, 1, 2, 3, 4, 5],
+	[0, 2, 4, 6, 8, 10],
+	["a", "b", "b", "c", "c", "c"],
+	[4, 3, 6, 9, 5, 3]
+];
+
+let a = wd(matrix);
+a.data(0).sum;  /* return 15 */
+a.data(1).sum;  /* return 30 */
+a.data(0).min;  /* return 0 */
+a.data(0).max;  /* return 5 */
+a.data(0).avg;  /* return 2.5 */
+a.data(0).med;  /* return 2.5 */
+a.data(0).geo;  /* return 2.605171084697352 */
+a.data(0).harm; /* return 2.18978102189781 */
+a.data(0).dev("med"); /* return 1.707825127659933 */
+a.data(0).dev("geo"); /* return 1.711060379917402 */
+```
+
+The `dev` method has a mandatory argument (`String`) that must inform the parameter to calculate the standard deviation. This parameter is the attribute name. For example, to obtain the standard deviation of the arithmetic mean, the name of the respective attribute (`"avg"`) must be used as an argument.
+
+### Complex statistical data (x and y)
+
+|Attribute|Type|Description|
+|:-------:|:--:|:----------|
+|`cmp`|Getter|Compares values returning information about them.|
+|`rlin`|Getter|Returns the linear regression of the data.|
+|`rexp`|Getter|Returns the exponential regression of the data.|
+|`rgeo`|Getter|Returns the geometric regression of the data.|
+|`rsum`|Getter|Returns the sum of the heights of the formed lines.|
+|`ravg`|Getter|Returns the average of the sum of the heights of the formed lines.|
+
+The `cmp` attribute will return an object whose attributes will correspond to the elements of the `x` axis. The values of each element will also be an object containing the following information:
+
+|Attribute|Description|
+|:-------:|:----------|
+|`occ`|Occurrence number of the element.|
+|`amt`|Total amount of element.|
+|`avg`|Element average (`amt/occ`).|
+|`per`|Percentage of the element in relation to the group.|
+
+```js
+a.data(2,3).cmp;
+/*
+x = ["a", "b", "b", "c", "c", "c"]
+y =	[4, 3, 6, 9, 5, 3]
+
+Returns {
+	a: {amt: 4, occ: 1, avg: 4, per: 0.13333333333333333},
+	b: {amt: 9, occ: 2, avg: 4.5, per: 0.3},
+	c: {amt: 17, occ: 3, avg: 5.666666666666667, per: 0.5666666666666667}
+}
+*/
+```
+
+Regressions return the following information:
+
+|Attribute|Description|
+|:-------:|:----------|
+|`a`|Value of the `a` index of the regression.|
+|`b`|Value of the `b` index of the regression.|
+|`d`|Regression standard deviation value.|
+|`e`|Representation of the function object of the regression.|
+|`f`|Mathematical function of regression.|
+|`m`|Mathematical representation of regression.|
+
+```js
+a.data(0,1).rlin;
+/*
+x = [0, 1, 2, 3, 4, 5]
+y =	[0, 2, 4, 6, 8, 10]
+
+Returns {
+	a: 2,
+	b: 0,
+	d: 0,
+	e: "y = (a)x+(b)",
+	f: ƒ (x),
+	m: "y = (2.00)x+(0)"
+}
+*/
+a.data(0,1).rgeo;
+/*
+Returns {
+	a: 1.6112956831566838,
+	b: 0.3912023005428148,
+	d: 0.9680381634881012,
+	e: "y = (a)ℯ^(bx)",
+	f: ƒ (x),
+	m: "y = (1.61)ℯ^(0.39x) ± 0.97"
+}
+*/
+```
+
+**Note**: Except for the `cmp` attribute, which accepts Strings as an `x` argument, the other attributes only accept finite values (numbers other than infinity).
+
+## del
+
+```js
+wd(array).del(...)
+```
+
+Returns an array without the values given as an argument.
+
+```js
+let a = wd([1,2,1,2,3]);
+a.del(2);   /* returns [1,1,3] */
+a.del(2,1); /* returns [3] */
+```
+
+## item
+
+```js
+wd(array).item(index)
+```
+
+Returns the item value of the specified index or the length of the array (argument with non-finite values). Negative values for the index return items in descending order.
+
+|Argument|JS Type|Mandatory|Description|
+|:------:|:-----:|:-------:|:----------|
+|`index`|Number (integer)|No|Index value to be displayed.|
+
+```js
+let a = wd([1,2,1,2,3]);
+a.item(2);  /* returns 1 */
+a.item(-2); /* returns 2 */
+a.item();   /* returns 5 */
+```
+
+## rpl
+
+```js
+wd(array).rpl(item, value)
+```
+
+Returns an array containing all values substituted according to the given arguments.
+
+|Argument|JS Type|Mandatory|Description|
+|:------:|:-----:|:-------:|:----------|
+|`item`|Any|Yes|Value to find and replace.|
+|`value`|Any|No|Substitute value.|
+
+```js
+let a = wd([1,2,1,2,3]);
+a.rpl(2,9);  /* returns [1,9,1,9,3] */
+a.rpl(7);    /* returns [1,2,1,2,3] */
+```
+
+## search
+
+```js
+wd(array).search(value)
+```
+
+Returns an array containing all indices where the value given as an argument is located in the array. If not found, returns `null`.
+
+|Argument|JS Type|Mandatory|Description|
+|:------:|:-----:|:-------:|:----------|
+|`value`|Any|No|Value to find in the array.|
+
+```js
+let a = wd([1,2,1,2,3]);
+a.search(2);  /* returns [1,3] */
+a.search(-2); /* returns null */
+```
+
+## tgl
+
+```js
+wd(array).tgl(...)
+```
+
+Returns an array with (does not exist) or without (already exists) the values given as an argument depending on their existence in the array.
+
+```js
+let a = wd([1,2,1,2,3]);
+a.tgl(5,4); /* returns [1,2,1,2,3,5,4] */
+a.tgl(1);   /* returns [2,2,3] */
+a.tgl(1,5); /* returns [2,2,3,5] */
 ```

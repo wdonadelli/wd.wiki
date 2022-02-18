@@ -16,8 +16,8 @@ The `wd` function has the following static properties of type "getter":
 |:---------|:--:|:----------|
 |`wd.version`|Getter|Returns the library version identifier.|
 |`wd.lang`|Getter|Returns the language defined on the page or by the browser.|
-|`wd.today`|Getter|Returns an object of type "date" whose value is the current date.|
-|`wd.now`|Getter|Returns an object of type "time" whose value is the current time.|
+|`wd.today`|Getter|Returns an object of type `date` whose value is the current date.|
+|`wd.now`|Getter|Returns an object of type `time` whose value is the current time.|
 |`wd.$(css, root = document)`|Method|Returns the equivalent of `wd(root.querySelector(css))`.|
 |`wd.$$(css, root = document)`|Method|Returns the equivalent of `wd(root.querySelectorAll(css))`.|
 
@@ -39,37 +39,37 @@ Below is a table informing the existing types:
 
 |Description|Type|Example|
 |:----------|:--:|:-----:|
-|JavaScript null value|null||
+|JS null value|null||
 |Empty string|null|`""`|
 |String with blank characters|null|`"   "`|
-|JavaScript undefined value|undefined||
-|Javascript boolean value|boolean||
-|Javascript Boolean object|boolean||
-|JavaScript instance of HTMLElement object|dom||
-|JavaScript instance of SVGElement object|dom||
-|JavaScript instance of NodeList object|dom||
-|JavaScript instance of HTMLCollection object|dom||
-|JavaScript instance of HTMLAllCollection object|dom||
-|JavaScript instance of HTMLOptionsCollection object|dom||
-|JavaScript instance of HTMLFormControlsCollection object|dom||
-|Javascript functions|function||
-|Javascript Function object|function||
-|Javascript RegExp object|regexp||
-|Javascript Array object|array||
-|Javascript Object object|object||
-|Javascript Date object|date||
+|JS undefined value|undefined||
+|JS boolean value|boolean||
+|JS Boolean object|boolean||
+|JS instance of HTMLElement object|dom||
+|JS instance of SVGElement object|dom||
+|JS instance of NodeList object|dom||
+|JS instance of HTMLCollection object|dom||
+|JS instance of HTMLAllCollection object|dom||
+|JS instance of HTMLOptionsCollection object|dom||
+|JS instance of HTMLFormControlsCollection object|dom||
+|JS functions|function||
+|JS Function object|function||
+|JS RegExp object|regexp||
+|JS Array object|array||
+|JS Object object|object||
+|JS Date object|date||
 |String in date format: DD/MM/YYYY|date|`"15/04/2010"`|
 |String in date format: MM.DD.YYYY|date|`"04.15.2010"`|
 |String in date format: YYYY-MM-DD|date|`"2010-04-15"`|
 |String in time format: HH:MM AMPM|time|`"9:45pm"`, `"09:45 AM"`|
 |String in time format: HH:MM:SS|time|`"9:45"`, `"09:45"`, `"24:45:00"`, `"00:45"`|
-|Javascript number value, except NaN|number||
-|Javascript Number object, except NaN;|number||
+|JS number value, except NaN|number||
+|JS Number object, except NaN;|number||
 |String in number format, except NaN and Infinity|number|`"1"`, `"-3e10"`, `".45"`|
 |String in factorial format|number|`"1!"`, `"3!"`|
 |String in percentage format|number|`"-4.56%"`, `"3.4e-2%"`|
-|Javascript string value that doesn't fit into other types.|text||
-|Javascript String object that doesn't fit into other types.|text||
+|JS string value that doesn't fit into other types.|text||
+|JS String object that doesn't fit into other types.|text||
 |Types not previously specified|unknown||
 
 ### valueOf
@@ -127,11 +127,11 @@ The `callback` function accepts an argument that will receive the status of the 
 
 |Name|JS Type|Type|Description|
 |:--:|:---:|:--:|:----------|
-|`closed`|Boolean|Value|Informs if the request has already been closed.|
-|`status`|String|Value|Informs the status of the request.|
-|`total`|Number|Value|Informs the total size (bytes) of the request, if available|
-|`loaded`|Number|Value|Informs the partial size (bytes) of the request, if available.|
-|`request`|Object|Value|Returns the request's constructor object (`XMLHttpRequest`).|
+|`closed`|Boolean|Attribute|Informs if the request has already been closed.|
+|`status`|String|Attribute|Informs the status of the request.|
+|`total`|Number|Attribute|Informs the total size (bytes) of the request, if available|
+|`loaded`|Number|Attribute|Informs the partial size (bytes) of the request, if available.|
+|`request`|Object|Attribute|Returns the request's constructor object (`XMLHttpRequest`).|
 |`abort`|Void|Function|Stop the request.|
 |`time`|Number|Getter|Returns the elapsed time of the request in milliseconds.|
 |`progress`|Number|Getter|Informs, when convenient, the progress of the request (from `0` to `1`).|
