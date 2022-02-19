@@ -120,16 +120,16 @@ The returned value is an object containing attributes and a method whose values 
 
 ### Simple Statistical Data (x only)
 
-|Attribute|Type|Description|
-|:-------:|:--:|:----------|
-|`sum`|Getter|Returns the sum of values.|
-|`min`|Getter|Returns the smallest value.|
-|`max`|Getter|Returns the largest value.|
-|`avg`|Getter|Returns the average of values.|
-|`med`|Getter|Returns the median of values.|
-|`geo`|Getter|Returns the geometric mean of the values.|
-|`harm`|Getter|Returns the harmonic mean of the values.|
-|`dev`|Function|Returns the standard deviation of the above information.|
+|Attribute|Type|JS Type|Description|
+|:-------:|:--:|:-----:|:----------|
+|`sum`|Getter|Number|Returns the sum of values.|
+|`min`|Getter|Number|Returns the smallest value.|
+|`max`|Getter|Number|Returns the largest value.|
+|`avg`|Getter|Number|Returns the average of values.|
+|`med`|Getter|Number|Returns the median of values.|
+|`geo`|Getter|Number|Returns the geometric mean of the values.|
+|`harm`|Getter|Number|Returns the harmonic mean of the values.|
+|`dev`|Function|Number|Returns the standard deviation of the above information.|
 
 ```js
 let matrix = [
@@ -167,12 +167,12 @@ The `dev` method has a mandatory argument (`String`) that must inform the parame
 
 The `cmp` attribute will return an object whose attributes will correspond to the elements of the `x` axis. The values of each element will also be an object containing the following information:
 
-|Attribute|Description|
-|:-------:|:----------|
-|`occ`|Occurrence number of the element.|
-|`amt`|Total amount of element.|
-|`avg`|Element average (`amt/occ`).|
-|`per`|Percentage of the element in relation to the group.|
+|Attribute|JS Type|Description|
+|:-------:|:-----:|:----------|
+|`occ`|Number|Occurrence number of the element.|
+|`amt`|Number|Total amount of element.|
+|`avg`|Number|Element average (`amt/occ`).|
+|`per`|Number|Percentage of the element in relation to the group.|
 
 ```js
 a.data(2,3).cmp;
@@ -188,16 +188,17 @@ Returns {
 */
 ```
 
-Regressions return the following information:
+The other data return the following information in object form:
 
-|Attribute|Description|
-|:-------:|:----------|
-|`a`|Value of the `a` index of the regression.|
-|`b`|Value of the `b` index of the regression.|
-|`d`|Regression standard deviation value.|
-|`e`|Representation of the function object of the regression.|
-|`f`|Mathematical function of regression.|
-|`m`|Mathematical representation of regression.|
+|Attribute|JS Type|Description|
+|:-------:|:-----:|:----------|
+|`a`|Number|Value of the constant `a`.|
+|`b`|Number|Value of constant `b`.|
+|`d`|Number|Standard deviation value.|
+|`e`|String|Representation of the function.|
+|`f`|Function|Mathematical function in JS.|
+|`m`|String|Mathematical representation.|
+
 
 ```js
 a.data(0,1).rlin;
@@ -227,7 +228,7 @@ Returns {
 */
 ```
 
-**Note**: Except for the `cmp` attribute, which accepts Strings as an `x` argument, the other attributes only accept finite values (numbers other than infinity).
+**Note**: Except for the `cmp` attribute, which accepts Strings as an `x` argument, the other attributes only accept finite values (numbers other than infinity). If an error occurs in the elaboration of the information, `null` will be returned.
 
 ## del
 
@@ -259,7 +260,8 @@ Returns the item value of the specified index or the length of the array (argume
 let a = wd([1,2,1,2,3]);
 a.item(2);  /* returns 1 */
 a.item(-2); /* returns 2 */
-a.item();   /* returns 5 */
+a.item();   /* returns 5 (length) */
+a.item(9);  /* returns default value (undefined) */
 ```
 
 ## rpl

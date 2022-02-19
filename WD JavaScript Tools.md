@@ -12,14 +12,14 @@ wd(value)
 
 The `wd` function has the following static properties of type "getter":
 
-|Properties|Type|Description|
-|:---------|:--:|:----------|
-|`wd.version`|Getter|Returns the library version identifier.|
-|`wd.lang`|Getter|Returns the language defined on the page or by the browser.|
-|`wd.today`|Getter|Returns an object of type `date` whose value is the current date.|
-|`wd.now`|Getter|Returns an object of type `time` whose value is the current time.|
-|`wd.$(css, root = document)`|Method|Returns the equivalent of `wd(root.querySelector(css))`.|
-|`wd.$$(css, root = document)`|Method|Returns the equivalent of `wd(root.querySelectorAll(css))`.|
+|Properties|Type|JS Type|Description|
+|:---------|:--:|:-----:|:----------|
+|`wd.version`|Getter|String|Returns the library version identifier.|
+|`wd.lang`|Getter|String|Returns the language defined on the page or by the browser.|
+|`wd.today`|Getter|Object|Returns an object of type `date` whose value is the current date.|
+|`wd.now`|Getter|Object|Returns an object of type `time` whose value is the current time.|
+|`wd.$(css, root = document)`|Object|Method|Returns the equivalent of `wd(root.querySelector(css))`.|
+|`wd.$$(css, root = document)`|Object|Method|Returns the equivalent of `wd(root.querySelectorAll(css))`.|
 
 ## Inherited Methods and Attributes
 
@@ -31,7 +31,7 @@ Below are the methods and attributes common to all objects, regardless of the el
 wd(value).type
 ```
 
-The `type` attribute returns the nature of the element given in the argument in string format.
+The `type` attribute returns the nature of the element given in the argument in <u>string</u> format.
 
 The argument, depending on its nature, can be informed in the standard JavaScript format or in the form of a String with certain characteristics. Whitespace, in the case of Strings, at the beginning and at the end <u>will be ignored</u>.
 
@@ -126,7 +126,7 @@ Tool to execute web requests. Returns the object itself.
 The `callback` function accepts an argument that will receive the status of the request, an object with the following characteristics:
 
 |Name|JS Type|Type|Description|
-|:--:|:---:|:--:|:----------|
+|:--:|:-----:|:--:|:----------|
 |`closed`|Boolean|Attribute|Informs if the request has already been closed.|
 |`status`|String|Attribute|Informs the status of the request.|
 |`total`|Number|Attribute|Informs the total size (bytes) of the request, if available|
@@ -171,13 +171,11 @@ The information to be sent depends on the content of the `value` argument of the
 
 If the data type is `dom`, the information sent will be that available in the HTML form elements that have the `name` attribute defined.
 
-If the send method is `POST`, the data will be stored in a `FormData` object. If the browser does not support the mentioned object, the information will be obtained in the form of textual serialization (`"key1=value1&key2=value2 ..."`), in the same way when the method is `GET`.
+If the send method is `POST`, the data will be stored in a `FormData` object. If the browser does not support the mentioned object, the information will be obtained in the form of textual serialization (`"key1=value1&key2=value2&..."`), in the same way when the method is `GET`.
 
 **Note**: The behavior is slightly different than when submitting a standard HTML form. For `select` and `file` (`input`) elements, when empty, no information is captured. If there is multiple information, the first value will be assigned to the original `name` attribute. For the following information, values will be assigned to the name followed by an index representing the sequence of information (`"name=value01&name_1=value02&name_2=value03..."`)
 
-If the data type is `number`, the information sent will be that provided by the `valueOf` method.
-
-For the other types of data, the information sent will be that provided by the `toString` method.
+If the data type is `number`, the information sent will be that provided by the `valueOf` method. For the other types of data, the information sent will be that provided by the `toString` method.
 
 The information sent will be in the form of an attribute/value pair `{"value": data}` (POST/FormData) or `"value=data"`.
 

@@ -1,84 +1,71 @@
 # WD JS Date Tools
 
-This object is returned in cases where the value of the `input` argument corresponds to a date value. The `type` attribute returns "date".
-
 The time zone effects are disregarded and the value od the `input` argument take the following forms:
     
-- "YYYY-MM-DD"
-- "MM/DD/YYYY"
-- "DD.MM.YYYY"
-- "%today"
+- `"YYYY-MM-DD"`
+- `"MM.DD.YYYY"`
+- `"DD/MM/YYYY"`
 - JavaScript Date Object
 
-#### Nomenclature
+The values have the following definitions:
 
-- **YYYY** - Four-digit year (integer from 0001 to 9999).
-- **MM** - Month with two digits (integer from 01 to 12).
-- **DD** - Day with two digits (integer from 01 to 31). 
+|Code|Description|
+|:--:|:----------|
+|`"YYYY"`|Four-digit year (integer from 0001 to 9999).|
+|`"MM"`|Month with two digits (integer from 01 to 12).|
+|`"DD"`|Day with two digits (integer from 01 to 31). |
 
-The special string "%today" specifies the current date. The textual representation of the date must be a valid date, otherwise it will not be treated as a date and a different object will be returned.
+The textual representation of the date must be a valid date, otherwise it will not be treated as a date and a different object will be returned.
 
 ## Attributes
 
-### countdown
+|Name|JS Type|Type|Descrition|
+|:--:|:-----:|:--:|:---------|
+|`day`|Number (integer)|Setter/Getter|Get/Set the day value (1-31).|
+|`d`|Number (integer)|Setter/Getter|Shortcut to `day`.|
+|`month`|Number (integer)|Setter/Getter|Get/Set the month value (1-12).|
+|`m`|Number (integer)|Setter/Getter|Shortcut to `month`.|
+|`year`|Number (integer)|Setter/Getter|Get/Set the year value (1-9999).|
+|`y`|Number (integer)|Setter/Getter|Shortcut to `year`.|
+|`length`|Number (integer)|Getter|Returns the number of days in the year (365/366).|
+|`shortMonth`|String|Getter|Returns the textual abbreviation of the month.|
+|`longMonth`|String|Getter|Returns the textual value of the month.|
+|`shortDay`|String|Getter|Returns the textual abbreviation of the day of the week.|
+|`longDay`|String|Getter|Returns the textual value of the day of the week.|
+|`today`|Number (integer)|Getter|Returns the numeric value of the day of the week, from Sunday to Saturday (1-7).|
+|`size`|Number (integer)|Getter|Returns the number of days in the month.|
+|`workingYear`|Number (integer)|Getter|Returns the total number of working days in the year (without Saturdays and Sundays).|
+|`working`|Number (integer)|Getter|Returns the number of working days until the date entered.|
+|`days`|Number (integer)|Getter|Returns the number of days until the given date.|
+|`week`|Number (integer)|Getter|Returns the week number of the given date.|
 
-It is a attribute that gets the number of days remaining for the end of the year (last day).
 
-### day
+The reference for the return of attributes `shortMonth`, `longMonth`, `shortDay` and `longDay` is the location defined by [`wd.lang`](WD-JavaScript-Tools#wd-static-methods-and-properties).
 
-It is a attribute that that gets/sets the value of the day (1-31). If you set a value beyond the limits, the date will be adapted.
+```js
+let a = wd("15/04/2010");
+a.day = 30;
+a.day;        /* return 30 */
+a.toString(); /* return 2010-04-30 */
+a.day = 31;
+a.day;        /* return 1 */
+a.toString(); /* return 2010-05-01 */
+```
 
-You can use the shortcut attribute `d`.
+## format
 
-### days
+```js
+wd(date).format(str)
+```
 
-It is a attribute that gets the value of the day of the year (from 1).
 
-### leap
-
-It is a attribute that informs if it is leap year (true/false).
-
-### month
-
-It is a attribute that that gets/sets the value of the month from 1 (january) to 12 (december). If you set a value beyond the limits, the date will be adapted.
-
-You can use the shortcut attribute `m`.
-
-### week
-
-It is a attribute that gets the value of the day of the week from 1 (sunday) to 7 (saturday).
-
-### weeks
-
-It is a attribute that gets the value of the week of the year (from 1).
-
-### width
-
-It is a attribute that gets the number of days in a month.
-
-### year
-
-It is a attribute that gets/sets the value of the year (1-9999). If you set a value beyond the limits, the date will be adapted.
-
-You can use the shortcut attribute `y`.
-
-### wDays
-
-It is an attribute that returns the number of working days until the present date.
-
-### wDaysYear
-
-It is an attribute that returns the number of working days in the year.
-
-## Methods
-
-### format
 
 It is a method that returns the data of the preformatted object.
 
-```js
-format(string, locale)
-```
+
+
+
+
 `string`: (optional) If not defined, will return the same object result with the toString method. The argument consists of a string where you can enter attributes of the object as format below:
 
 - %d numerical value of the day.
