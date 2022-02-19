@@ -167,7 +167,7 @@ wd(value).send(
 )
 ```
 
-The information to be sent depends on the content of the `value` argument of the `wd` function:
+The information to be sent depends on the content of the `value` argument of the `wd` function.
 
 If the data type is `dom`, the information sent will be that available in the HTML form elements that have the `name` attribute defined.
 
@@ -177,7 +177,7 @@ If the send method is `POST`, the data will be stored in a `FormData` object. If
 
 If the data type is `number`, the information sent will be that provided by the `valueOf` method. For the other types of data, the information sent will be that provided by the `toString` method.
 
-The information sent will be in the form of an attribute/value pair `{"value": data}` (POST/FormData) or `"value=data"`.
+The information sent will be in the form of an name/value pair `{"value": data}` (POST/FormData) or `"value=data"`.
 
 ### signal
 

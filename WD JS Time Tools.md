@@ -21,13 +21,16 @@ The textual representation of time must be a valid value, otherwise it will not 
 
 |Name|JS Type|Type|Descrition|
 |:--:|:-----:|:--:|:---------|
-|`hour`|Number (integer)|Setter/Getter|Get/Set the hour value (0-23).|
-|`h`|Number (integer)|Setter/Getter|Shortcut to `hour`.|
-|`minute`|Number (integer)|Setter/Getter|Get/set minutes value (0-59).|
-|`m`|Number (integer)|Setter/Getter|Shortcut to `minute`.|
-|`second`|Number (integer)|Setter/Getter|Get/set seconds value (0-59).|
-|`s`|Number (integer)|Setter/Getter|Shortcut to `second`.|
+|`hour`|Integer¹|Setter/Getter|Get/Set the hour value (0-23).|
+|`h`|Integer¹|Setter/Getter|Shortcut to `hour`.|
+|`minute`|Integer¹|Setter/Getter|Get/set minutes value (0-59).|
+|`m`|Integer¹|Setter/Getter|Shortcut to `minute`.|
+|`second`|Integer¹|Setter/Getter|Get/set seconds value (0-59).|
+|`s`|Integer¹|Setter/Getter|Shortcut to `second`.|
 |`h12`|String|Getter|Returns the time in 12-hour format.|
+
+- ¹<small>Number</small>
+
 
 ```js
 let a = wd("22:10");
