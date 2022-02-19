@@ -215,6 +215,5 @@ For types `null`, `undefined`, `function`, `boolean`, `object`, `regexp` and `un
 - [WD JS Date Tools](WD-JS-Date-Tools)
 - [WD JS DOM Tools](WD-JS-DOM-Tools)
 - [WD JS Number Tools](WD-JS-Number-Tools)
-- [WD JS RegExp Tools](WD-JS-RegExp-Tools)
 - [WD JS Text Tools](WD-JS-Text-Tools)
 - [WD JS Time Tools](WD-JS-Time-Tools)
