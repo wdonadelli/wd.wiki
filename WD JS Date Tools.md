@@ -1,6 +1,6 @@
 # WD JS Date Tools
 
-The time zone effects are disregarded and the value od the `input` argument take the following forms:
+The time zone effects are disregarded and the value of the argument take the following forms:
     
 - `"YYYY-MM-DD"`
 - `"MM.DD.YYYY"`

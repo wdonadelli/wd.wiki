@@ -61,7 +61,7 @@ Below is a table informing the existing types:
 |String in date format: DD/MM/YYYY|date|`"15/04/2010"`|
 |String in date format: MM.DD.YYYY|date|`"04.15.2010"`|
 |String in date format: YYYY-MM-DD|date|`"2010-04-15"`|
-|String in time format: HH:MM AMPM|time|`"9:45pm"`, `"09:45 AM"`|
+|String in time format: H:MM AMPM|time|`"9:45pm"`, `"09:45 AM"`|
 |String in time format: HH:MM:SS|time|`"9:45"`, `"09:45"`, `"24:45:00"`, `"00:45"`|
 |JS number value, except NaN|number||
 |JS Number object, except NaN;|number||
