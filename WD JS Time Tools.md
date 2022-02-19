@@ -29,7 +29,7 @@ The textual representation of time must be a valid value, otherwise it will not 
 |`s`|Integer ¹|Setter/Getter|Shortcut to `second`.|
 |`h12`|String|Getter|Returns the time in 12-hour format.|
 
-<p>¹ <span style="font-size: smaller">Number</span></p>
+- ¹ <span style="font-size: small">Number</span>
 
 
 ```js
