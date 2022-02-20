@@ -21,27 +21,29 @@ The textual representation of time must be a valid value, otherwise it will not 
 
 |Name|JS Type|Type|Descrition|
 |:--:|:-----:|:--:|:---------|
-|`hour`|Integer ¹|Setter/Getter|Get/Set the hour value (0-23).|
-|`h`|Integer ¹|Setter/Getter|Shortcut to `hour`.|
+|`hour`|Number¹|Setter/Getter|Get/Set the hour value (0-23).|
+|`h`|Number¹|Setter/Getter|Shortcut to `hour`.|
 |`minute`|Integer¹|Setter/Getter|Get/set minutes value (0-59).|
-|`m`|Integer ¹|Setter/Getter|Shortcut to `minute`.|
-|`second`|Integer ¹|Setter/Getter|Get/set seconds value (0-59).|
-|`s`|Integer ¹|Setter/Getter|Shortcut to `second`.|
+|`m`|Number¹|Setter/Getter|Shortcut to `minute`.|
+|`second`|Number¹|Setter/Getter|Get/set seconds value (0-59).|
+|`s`|Number¹|Setter/Getter|Shortcut to `second`.|
 |`h12`|String|Getter|Returns the time in 12-hour format.|
 
-- ¹ <span style="font-size: small">Number</span>
-
+- ¹ _Integer_
 
 ```js
 let a = wd("22:10");
+a.valueOf();   /* returns 79800 */
 a.minute = 59;
-a.minute;      /* return 59 */
-a.h12;         /* return 10:59 PM */
+a.minute;      /* returns 59 */
+a.h12;         /* returns 10:59 PM */
 a.minute = 60;
-a.minute;      /* return 0 */
-a.h12();       /* return 11:00 PM */
+a.minute;      /* returns 0 */
+a.h12;         /* returns 11:00 PM */
 a.hour = 24;
-a.hour;        /* return 0 */
+a.hour;        /* returns 0 */
+a.toString();  /* returns 00:00:00 */
+a.valueOf();   /* returns 0 */
 ```
 
 ## format

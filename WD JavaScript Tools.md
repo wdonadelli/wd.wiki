@@ -18,8 +18,8 @@ The `wd` function has the following static properties of type "getter":
 |`wd.lang`|Getter|String|Returns the language defined on the page or by the browser.|
 |`wd.today`|Getter|Object|Returns an object of type `date` whose value is the current date.|
 |`wd.now`|Getter|Object|Returns an object of type `time` whose value is the current time.|
-|`wd.$(css, root = document)`|Object|Method|Returns the equivalent of `wd(root.querySelector(css))`.|
-|`wd.$$(css, root = document)`|Object|Method|Returns the equivalent of `wd(root.querySelectorAll(css))`.|
+|`wd.$(css, root = document)`|Function|Object|Returns the equivalent of `wd(root.querySelector(css))`.|
+|`wd.$$(css, root = document)`|Function|Object|Returns the equivalent of `wd(root.querySelectorAll(css))`.|
 
 ## Inherited Methods and Attributes
 
