@@ -70,7 +70,7 @@ The mask encoding is entered as the textual content and has the following option
 |#|`[0-9]`|Numerical values.|
 |@|`[a-zA-ZÀ-ÿ]`|Latin alphabet.|
 |*|`.`|Any character.|
-|?||Mask separator..|
+|?||Mask separator.|
 
 ```js
 let a = wd("(##) ####-####");
@@ -99,9 +99,16 @@ a.mask("15042010", check); /* returns "15/04/2020" */
 a.mask("04152010", check); /* returns null */
 
 let b = wd("##/##/####?##.##.####");
-a.mask("04152010", check); /* returns 04.15.2010 */
+a.mask("04152010", check); /* returns "04.15.2010" */
 
 ```
+
+To use the encoding characters in the mask, you must insert two backslashes (\\) before the character, except for the mask separator (?).
+
+```js
+let a = wd("#\\# *@@@\\*");
+a.mask("1$ABC") /* returns "1# $ABC*"
+
 
 ## rpl
 
