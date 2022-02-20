@@ -107,7 +107,7 @@ To use the encoding characters in the mask, you must insert two backslashes (\\)
 
 ```js
 let a = wd("#\\# *@@@\\*");
-a.mask("1$ABC") /* returns "1# $ABC*"
+a.mask("1$ABC") /* returns "1# $ABC*" */
 
 
 ## rpl
