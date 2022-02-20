@@ -11,11 +11,11 @@ Name|JS Type|Type|Descrition|
 |`caps`|String|Getter|Returns text with the first letter of each word capitalized.|
 |`tgl`|String|Getter|Returns text by switching characters between uppercase and lowercase.|
 |`clear`|String|Getter|Returns the unaccented text of the alphabet.|
-|`camel`|String|Getter|Returns text in "CamelCase" format.|
+|`camel`|String|Getter|Returns text in "camelCase" format.|
 |`dash`|String|Getter|Returns text separated by dashes.|
 |`csv`|Array|Getter|Returns text in CSV¹ format in a multidimensional array.|
 |`trim`|String|Getter|Returns text without unnecessary whitespace.|
-|`json`|String|Getter|Returns text in JSON format in an object.|
+|`json`|Object|Getter|Returns text in JSON format in an object.|
 
 
 - ¹ _The columns of the CSV file must be separated by the character `\t` and the lines by the character `\n`_.
@@ -29,9 +29,9 @@ a.tgl;   /* returns sTELLA MARIS */
 a.camel; /* returns stellaMaris */
 a.dash;  /* returns stella-maris */
 let b = wd("00\t01\t02\n10\t11\t12");
-b.csv;   /* returns [["00", "01", "02"], ["10", "11", "12"]]
+b.csv;   /* returns [["00", "01", "02"], ["10", "11", "12"]] */
 let c = wd("{\"a\": 1, \"b\": \"unus\"}");
-c.json;  /* returns {a: 1, b: "unus"}
+c.json;  /* returns {a: 1, b: "unus"} */
 ```
 
 ## format
@@ -67,10 +67,10 @@ The mask encoding is entered as the textual content and has the following option
 
 |Code|RegExp Equivalence|Description|
 |:--:|:----------------:|:----------|
-|`#`|`[0-9]`|Numerical values.|
-|`@`|`[a-zA-ZÀ-ÿ]`|Latin alphabet.|
-|`*`|`.`|Any character.|
-|`?`||Mask separator..|
+|#|`[0-9]`|Numerical values.|
+|@|`[a-zA-ZÀ-ÿ]`|Latin alphabet.|
+|*|`.`|Any character.|
+|?||Mask separator..|
 
 ```js
 let a = wd("(##) ####-####");
@@ -78,7 +78,7 @@ a.mask("4433339999");     /* returns "(44) 3333-9999" */
 a.mask("(44) 3333-9999"); /* returns "(44) 3333-9999" */
 ```
 
-The mask separator (`?`) has the function of testing several masks in sequence, if the first one informed does not match, it will test the second one and so on.
+The mask separator (?) has the function of testing several masks in sequence, if the first one informed does not match, it will test the second one and so on.
 
 ```js
 let a = wd("(##) ####-####?(##) # ####-####");
