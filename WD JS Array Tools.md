@@ -230,6 +230,8 @@ Returns {
 
 **Note**: Except for the `cmp` attribute, which accepts Strings as an `x` argument, the other attributes only accept finite values (numbers other than infinity). If an error occurs in the elaboration of the information, `null` will be returned.
 
+**Note**: For the information obtained in `rsum` and `ravg`, it is considered that the data pair x-y are connected by a straight line.
+
 ## del
 
 ```js

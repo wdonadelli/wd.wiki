@@ -1,28 +1,51 @@
 # WD JS Number Tools
 
-This object is returned in cases where the value of the `input` argument corresponds to a numeric value. The `type` attribute returns "number".
+When informed factorial or percentage values (Strings), the corresponding mathematical value will be assigned, that is, "10%" will be transformed to `0.1` and "3!" will be transformed to `6`.
 
-In the case of String, to be considered a number, its content must be in numeric format and the values ​`​Infinite` and `-Infinite` must be accompanied by the respective signs (+/-). Percentage values are also considered numbers (`"10%"` is equal to `0.1`, e.g.).
 
 ## Attributes
 
-### abs
+Name|JS Type|Type|Descrition|
+|:--:|:-----:|:--:|:---------|
+|`int`|Number¹|Getter|Returns the integer value.|
+|`dec`|Number²|Getter|Returns the decimal value.|
+|`abs`|Number|Getter|Returns the absolute value.|
+|`ntype`|String|Getter|Returns the type of number.|
+|`frac`|String|Getter|Returns the number in fraction format (approximate value).|
+|`byte`|String|Getter|Transforms the number (integer) into byte format.|
+|`str`|String|Getter|Returns the number in simplified format.|
 
-It is an attribute that returns the absolute value of the number.
+- ¹ _Integer_
+- ² _Float_
 
-### decimal
+Possible values for `ntype` are (strings):
+|Value|Example|
+|:---:|:----:|
+|zero|`0`|
+|+infinity|`Infinity`|
+|-infinity|`-Infinity`|
+|+integer|`3`|
+|-integer|`-3`|
+|+real|`0.3`|
+|-real|`-0.3`|
 
-It is an attribute that returns the fractional part of the number.
 
-### integer
-
-It is an attribute that returns the integer part of the number.
-
-### number
-
-It is an attribute that returns "integer" for integers (negative, positive, and zero), "real" for non-integer numbers, and "infinity" for `Infinity` and `-Infinity` values.
-
-## Methods
+```js
+let a = wd(2048.58);
+a.int;   /* returns 2048 */
+a.dec;   /* returns 0.58 */
+a.abs;   /* returns 2048.58 */
+a.ntype; /* returns "+real" */
+a.frac;  /* returns "2048 29/50" */
+a.byte;  /* returns "2.00kB" */
+a.str;   /* returns "2.0e+3" */
+let b = wd("-10%");
+b.valueOf(); /* returns -0.1 */
+b.abs;       /* returns 0.1 */
+b.str;       /* returns "-0.10" */
+let c = wd("8!");
+c.valueOf(); /* returns 40320 */
+```
 
 ### coin
 
@@ -80,18 +103,4 @@ round(n)
 
 `n`: (optional) It indicates the number of decimal places to be considered in the rounding. If the argument is omitted, the number will be rounded to the integer above.
 
-### toString
 
-It is a method that returns the number in the form "integer.decimal" and the infinity symbol when entered.
-
-```js
-toString()
-```
-
-### valueOf
-
-It is a method that returns the browser default value.
-
-```js
-valueOf()
-```
