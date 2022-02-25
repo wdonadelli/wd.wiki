@@ -5,13 +5,13 @@ When informed factorial or percentage values (Strings), the corresponding mathem
 
 ## Attributes
 
-Name|JS Type|Type|Descrition|
+|Name|JS Type|Type|Descrition|
 |:--:|:-----:|:--:|:---------|
 |`int`|Number¹|Getter|Returns the integer value.|
 |`dec`|Number²|Getter|Returns the decimal value.|
 |`abs`|Number|Getter|Returns the absolute value.|
 |`ntype`|String|Getter|Returns the type of number.|
-|`frac`|String|Getter|Returns the number in fraction format (approximate value).|
+|`frac`|String|Getter|Returns the number in fraction format (approximate value up to 3 digits).|
 |`byte`|String|Getter|Transforms the number (integer) into byte format.|
 |`str`|String|Getter|Returns the number in simplified format.|
 
@@ -21,13 +21,13 @@ Name|JS Type|Type|Descrition|
 Possible values for `ntype` are (strings):
 |Value|Example|
 |:---:|:----:|
-|zero|`0`|
-|+infinity|`Infinity`|
-|-infinity|`-Infinity`|
-|+integer|`3`|
-|-integer|`-3`|
-|+real|`0.3`|
-|-real|`-0.3`|
+|`zero`|`0`|
+|`+infinity`|`Infinity`|
+|`-infinity`|`-Infinity`|
+|`+integer`|`3`|
+|`-integer`|`-3`|
+|`+real`|`0.3`|
+|`-real`|`-0.3`|
 
 
 ```js
@@ -45,45 +45,38 @@ b.abs;       /* returns 0.1 */
 b.str;       /* returns "-0.10" */
 let c = wd("8!");
 c.valueOf(); /* returns 40320 */
+let p = wd(Math.PI);
+p.frac;      /* returns 3 16/113 */
 ```
 
-### coin
 
-It is a method that returns a string with currency formatting, in case the browser contemplates the tool. Otherwise, it returns a String in a generic currency format.
+
+## fixed
 
 ```js
-coin(currency, locale)
+wd(number).fixed(ldec, lint)
 ```
 
-`currency`: (optional) It consists of a string representing the currency (e.g. "USD" to US Dollar). If not defined or non-existent, the entered text will be added in front of the return string that will be formatted according to the locale method.
+Defines the minimum number of integers and decimal places (no numerical approximation), returning a String.
 
-`locale`: (optional)  It consists of a string representing the location (e.g. "pt-BR"). If not set, the location will be the one entered in the lang attribute of the html tag, the value provided by the browser or "en-US"
+|Argument|JS Type|Mandatory|Description|
+|:------:|:-----:|:-------:|:----------|
+|`ldec`|Number¹|No|Number of decimal places to display. (default value 0)|
+|`lint`|Number¹|No|The minimum number of integer characters. (default value 0)|
 
-### e10
+- ¹ _Integer_
 
-It is a method that returns a string in scientific notation.
 
-```js
-e10(n, html)
-```
 
-`n`: (optional) It indicates the number of decimal places to be displayed in the notation.
 
-`html`: (optional) If true, returns the value in html format, otherwise the return will be in text format.
 
-### fixed
 
-It is a method that sets the minimum number of integers and the number of characters without numerical approximation, returning a String.
 
-```js
-fixed(int, frac)
-```
 
-`int`: (optional) The minimum number of integer characters.
 
-`frac`: (optional) The number of decimal characters.
 
-### locale
+
+## locale
 
 It is a method that returns a string with local numeric formatting, in case the browser contemplates the tool. Otherwise, it will return the number entered in the string format.
 
@@ -93,14 +86,81 @@ locale(locale)
 
 `locale`: (optional) The argument serves the same purpose as the [`coin`](#coin) method of the same name.
 
-### round
 
-It is a method that returns the numeric value rounded.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## pow10
 
 ```js
-round(n)
+wd(number).pow10(width)
 ```
 
-`n`: (optional) It indicates the number of decimal places to be considered in the rounding. If the argument is omitted, the number will be rounded to the integer above.
+Returns the value given in scientific notation.
 
+|Argument|JS Type|Mandatory|Description|
+|:------:|:-----:|:-------:|:----------|
+|`width`|Number|No|Number of decimal places to display. (default value 0, all)|
 
+```js
+let p = wd(3.456);
+p.pow10();  /* returns 3.456 x 10⁺⁰ */
+p.pow10(2); /* returns 3.46 x 10⁺⁰ */
+```
+
+## round
+
+```js
+wd(number).round(width);
+```
+Rounds the reported value as specified in the argument and returns it (Number).
+
+|Argument|JS Type|Mandatory|Description|
+|:------:|:-----:|:-------:|:----------|
+|`width`|Number|No|Number of decimal places to round (default value 0)|
+
+```js
+let p = wd(3.456);
+p.round();  /* returns 3 */
+p.round(2); /* returns 3.46 */
+```
+
+## test
+
+```js
+wd(number).test(...)
+```
+Returns true if the value entered matches one of the parameters informed in the argument, otherwise, returns false.
+
+The possible values (strings) to check are:
+
+|Value|Description|
+|:----:|:---------|
+|`zero`|Tests if the value is zero.|
+|`+infinity`|Tests whether the value is infinite and positive.|
+|`-infinity`|Tests whether the value is infinite and negative.|
+|`infinity`|Tests whether the absolute value is infinite.|
+|`+integer`|Tests whether the value is integer and positive.|
+|`-integer`|Tests whether the value is integer and negative.|
+|`integer`|Tests whether the absolute value is an integer.|
+|`+real`|Tests if the value is real and positive.|
+|`-real`|Tests if the value is real and negative.|
+|`real`|Tests if the absolute value is real.|
+
+```js
+let a = wd(-4.5);
+a.test("-real", "zero"); /* returns true */
+a.test("real", "zero");  /* returns true */
+a.test("+real", "zero"); /* returns false */
+```
