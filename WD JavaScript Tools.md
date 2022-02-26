@@ -21,6 +21,8 @@ The `wd` function has the following static properties of type "getter":
 |`wd.$(css, root = document)`|Function|Object|Returns the equivalent of `wd(root.querySelector(css))`.|
 |`wd.$$(css, root = document)`|Function|Object|Returns the equivalent of `wd(root.querySelectorAll(css))`.|
 
+The `root` argument in the `$` and `$$` methods is optional and its default value is `document`.
+
 ## Inherited Methods and Attributes
 
 Below are the methods and attributes common to all objects, regardless of the element informed in the argument.

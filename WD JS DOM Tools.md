@@ -1,45 +1,90 @@
 # WD JS DOM Tools
 
-This object is returned in cases where the value of the `input` argument corresponds to a DOM element or a list of those elements. The `type` attribute returns "dom".
+This object promotes interaction with the "Document Object Model" (DOM) in order to save or dispense with the construction of small scripts.
 
-The following primitive values ​​define the object:
+### self-return
 
-- document
-- window
-- HTMLElement
-- NodeList
-- HTMLCollection
-- HTMLAllCollection
-- HTMLFormControlsCollection
-
-#### self-return
-
-Some methods of the object return themselves, so you can apply them in sequence (cascading).
-
-#### querySelectorAll
-
-There is a shortcut to using the querySelectorAll method. To do this, use the wd$ function:
+Some methods of this object return to themselves allowing the application of several tools in sequence/cascade, as per the generic example below:
 
 ```js
-wd$(css, root);
-```
-
-The `css` argument must be a CSS selector and the `root` argument (optional) must be a parent element, its default value is `document`.
-
-**Example**
-
-the two procedures below produce the same effect:
-
-```js
-/* First procedure: */
-var query = document.querySelectorAll("input");
-var myObject1 = wd(query);
-
-/* Second procedure: */
-var myObject2 = wd$("input");
+a = wd(html);
+a.method1().method1().method2();
 ```
 
 ## Attributes
+
+|Name|JS Type|Type|Descrition|
+|:--:|:-----:|:--:|:---------|
+|`info`|Object|Getter|Returns information about the first, if more than one, HTML element.|
+|`vform`|Boolean|Getter|Checks the validity of form data.|
+
+The following attributes are returned by the `info` attribute:
+
+|Attribute|JS Type|Type|Descrition|
+|:-------:|:-----:|:--:|:---------|
+|`className`|String|Getter|Returns the value of the `class` attribute.|
+|`index`|Number¹|Getter|Element position relative to its siblings (from zero).|
+|`table`|Array|Getter|In case of a table, returns its data matrix (default value `null`).|
+|`tag`|String|Getter|Tag name.|
+|`text`|String|Getter|Textual content of the element.|
+|`type`|String|Getter|In case of form element, returns its type (default value `null`).|
+|`value`|*|Getter|In case of form element, returns its value (default value `null`).|
+
+- ¹ _Integer_
+- * _See the [types](WD-JavaScript-Tools#type) of values._
+
+```html
+<form>
+	<label>Label</label>
+	<input type="search" class="my-class" value="My Value" />
+	<input type="number" min="0" max="10" value="100" />
+</form>
+```
+```js
+let e1 = wd.$("label");
+let e2 = wd.$("input[type=search]");
+let e3 = wd.$("input[type=number]");
+let f  = wd.$$("form > *");
+e1.info;
+/* returns {
+	tag: "label", value: null, type: null, text: "Label", className: "", index: 0, table: null
+} */
+e2.info;
+/* returns {
+	tag: "input", value: "My Value", type: "search", text: "", className: "my-class", index: 1, table: null
+} */
+e3.info;
+/* returns {
+	tag: "input", value: 100, type: "number", text: "", className: "", index: , table: null
+} */
+f.vform; /* returns false (number type: 100 > 10) */
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ### items
 
