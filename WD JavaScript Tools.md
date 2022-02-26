@@ -11,7 +11,7 @@ wd(value)
 ## WD Static Attributes
 
 |Name|Returns|Type|Descrition|
-|:--:|:-----:|:--:|:----------|
+|:--:|:-----:|:--:|:---------|
 |`version`|String|Getter|Returns the library version identifier.|
 |`lang`|String|Getter|Returns the language defined on the page or by the browser ([ISO 3166](https://www.iso.org/iso-3166-country-codes.html) [ISO 639](https://www.iso.org/iso-639-language-codes.html)).|
 |`today`|Object|Getter|Returns an object of type [date](WD-JS-Date-Tools) whose value is the current date.|
@@ -25,18 +25,18 @@ wd.lang; /* returns, for example, pt-BR, en-US... */
 
 |Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:----------|
-|[$](#$)|Object|Function|Returns an object of type [DOM](WD-JS-DOM-Tools) referencing an HTML element identified by a CSS selector.|
-|[$$](#$$)|Object|Function|Returns an object of type [DOM](WD-JS-DOM-Tools) referencing a set of HTML elements identified by a CSS selector.|
+|[$](#S)|Object|Function|Returns an object of type [DOM](WD-JS-DOM-Tools) referencing an HTML element identified by a CSS selector.|
+|[$$](#SS)|Object|Function|Returns an object of type [DOM](WD-JS-DOM-Tools) referencing a set of HTML elements identified by a CSS selector.|
 
-### $
+### <span id="S">$</span>
 
 ```js
 wd.$(css, root)
 ```
 
-|Argument|Returns|Mandatory|Description|
-|:------:|:-----:|:-------:|:----------|
-|`css`|String|Yes|CSS selector that identifies the HTML element or a set of these.|
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`css`|String|Yes|CSS selector that identifies the HTML element.|
 |`root`|DOM|No|Reference HTML element to search for child elements (default `document`).|
 
 ```js
@@ -45,13 +45,16 @@ wd.$("div");
 wd(document.querySelector("div"));
 ```
 
-### $$
+### <span id="SS">$$</span>
 
 ```js
 wd.$$(css, root)
 ```
 
-As for the arguments, see [$](#$).
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`css`|String|Yes|CSS selector that identifies a set of HTML elements.|
+|`root`|DOM|No|Reference HTML element to search for child elements (default `document`).|
 
 ```js
 wd.$$("div");
