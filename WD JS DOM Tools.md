@@ -7,7 +7,7 @@ This object promotes interaction with the "Document Object Model" (DOM) in order
 Some methods of this object return to themselves allowing the application of several tools in sequence/cascade, as per the generic example below:
 
 ```js
-a = wd(html);
+let a = wd(html);
 a.method1().method1().method2();
 ```
 
@@ -28,10 +28,10 @@ The following attributes are returned by the `info` attribute:
 |`tag`|String|Getter|Tag name.|
 |`text`|String|Getter|Textual content of the element.|
 |`type`|String|Getter|In case of form element, returns its type (default value `null`).|
-|`value`|*|Getter|In case of form element, returns its value (default value `null`).|
+|`value`|²|Getter|In case of form element, returns its value (default value `null`).|
 
 - ¹ _Integer_
-- * _See the [types](WD-JavaScript-Tools#type) of values._
+- ² _See the [types](WD-JavaScript-Tools#type) of values._
 
 ```html
 <form>
