@@ -31,7 +31,7 @@ The following attributes are returned by the `info` attribute:
 |`value`|²|Getter|In case of form element, returns its value (default value `null`).|
 
 - ¹ _Integer_
-- ² _See the [types](WD-JavaScript-Tools#type) of values._
+- ² _See [type](WD-JavaScript-Tools#type) attribute._
 
 ```html
 <form>
