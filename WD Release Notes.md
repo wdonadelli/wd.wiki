@@ -8,6 +8,8 @@ We tried not to use tools whose implementation is relatively recent, but it is n
 
 The current version is practically incompatible with the previous version, which is discontinued due to the difficulty in keeping it running.
 
+Different browsers and versions may give slightly different results.
+
 ## Project Versioning Rule
 
 The global version of the library is obtained from the sum of the innovations and corrections of the individual libraries, sharing the main value.

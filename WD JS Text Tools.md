@@ -22,12 +22,12 @@ Name|JS Type|Type|Descrition|
 
 ```js
 let a = wd("Stella maris");
-a.upper; /* returns STELLA MARIS */
-a.lower; /* returns stella maris */
-a.caps;  /* returns Stella Maris */
-a.tgl;   /* returns sTELLA MARIS */
-a.camel; /* returns stellaMaris */
-a.dash;  /* returns stella-maris */
+a.upper; /* returns "STELLA MARIS" */
+a.lower; /* returns "stella maris" */
+a.caps;  /* returns "Stella Maris" */
+a.tgl;   /* returns "sTELLA MARIS" */
+a.camel; /* returns "stellaMaris" */
+a.dash;  /* returns "stella-maris" */
 let b = wd("00\t01\t02\n10\t11\t12");
 b.csv;   /* returns [["00", "01", "02"], ["10", "11", "12"]] */
 let c = wd("{\"a\": 1, \"b\": \"unus\"}");
@@ -44,8 +44,8 @@ Returns the text after applying, in sequence, the attributes informed as argumen
 
 ```js
 let a = wd("Stella maris");
-a.format("dash", "upper"); /* returns STELLA-MARIS */
-a.format("upper", "dash"); /* returns s-t-e-l-l-a-m-a-r-i-s */
+a.format("dash", "upper"); /* returns "STELLA-MARIS" */
+a.format("upper", "dash"); /* returns "s-t-e-l-l-a-m-a-r-i-s" */
 ```
 
 ## mask
@@ -107,7 +107,7 @@ To use the encoding characters in the mask, you must insert two backslashes (\\)
 
 ```js
 let a = wd("#\\# *@@@\\*");
-a.mask("1$ABC") /* returns "1# $ABC*" */
+a.mask("1$ABC"); /* returns "1# $ABC*" */
 ```
 
 ## rpl
@@ -126,6 +126,6 @@ Returns the text with the values given in the first argument being replaced by t
 
 ```js
 let a = wd("Stella maris");
-a.rpl("MARIS", "Maris"); /* returns Stella maris */
-a.rpl("maris", "Maris"); /* returns Stella Maris */
+a.rpl("MARIS", "Maris"); /* returns "Stella maris" */
+a.rpl("maris", "Maris"); /* returns "Stella Maris" */
 ```

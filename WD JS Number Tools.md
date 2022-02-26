@@ -45,11 +45,7 @@ b.abs;       /* returns 0.1 */
 b.str;       /* returns "-0.10" */
 let c = wd("8!");
 c.valueOf(); /* returns 40320 */
-let p = wd(Math.PI);
-p.frac;      /* returns "3 16/113" */
 ```
-
-
 
 ## fixed
 
@@ -57,7 +53,7 @@ p.frac;      /* returns "3 16/113" */
 wd(number).fixed(ldec, lint)
 ```
 
-Defines the minimum number of integers and decimal places (no numerical approximation), returning a String.
+Defines the minimum number of integers and decimal places, returning a String.
 
 |Argument|JS Type|Mandatory|Description|
 |:------:|:-----:|:-------:|:----------|
@@ -68,42 +64,36 @@ Defines the minimum number of integers and decimal places (no numerical approxim
 
 ```js
 let p = wd(3.456);
-p.pow10();  /* returns 3.456 x 10⁺⁰ */
-p.pow10(2); /* returns 3.46 x 10⁺⁰ */
+p.fixed();    /* returns "3" */
+p.fixed(2);   /* returns "3.46" */
+p.fixed(2,2); /* returns "03.46" */
+p.fixed(5,3); /* returns "003.45600" */
 ```
-
-
-
-
-
-
-
-
 
 ## locale
 
-It is a method that returns a string with local numeric formatting, in case the browser contemplates the tool. Otherwise, it will return the number entered in the string format.
-
 ```js
-locale(locale)
+wd(number).locale(currency)
 ```
 
-`locale`: (optional) The argument serves the same purpose as the [`coin`](#coin) method of the same name.
+Returns (String) the number in local format defined by the [wd.lang](WD-JavaScript-Tools#wd-static-methods-and-properties) method.
+
+|Argument|JS Type|Mandatory|Description|
+|:------:|:-----:|:-------:|:----------|
+|`currency`|String|No|Defines the currency code ([ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)).|
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+```js
+let p = wd(1050.456);
+/* If the language is "pt-BR": */
+p.locale();      /* returns "1.050,456" */
+p.locale("BRL"); /* returns "R$ 1.050,46" */
+p.locale("USD"); /* returns "US$ 1.050,46" */
+/* If the language is "en-US": */
+p.locale();      /* returns "1,050.456" */
+p.locale("BRL"); /* returns "R$1,050.46" */
+p.locale("USD"); /* returns "$1,050.46" */
+```
 
 ## pow10
 
@@ -115,12 +105,12 @@ Returns the value given in scientific notation.
 
 |Argument|JS Type|Mandatory|Description|
 |:------:|:-----:|:-------:|:----------|
-|`width`|Number|No|Number of decimal places to display. (default value 0, all)|
+|`width`|Number|No|Number of decimal places to display.|
 
 ```js
 let p = wd(3.456);
-p.pow10();  /* returns 3.456 x 10⁺⁰ */
-p.pow10(2); /* returns 3.46 x 10⁺⁰ */
+p.pow10();  /* returns "3.456 x 10⁺⁰" */
+p.pow10(2); /* returns "3.46 x 10⁺⁰" */
 ```
 
 ## round
