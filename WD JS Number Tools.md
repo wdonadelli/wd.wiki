@@ -68,8 +68,8 @@ Defines the minimum number of integers and decimal places (no numerical approxim
 
 ```js
 let p = wd(3.456);
-p.pow10();  /* returns 3.456 &#x00D7; 10⁺⁰ */
-p.pow10(2); /* returns 3.46 <span>&#x00D7;</span> 10⁺⁰ */
+p.pow10();  /* returns 3.456 x 10⁺⁰ */
+p.pow10(2); /* returns 3.46 x 10⁺⁰ */
 ```
 
 
