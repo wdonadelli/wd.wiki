@@ -46,7 +46,7 @@ b.str;       /* returns "-0.10" */
 let c = wd("8!");
 c.valueOf(); /* returns 40320 */
 let p = wd(Math.PI);
-p.frac;      /* returns 3 16/113 */
+p.frac;      /* returns "3 16/113" */
 ```
 
 
@@ -66,7 +66,11 @@ Defines the minimum number of integers and decimal places (no numerical approxim
 
 - ¹ _Integer_
 
-
+```js
+let p = wd(3.456);
+p.pow10();  /* returns 3.456 &#x00D7; 10⁺⁰ */
+p.pow10(2); /* returns 3.46 <span>&#x00D7;</span> 10⁺⁰ */
+```
 
 
 
