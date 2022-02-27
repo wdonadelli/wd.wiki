@@ -8,6 +8,8 @@ The toolset is called by the `wd` function, a constant. This function takes an a
 wd(value)
 ```
 
+The value, depending on its nature, can be informed in the standard JavaScript format or in the form of a String with certain characteristics. Whitespace, in the case of Strings, at the beginning and at the end <u>will be ignored</u>.
+
 ## WD Static Attributes
 
 |Name|Returns|Type|Descrition|
@@ -18,17 +20,28 @@ wd(value)
 |`now`|Object|Getter|Returns an object of type [time](WD-JS-Time-Tools) whose value is the current time.|
 
 ```js
-wd.lang; /* returns, for example, pt-BR, en-US... */
+wd.lang;  /* returns, for example, pt-BR, en-US... */
+
+let current = new Date();
+
+wd.today;
+/* It is similar to */
+wd(current);
+
+wd.now;
+/* It is similar to */
+wd(current.toTimeString().split(" ")[0]));
+/* only if the toTimeString method returns a String that starts with the format "HH:MM:SS " */
 ```
 
 ## WD Static Methods
 
 |Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:----------|
-|[$](#S)|Object|Function|Returns an object of type [DOM](WD-JS-DOM-Tools) referencing an HTML element identified by a CSS selector.|
-|[$$](#SS)|Object|Function|Returns an object of type [DOM](WD-JS-DOM-Tools) referencing a set of HTML elements identified by a CSS selector.|
+|`$`|Object|Function|Returns an object of type [DOM](WD-JS-DOM-Tools) referencing an HTML element identified by a CSS selector.|
+|`$$`|Object|Function|Returns an object of type [DOM](WD-JS-DOM-Tools) referencing a set of HTML elements identified by a CSS selector.|
 
-### <span id="S">$</span>
+### $
 
 ```js
 wd.$(css, root)
@@ -45,7 +58,7 @@ wd.$("div");
 wd(document.querySelector("div"));
 ```
 
-### <span id="SS">$$</span>
+### $$
 
 ```js
 wd.$$(css, root)
@@ -68,8 +81,6 @@ wd(document.querySelectorAll("div"));
 |:--:|:-----:|:--:|:----------|
 |`type`|String|Getter|Returns the nature of the value.|
 |`finite`|Boolean|Getter|Returns `true` if the argument is a number other than infinity, otherwise `false`.|
-
-The value, depending on its nature, can be informed in the standard JavaScript format or in the form of a String with certain characteristics. Whitespace, in the case of Strings, at the beginning and at the end <u>will be ignored</u>.
 
 Below is a table informing the existing types:
 
@@ -125,7 +136,7 @@ a.finite; /* returns true */
 |Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:----------|
 |[notify](#notify)|null|Function|Issues a notification in the browser.|
-|[send](#send)|Boolean|Function|Tool to execute web requests.|
+|[send](#send)|void|Function|Tool to execute web requests.|
 |[signal](#signal)|null|Function|Emits a temporary message on the screen.|
 |[toString](#tostring)|String|Function|Returns the textual representation of the element.|
 |[valueOf](#valueof)|Number|Function|Returns the numeric representation of the element.|
@@ -195,29 +206,77 @@ Possible values for the `status` attribute are:
 
 Returns `true` if no errors were detected until sending the request, otherwise false.
 
-
 ```js
-wd(value).send(
-	"MyFile.php",
-	function(x) {
-		if (x.close)
-			console.log(x.text);
-	},
-	"GET"
-)
+function printf(x) {
+	/* Print file contents */
+	if (x.close && x.text !== null)
+		console.log(x.text);
+}
+
+wd(value).send("MyFile.txt", printf, "GET");
 ```
 
-The information to be sent depends on the content of the `value` argument of the `wd` function.
+### Data Package
 
-If the data type is `"dom"`, the information sent will be that available in the HTML form elements that have the `name` attribute defined.
+The data packet to be sent in the request depends on the type of information registered.
 
-If the send method is `POST`, the data will be stored in a `FormData` object. If the browser does not support the mentioned object, the information will be obtained in the form of textual serialization (`"key1=value1&key2=value2&..."`), in the same way when the method is `GET`.
+The packet will be sent in the format `{value: data}`. The default behavior is to send the content returned by the [toString](#tostring) method.
 
-**Note**: The behavior is slightly different than when submitting a standard HTML form. For `select` and `file` (`input`) elements, when empty, no information is captured. If there is multiple information, the first value will be assigned to the original `name` attribute. For the following information, values will be assigned to the name followed by an index representing the sequence of information (`"name=value01&name_1=value02&name_2=value03..."`)
+If the send method is `POST`, the data will be stored in a `FormData` object. If the browser does not support the aforementioned object or the method is different, the information will be sent in the form of textual serialization.
 
-If the data type is `number`, the information sent will be that provided by the `valueOf` method. For the other types of data, the information sent will be that provided by the `toString` method.
+```js
+let a = wd(data);
 
-The information sent will be in the form of an name/value pair `{"value": data}` (POST/FormData) or `"value=data"`.
+a.send("file", null, "POST");
+/* The sending packet looks like */
+let post = new FormData();
+post.append("value", a.toString());
+
+a.send("file", null, "GET");
+/* The sending packet looks like */
+a.send("file?value="+reqGet.toString(), null, "GET");
+```
+
+If the data type is `number`, the [valueOf](#valueof) method will be used instead of [toString](#tostring).
+
+If the data type is `dom`, the information sent will be that available in HTML form elements that have the `name` attribute defined and a value defined.
+
+```html
+<form>
+	<input type="text" name="input1" value="value1" />
+	<input type="text" name="input2" value="value2" />
+</form>
+```
+
+```js
+let a = wd.$$("input");
+
+a.send("file", null, "POST");
+/* The sending packet looks like */
+let val1 = document.getElementsByName("input1")[0].value;
+let val2 = document.getElementsByName("input2")[0].value;
+let post = new FormData();
+post.append("input1", val1);
+post.append("input2", val2);
+
+a.send("file", null, "GET");
+/* The sending packet looks like */
+a.send("file?input1=value1&input2=value2", null, "GET");
+```
+
+The behavior of `select` and `file` (`input`) forms is different than when submitting a standard HTML form:
+
+- When empty, no information is captured;
+- If only one option is selected or if there is only one file informed, as the case may be, the information identifier will be the content of the HTML attribute "name".
+- If there are several options selected or if there is more than one file informed, as the case may be, the first data will have the value of the attribute "name" as an identifier, the others will be identified by the value of the attribute "name" followed by an index that represents your sequentially, as shown below:
+
+|Name|Value|Identifier|
+|:--:|:--:|:----------|
+|fName|Item1|`{fName: Item1}`|
+|fName|Item2|`{fName_1: Item2}`|
+|fName|Item3|`{fName_2: Item3}`|
+|fName|Item4|`{fName_3: Item4}`|
+
 
 ### signal
 
@@ -230,16 +289,26 @@ wd(value).signal(title)
 
 ```js
 let a = wd("Message content.");
-a.notify("Message Title.");
+a.signal("Message Title.");
 ```
+
+![Image with the example of a message box using the method.](images/signal.png)
+
 
 ### toString
 
 ```js
 wd(value).toString()
 ```
+See [valueOf](#valueof) method.
 
-Below is an informative table regarding the values returned referring to the toString and [valueOf](#valueof) methods.
+### valueOf
+
+```js
+wd(value).valueOf()
+```
+
+Below is an informative table regarding the values returned referring to the [toString](#tostring) and valueOf methods.
 
 |Type|Value|valueOf|toString|
 |:--:|:---:|:-----:|:------:|
@@ -258,14 +327,6 @@ Below is an informative table regarding the values returned referring to the toS
 |array||array copy|array JSON format|
 |dom||a copy of the array with the HTML elements|default array behavior|
 |unknown||default behavior|default behavior|
-
-### valueOf
-
-```js
-wd(value).valueOf()
-```
-
-See [toString](#tostring)) method.
 
 ```js
 let a = wd("10:40");
