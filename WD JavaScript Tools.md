@@ -10,7 +10,7 @@ wd(value)
 
 The value, depending on its nature, can be informed in the standard JavaScript format or in the form of a String with certain characteristics. Whitespace, in the case of Strings, at the beginning and at the end <u>will be ignored</u>.
 
-## WD Static Attributes
+## Static Attributes
 
 |Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:---------|
@@ -34,7 +34,7 @@ wd(current.toTimeString().split(" ")[0]));
 /* only if the toTimeString method returns a String that starts with the format "HH:MM:SS " */
 ```
 
-## WD Static Methods
+## Static Methods
 
 |Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:----------|
@@ -234,7 +234,7 @@ post.append("value", a.toString());
 
 a.send("file", null, "GET");
 /* The sending packet looks like */
-a.send("file?value="+reqGet.toString(), null, "GET");
+a.send("file?value="+a.toString(), null, "GET");
 ```
 
 If the data type is `number`, the [valueOf](#valueof) method will be used instead of [toString](#tostring).
@@ -253,11 +253,9 @@ let a = wd.$$("input");
 
 a.send("file", null, "POST");
 /* The sending packet looks like */
-let val1 = document.getElementsByName("input1")[0].value;
-let val2 = document.getElementsByName("input2")[0].value;
 let post = new FormData();
-post.append("input1", val1);
-post.append("input2", val2);
+post.append("input1", "value1");
+post.append("input2", "value2");
 
 a.send("file", null, "GET");
 /* The sending packet looks like */
@@ -272,10 +270,10 @@ The behavior of `select` and `file` (`input`) forms is different than when submi
 
 |Name|Value|Identifier|
 |:--:|:--:|:----------|
-|fName|Item1|`{fName: Item1}`|
-|fName|Item2|`{fName_1: Item2}`|
-|fName|Item3|`{fName_2: Item3}`|
-|fName|Item4|`{fName_3: Item4}`|
+|fName|ItemA|`{fName: ItemA}`|
+|fName|ItemB|`{fName_1: ItemB}`|
+|fName|ItemC|`{fName_2: ItemC}`|
+
 
 
 ### signal

@@ -5,7 +5,7 @@ When informed factorial or percentage values (Strings), the corresponding mathem
 
 ## Attributes
 
-|Name|JS Type|Type|Descrition|
+|Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:---------|
 |`int`|Number¹|Getter|Returns the integer value.|
 |`dec`|Number²|Getter|Returns the decimal value.|
@@ -55,7 +55,7 @@ wd(number).fixed(ldec, lint)
 
 Defines the minimum number of integers and decimal places, returning a String.
 
-|Argument|JS Type|Mandatory|Description|
+|Argument|Returns|Mandatory|Description|
 |:------:|:-----:|:-------:|:----------|
 |`ldec`|Number¹|No|Number of decimal places to display. (default value 0)|
 |`lint`|Number¹|No|The minimum number of integer characters. (default value 0)|
@@ -78,7 +78,7 @@ wd(number).locale(currency)
 
 Returns (String) the number in local format defined by the [wd.lang](WD-JavaScript-Tools#wd-static-methods-and-properties) method.
 
-|Argument|JS Type|Mandatory|Description|
+|Argument|Returns|Mandatory|Description|
 |:------:|:-----:|:-------:|:----------|
 |`currency`|String|No|Defines the currency code ([ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)).|
 
@@ -103,7 +103,7 @@ wd(number).pow10(width)
 
 Returns the value given in scientific notation.
 
-|Argument|JS Type|Mandatory|Description|
+|Argument|Returns|Mandatory|Description|
 |:------:|:-----:|:-------:|:----------|
 |`width`|Number|No|Number of decimal places to display.|
 
@@ -120,7 +120,7 @@ wd(number).round(width);
 ```
 Rounds the reported value as specified in the argument and returns it (Number).
 
-|Argument|JS Type|Mandatory|Description|
+|Argument|Returns|Mandatory|Description|
 |:------:|:-----:|:-------:|:----------|
 |`width`|Number|No|Number of decimal places to round (default value 0)|
 
