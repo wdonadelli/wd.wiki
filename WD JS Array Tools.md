@@ -7,9 +7,8 @@ There is no reference to the original array, that is, the object will create a c
 |Value|Description|
 |:---:|:----------|
 |Array|Simple list.|
-|Array|List of lists (multidimensional array).|
+|Matrix|List of lists (multidimensional array).|
 |Number|Any numeric value.|
-|Number||
 |Number¹|Integer.|
 |Number²|Float.|
 |Number³|Finite numbers.|
@@ -72,7 +71,7 @@ The table below shows example addresses:
 
 ```js
 let matrix = [
-/*   col0, col1, col2, col3, col4 */
+/*	 col0, col1, col2, col3, col4 */
 	["00", "01", "02", "03", "04"], /* row0 */
 	["10", "11", "12", "13", "14"], /* row1 */
 	["20", "21", "22", "23", "24"], /* row2 */
@@ -277,8 +276,8 @@ wd(array).item(index)
 |:------:|:-----:|:-------:|:----------|
 |`index`|Number¹|No|Index value to be displayed.|
 
-- If the argument is not specified, it will return the length of the array.
-- If the item does not exist, the behavior will be the default.
+- If the argument is not specified, it will return the length of the array;
+- If the item does not exist, the behavior will be the default;
 - Negative values for the index return items in descending order.
 
 
