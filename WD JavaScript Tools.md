@@ -216,7 +216,7 @@ function printf(x) {
 wd(value).send("MyFile.txt", printf, "GET");
 ```
 
-### Data Package
+#### Data Package
 
 The data packet to be sent in the request depends on the type of information registered.
 
