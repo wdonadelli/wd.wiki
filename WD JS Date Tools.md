@@ -17,9 +17,17 @@ The values have the following definitions:
 
 The textual representation of the date must be a valid date, otherwise it will not be treated as a date and a different object will be returned.
 
+### Definitions
+
+|Value|Description|
+|:---:|:----------|
+|Number¹|Integer.|
+
 ## Attributes
 
-|Name|JS Type|Type|Descrition|
+The initial value can be modified by attributes.
+
+|Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:---------|
 |`day`|Number¹|Setter/Getter|Get/Set the day value (1-31).|
 |`d`|Number¹|Setter/Getter|Shortcut to `day`.|
@@ -39,9 +47,6 @@ The textual representation of the date must be a valid date, otherwise it will n
 |`days`|Number¹|Getter|Returns the number of days until the given date.|
 |`week`|Number¹|Getter|Returns the week number of the given date.|
 
-- ¹ _Integer_
-
-
 The reference for the return of attributes `shortMonth`, `longMonth`, `shortDay` and `longDay` is the location defined by [`wd.lang`](WD-JavaScript-Tools#wd-static-methods-and-properties).
 
 ```js
@@ -54,7 +59,13 @@ a.day;        /* return 1 */
 a.toString(); /* return 2010-05-01 */
 ```
 
-## format
+## Methods
+
+|Name|Returns|Type|Descrition|
+|:--:|:-----:|:--:|:---------|
+|[format](#format)|String|Function|Returns custom information.|
+
+### format
 
 ```js
 wd(date).format(str)
@@ -62,9 +73,8 @@ wd(date).format(str)
 
 Returns the object's data according to the encoding given in the argument.
 
-
-|Argument|JS Type|Mandatory|Description|
-|:------:|:-----:|:-------:|:----------|
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
 |`str`|String|Yes|String containing the encoding to be displayed.|
 
 

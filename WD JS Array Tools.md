@@ -49,7 +49,7 @@ wd(array).add(item, ...)
 ```
 
 |Argument|Type|Mandatory|Description|
-|:------:|:-----:|:-------:|:----------|
+|:------:|:--:|:-------:|:----------|
 |`item`|Any|Yes|Values to be added.|
 
 
@@ -66,7 +66,7 @@ wd(matrix).cell(address, ...)
 ```
 
 |Argument|Type|Mandatory|Description|
-|:------:|:-----:|:-------:|:----------|
+|:------:|:--:|:-------:|:----------|
 |`address`|Any|Yes|Matrix addresses.|
 
 Addresses are formed by **integers** that represent rows and columns separated by the character `:`. Row or column boundaries are defined by the `"-"` character. The address has the following configuration:
@@ -113,7 +113,7 @@ wd(array).check(item, ...)
 ```
 
 |Argument|Type|Mandatory|Description|
-|:------:|:-----:|:-------:|:----------|
+|:------:|:--:|:-------:|:----------|
 |`item`|Any|Yes|Values to be checked.|
 
 
@@ -130,7 +130,7 @@ wd(array).count(value)
 ```
 
 |Argument|Type|Mandatory|Description|
-|:------:|:-----:|:-------:|:----------|
+|:------:|:--:|:-------:|:----------|
 |`value`|Any|No|Value to be found and quantified in the array.|
 
 
@@ -147,7 +147,7 @@ wd(matrix).data(x, y)
 ```
 
 |Argument|Type|Mandatory|Description|
-|:------:|:-----:|:-------:|:----------|
+|:------:|:--:|:-------:|:----------|
 |`x`|Number²/String|Yes|Indicates the line that will be treated as the x-axis.|
 |`y`|Number²|Perhaps|Indicates the line that will be treated as the y-axis.|
 
@@ -250,7 +250,7 @@ Returns {
 	b: 0,
 	d: 0,
 	e: "y = (a)x+(b)",
-	f: ƒ (x),
+	f: ƒ(x),
 	m: "y = (2.00)x+(0)"
 }
 */
@@ -261,8 +261,19 @@ Returns {
 	b: 0.3912023005428148,
 	d: 0.9680381634881012,
 	e: "y = (a)ℯ^(bx)",
-	f: ƒ (x),
+	f: ƒ(x),
 	m: "y = (1.61)ℯ^(0.39x) ± 0.97"
+}
+*/
+a.data(0,1).rsum;
+/*
+Returns {
+	a: 0,
+	​b: 25,
+	​d: 0,
+	​e: "ΣyΔx ≈ b",
+	​f: ƒ(x),
+	​m: "ΣyΔx ≈ 25.0"
 }
 */
 ```
@@ -274,7 +285,7 @@ wd(array).del(item, ...)
 ```
 
 |Argument|Type|Mandatory|Description|
-|:------:|:-----:|:-------:|:----------|
+|:------:|:--:|:-------:|:----------|
 |`item`|Any|Yes|Values to be removed.|
 
 ```js
@@ -290,7 +301,7 @@ wd(array).item(index)
 ```
 
 |Argument|Type|Mandatory|Description|
-|:------:|:-----:|:-------:|:----------|
+|:------:|:--:|:-------:|:----------|
 |`index`|Number¹|No|Index value to be displayed.|
 
 - If the argument is not specified, it will return the length of the array;
@@ -313,7 +324,7 @@ wd(array).rpl(item, value)
 ```
 
 |Argument|Type|Mandatory|Description|
-|:------:|:-----:|:-------:|:----------|
+|:------:|:--:|:-------:|:----------|
 |`item`|Any|Yes|Value to find and replace.|
 |`value`|Any|No|Substitute value.|
 
@@ -330,7 +341,7 @@ wd(array).search(value)
 ```
 
 |Argument|Type|Mandatory|Description|
-|:------:|:-----:|:-------:|:----------|
+|:------:|:--:|:-------:|:----------|
 |`value`|Any|Yes|Value to find in the array.|
 
 If the item is not found, returns null.
@@ -348,7 +359,7 @@ wd(array).tgl(item, ...)
 ```
 
 |Argument|Type|Mandatory|Description|
-|:------:|:-----:|:-------:|:----------|
+|:------:|:--:|:-------:|:----------|
 |`item`|Any|Yes|Values to be toggled.|
 
 

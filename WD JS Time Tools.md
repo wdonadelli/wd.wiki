@@ -17,9 +17,17 @@ The values have the following definitions:
 
 The textual representation of time must be a valid value, otherwise it will not be treated as a date and a different object will be returned.
 
+### Definitions
+
+|Value|Description|
+|:---:|:----------|
+|Number¹|Integer.|
+
 ## Attributes
 
-|Name|JS Type|Type|Descrition|
+The initial value can be modified by attributes.
+
+|Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:---------|
 |`hour`|Number¹|Setter/Getter|Get/Set the hour value (0-23).|
 |`h`|Number¹|Setter/Getter|Shortcut to `hour`.|
@@ -29,7 +37,6 @@ The textual representation of time must be a valid value, otherwise it will not 
 |`s`|Number¹|Setter/Getter|Shortcut to `second`.|
 |`h12`|String|Getter|Returns the time in 12-hour format.|
 
-- ¹ _Integer_
 
 ```js
 let a = wd("22:10");
@@ -46,7 +53,13 @@ a.toString();  /* returns 00:00:00 */
 a.valueOf();   /* returns 0 */
 ```
 
-## format
+## Methods
+
+|Name|Returns|Type|Descrition|
+|:--:|:-----:|:--:|:---------|
+|[format](#format)|String|Function|Returns custom information.|
+
+### format
 
 ```js
 wd(time).format(str)
@@ -54,8 +67,8 @@ wd(time).format(str)
 
 Returns the object's data according to the encoding given in the argument.
 
-|Argument|JS Type|Mandatory|Description|
-|:------:|:-----:|:-------:|:----------|
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
 |`str`|String|Yes|String containing the encoding to be displayed.|
 
 
