@@ -74,19 +74,23 @@ f.vform; /* returns false (number type: 100 > 10) */
 
 |Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:---------|
-|[chart](chart#)|Boolean|Function|Create 2D line and column charts.|
+|[addHandler](#addHandler)|AUTO|Function|Adds triggers to the element set.|
+|[chart](#chart)|Boolean|Function|Create 2D line and column charts.|
 |[css](#css)|AUTO|Function|Handles the `class` HTML attribute.|
+|[data](#data)|AUTO|Function|Handles the `dataset` attribute (`data-`).|
+|[form](#form)|Boolean|Function|Returns the serialization of an HTML form.|
+|[](#)||Function||
+|[](#)||Function||
+|[](#)||Function||
+|[](#)||Function||
+|[](#)||Function||
+|[](#)||Function||
+|[](#)||Function||
 
-|[](#)||Function||
-|[](#)||Function||
-|[](#)||Function||
-|[](#)||Function||
-|[](#)||Function||
-|[](#)||Function||
-|[](#)||Function||
-|[](#)||Function||
-|[](#)||Function||
-|[](#)||Function||
+
+
+full: { /* deixa o elemento em tela cheia (só primeiro elemento) */
+	value: function(exit) return wd_html_full(this._value[0], exit);
 
 
 
@@ -97,14 +101,10 @@ item: { /* retorna o item ou quantidade */
 	value: function(i) return wd_array_item(this.valueOf(), i);
 run: { /* executa um job nos elementos */
 	value: function(method) wd_dom_run.apply(this, arguments); return this;
-addHandler: { /* adiciona disparadores */
-	value: function(events) return this.run(wd_html_handler, events);
 delHandler: { /* remove disparadores */
 	value: function(events) return this.run(wd_html_handler, events, true);
 style: { /* remove disparadores */
 	value: function(styles) return this.run(wd_html_style, styles);
-data: { /* manipula atributo dataset */
-	value: function(obj) return this.run(wd_html_data, obj);
 load: { /* carrega elementos HTML em forma de texto */
 	value: function(text) return this.run(wd_html_load, text);
 repeat: {  /* clona elementos por array repetindo-os */
@@ -119,13 +119,122 @@ page: {  /* exibe determinados grupos de elementos filhos */
 	value: function(page, size) return this.run(wd_html_page, page, size);
 sort: { /* ordena elementos filho pelo conteúdo */
 	value: function(order, col) return this.run(wd_html_sort, order, col);
-full: { /* deixa o elemento em tela cheia (só primeiro elemento) */
-	value: function(exit) return wd_html_full(this._value[0], exit);
-form: { /* obtém serialização de formulário */
-	value: function(get) return wd_html_form_submit(this._value, get);
 vstyle: { /* devolve o valor do estilo especificado (só primeiro elemento) */
 	value: function(css) return wd_html_style_get(this._value[0], css);
 
+
+
+
+### data
+
+```js
+wd(html).data(obj)
+```
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`obj`|Object|Yes|Defines attribute names and their contents.|
+
+- If the value of the argument is `null`, all `dataset` (`data-`) attributes will be deleted from the element set.
+- If the attribute value is null, the respective `dataset` attribute will be deleted from the elements set.
+- Composite attributes can be represented by dashes or camelCase.
+- This method is the **standard way** to define `dataset` in the library.
+
+
+```js
+let h = wd(document.body);
+h.data({
+	attr: "attr1",      /* defines data-attr="attr1" */
+	attr-base: "attr2", /* defines data-attr-base="attr2" */
+	attrTest: "attr3",  /* defines data-attr-test="attr3" */
+	attrNone: null      /* removes data-attr-none */
+});
+h.data(null); /* removes all "data-" attributes */
+
+```
+
+### form
+
+```js
+wd(html).form(get)
+```
+
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`get`|Boolean|No||
+
+form: { /* obtém serialização de formulário */
+	value: function(get) return wd_html_form_submit(this._value, get);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--==========================================================================================================-->
+
+
+### addHandler
+
+```js
+wd(html).addHandler(events);
+```
+
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`events`|Object|Yes|Definition of events and triggers.|
+
+The `events` object has as an attribute the name of the event to be observed and as a value the function to be triggered when the event occurs. Event names are not case sensitive and may or may not be prefixed with "on".
+
+```js
+function alert1() {
+	alert("A click was performed.");
+}
+
+function alert2() {
+	alert("A double click was performed.");
+}
+
+let h = wd.$$("button");
+h.addHandler({
+	click: alert1,
+	dblclick: alert2
+});
+```
 
 ### chart
 
@@ -147,7 +256,7 @@ The `data` argument will consist of objects with the following attributes:
 |:--:|:--:|:-------:|:----------|
 |`x`|Array|Yes|x-axis values.|
 |`y`|Array/Function|Yes|Y-axis values or a function to be plotted.|
-|`label`|String|Yes|Name of set x-y.|
+|`label`|String|No|Name of set x-y.|
 |`type`|String|No|Specifies the type of data to be plotted.|
 
 The possible values of the `type` attribute are:
@@ -178,90 +287,68 @@ If the analyzes result in non-finite values with insufficient amount of data, it
 let h = wd.$("#chart");
 let data = [
 	{x: [0, 1, 2, 3], y: [0.1, 2.2, 3.9, 6], label: "Example 1", type: null}
-]
+];
 h.chart(data, "TITLE", "XXXX", "YYYY");
 ```
 
-![Simple plotting in the x-y plane. Points connected by lines and connected by circles.](images/chart1.png)
+![Example 1 (plotting on the x-y plane): simple](images/chart1.png)
 
 ```js
 data = [
 	{x: [0, 1, 2, 3], y: [0.1, 2.2, 3.9, 6], label: "Linear Regression", type: "lin"}
-]
+];
 h.chart(data, "TITLE", "XXXX", "YYYY");
 ```
 
-![Plotting with linear regression in the x-y plane.](images/chart2.png)
+![Example 1 (plotting on the x-y plane): linear regression](images/chart2.png)
 
 ```js
 data = [
 	{x: [0, 1, 2, 3], y: [0.1, 2.2, 3.9, 6], label: "Linear Regression", type: "lin"},
 	{x: [0, 1, 2, 3], y: [0.2, 2.9, 11.9, 27.3], label: "Geometric Regression", type: "geo"}
-]
+];
 h.chart(data, "TITLE", "XXXX", "YYYY");
 ```
 
-![Plotting with linear regression in the x-y plane.](images/chart3.png)
+![Example 1 (plotting on the x-y plane): linear and geometric regression](images/chart3.png)
 
 ```js
 data = [
 	{x: [0, 2*Math.PI], y: Math.sin, label: "Function", type: null}
-]
+];
 h.chart(data, "TITLE", "XXXX", "YYYY");
 ```
 
-![Plotting with linear regression in the x-y plane.](images/chart4.png)
+![Example 1 (plotting on the x-y plane): sine function](images/chart4.png)
 
 
 ```js
 data = [
 	{x: [0, 1, 2, 3], y: [4, 5, 3, 6], label: "Sum", type: "sum"}
-]
+];
 h.chart(data, "TITLE", "XXXX", "YYYY");
 ```
 
-![Plotting with linear regression in the x-y plane.](images/chart5.png)
+![Example 1 (plotting on the x-y plane): summation](images/chart5.png)
 
 ```js
 data = [
 	{x: [0, 1, 2, 3], y: [4, 5, 3, 6], label: "Average", type: "avg"}
-]
+];
 h.chart(data, "TITLE", "XXXX", "YYYY");
 ```
 
-![Plotting with linear regression in the x-y plane.](images/chart6.png)
+![Example 1 (plotting on the x-y plane): average](images/chart6.png)
 
 
 ```js
 data = [
 	{x: ["A", "B", "B", "C"], y: [40, 100, 15, 75], label: "Sum", type: "compare"}
-]
+];
 h.chart(data, "TITLE", "XXXX", "YYYY");
 ```
 
-![Plotting with linear regression in the x-y plane.](images/chart7.png)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-chart: { /* desenha gráfico de linhas e colunas */
-	value: functionreturn wd_html_chart(this.item(0), data, title, xlabel, ylabel);
-
-
-
-
+![Example 1 (plotting on the x-y plane): comparative](images/chart7.png)
 
 ### css
 
@@ -298,6 +385,19 @@ a.css({
 ```
 
 In the example above, all `div` elements will have the identifiers `css1` and `css2` added, the identifier `css3` removed, the identifiers `css4` and `css5` added, if they do not exist, otherwise they will be removed, and replaced the identifier `css6` by `css7` in the HTML attribute `class`.
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -364,25 +464,6 @@ wd(document.body).class({
 wd$("div").class(null);
 ```
 
-### data
-
-It is a method that that manipulates the data attribute. **[Returns the object itself](#self-return)**.
-
-```js
-data(list)
-```
-
-`list`: It is an object whose keys and values ​​represent the names of the attributes and their values, respectively. Composite attributes can be represented by dashes or camelCase. If the key's value is null, the attribute's value is removed from the element and if the argument is null, all keys in the "dataset" attribute are cleared.
-
-```js
-wd(document.body).data({
-	value:   "value 1", /* data-value="value 1"    */
-	myValue: "value 2"  /* data-my-value="value 2" */
-});
-
-wd$("div").data(null);
-```
-
 ### filter
 
 It is a method that that displays only child elements that display the textual content entered in the argument. **[Returns the object itself](#self-return)**.
@@ -407,26 +488,6 @@ getStyle(css)
 
 `css`: It is the name of the style attribute to search. The function return is an array whose items correspond to the values ​​of the attribute indicated in the argument for each element. It does not have self-return behavior.
 
-### handler
-
-It is a method that sets triggers for events to elements defined in the input. **[Returns the object itself](#self-return)**.
-
-```js
-handler(input, remove)
-```
-
-`input`: It is the object that indicates the events (keys) and respective triggers/methods (values). Event names are not case sensitive and may or may not be prefixed with "on". For multiple triggers for the same event, the method must be called again in cascade form.
-
-`remove`: (optional) If true, the methods entered will be removed from the events.
-
-```js
-wd(window).handler({
-	click: function1,
-	load:  function2
-}).handler({
-	click: function3
-});
-```
 
 ### item
 
