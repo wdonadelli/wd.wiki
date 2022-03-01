@@ -11,7 +11,6 @@ The initial value cannot be modified by methods or attributes.
 |Number|Any numeric value.|
 |Number¹|Integer.|
 |Number²|Float.|
-|Number³|Finite numbers.|
 
 ## Attributes
 
@@ -93,6 +92,8 @@ wd(number).locale(currency)
 |Argument|Type|Mandatory|Description|
 |:------:|:--:|:-------:|:----------|
 |`currency`|String|No|Defines the currency code ([ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)).|
+
+If a suitable value for the "currency" argument is given, it will return a monetary value.
 
 ```js
 let p = wd(1050.456);

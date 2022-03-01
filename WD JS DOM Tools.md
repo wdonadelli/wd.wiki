@@ -2,36 +2,45 @@
 
 This object promotes interaction with the "Document Object Model" (DOM) in order to save or dispense with the construction of small scripts.
 
+The initial value cannot be modified by methods or attributes.
+
 ### self-return
 
-Some methods of this object return to themselves allowing the application of several tools in sequence/cascade, as per the generic example below:
+Some methods of this object return to themselves (**AUTO**) allowing the application of several tools in sequence/cascade, as per the generic example below:
 
 ```js
 let a = wd(html);
 a.method1().method1().method2();
 ```
 
+### Definitions
+
+|Value|Description|
+|:---:|:----------|
+|Array|Simple list.|
+|Matrix|List of lists (multidimensional array).|
+|Number|Any numeric value.|
+|Number¹|Integer.|
+|AUTO|The object itself.|
+
 ## Attributes
 
-|Name|JS Type|Type|Descrition|
+|Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:---------|
 |`info`|Object|Getter|Returns information about the first, if more than one, HTML element.|
 |`vform`|Boolean|Getter|Checks the validity of form data.|
 
 The following attributes are returned by the `info` attribute:
 
-|Attribute|JS Type|Type|Descrition|
-|:-------:|:-----:|:--:|:---------|
+|Name|Returns|Type|Descrition|
+|:--:|:-----:|:--:|:---------|
 |`className`|String|Getter|Returns the value of the `class` attribute.|
 |`index`|Number¹|Getter|Element position relative to its siblings (from zero).|
 |`table`|Array|Getter|In case of a table, returns its data matrix (default value `null`).|
 |`tag`|String|Getter|Tag name.|
 |`text`|String|Getter|Textual content of the element.|
 |`type`|String|Getter|In case of form element, returns its type (default value `null`).|
-|`value`|²|Getter|In case of form element, returns its value (default value `null`).|
-
-- ¹ _Integer_
-- ² _See [type](WD-JavaScript-Tools#type) attribute._
+|`value`|See [type](WD-JavaScript-Tools#type)|Getter|Returns the content of the "value" attribute, for form only (default value `null`)|
 
 ```html
 <form>
@@ -40,6 +49,7 @@ The following attributes are returned by the `info` attribute:
 	<input type="number" min="0" max="10" value="100" />
 </form>
 ```
+
 ```js
 let e1 = wd.$("label");
 let e2 = wd.$("input[type=search]");
@@ -60,37 +70,250 @@ e3.info;
 f.vform; /* returns false (number type: 100 > 10) */
 ```
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### items
-
-It is an attributes that returns the number of elements contained in the set.
-
 ## Methods
+
+|Name|Returns|Type|Descrition|
+|:--:|:-----:|:--:|:---------|
+|[chart](chart#)|Boolean|Function|Create 2D line and column charts.|
+|[css](#css)|AUTO|Function|Handles the `class` HTML attribute.|
+
+|[](#)||Function||
+|[](#)||Function||
+|[](#)||Function||
+|[](#)||Function||
+|[](#)||Function||
+|[](#)||Function||
+|[](#)||Function||
+|[](#)||Function||
+|[](#)||Function||
+|[](#)||Function||
+
+
+
+
+
+
+item: { /* retorna o item ou quantidade */
+	value: function(i) return wd_array_item(this.valueOf(), i);
+run: { /* executa um job nos elementos */
+	value: function(method) wd_dom_run.apply(this, arguments); return this;
+addHandler: { /* adiciona disparadores */
+	value: function(events) return this.run(wd_html_handler, events);
+delHandler: { /* remove disparadores */
+	value: function(events) return this.run(wd_html_handler, events, true);
+style: { /* remove disparadores */
+	value: function(styles) return this.run(wd_html_style, styles);
+data: { /* manipula atributo dataset */
+	value: function(obj) return this.run(wd_html_data, obj);
+load: { /* carrega elementos HTML em forma de texto */
+	value: function(text) return this.run(wd_html_load, text);
+repeat: {  /* clona elementos por array repetindo-os */
+	value: function(json) return this.run(wd_html_repeat, json);
+nav: {  /* define exibições e inibições de elementos */
+	value: function(action) return this.run(wd_html_nav, action);
+filter: {  /* exibe somente o elemento que contenha o texto casado */
+	value: function(search, chars) return this.run(wd_html_filter, search, chars);
+set: {  /* define atributos/funcões no elemento */
+	value: function(attr, val) return this.run(wd_html_set, attr, val);
+page: {  /* exibe determinados grupos de elementos filhos */
+	value: function(page, size) return this.run(wd_html_page, page, size);
+sort: { /* ordena elementos filho pelo conteúdo */
+	value: function(order, col) return this.run(wd_html_sort, order, col);
+full: { /* deixa o elemento em tela cheia (só primeiro elemento) */
+	value: function(exit) return wd_html_full(this._value[0], exit);
+form: { /* obtém serialização de formulário */
+	value: function(get) return wd_html_form_submit(this._value, get);
+vstyle: { /* devolve o valor do estilo especificado (só primeiro elemento) */
+	value: function(css) return wd_html_style_get(this._value[0], css);
+
+
+### chart
+
+```js
+wd(html).chart(data, title, xlabel, ylabel)
+```
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`data`|Array|Yes|Datasets to be plotted.|
+|`title`|String|No|Chart title.|
+|`xlabel`|String|No|X axis name.|
+|`ylabel`|String|No|Y-axis name.|
+
+The graphic will **only** be built on the first element of the set of HTML elements which, preferably, should be a generic container (`section`, `div`, `article`...).
+
+The `data` argument will consist of objects with the following attributes:
+
+|Name|Type|Mandatory|Description|
+|:--:|:--:|:-------:|:----------|
+|`x`|Array|Yes|x-axis values.|
+|`y`|Array/Function|Yes|Y-axis values or a function to be plotted.|
+|`label`|String|Yes|Name of set x-y.|
+|`type`|String|No|Specifies the type of data to be plotted.|
+
+The possible values of the `type` attribute are:
+
+|Type|Description|Reference|
+|:--:|:----------|:-------:|
+|`compare`|Column-shaped comparative chart.|[cmp](WD-JS-Array-Tools#complex-statistical-data-x-and-y)|
+|`avg`|Average value of a dataset (points connected by straight lines).|[ravg](WD-JS-Array-Tools#complex-statistical-data-x-and-y)|
+|`sum`|Approximate sum of curve height (points connected by straight lines).|[rsum](WD-JS-Array-Tools#complex-statistical-data-x-and-y)|
+|`lin`|Linear regression.|[rlin](WD-JS-Array-Tools#complex-statistical-data-x-and-y)|
+|`exp`|Exponential regression.|[rexp](WD-JS-Array-Tools#complex-statistical-data-x-and-y)|
+|`geo`|Geometric regression.|[rgeo](WD-JS-Array-Tools#complex-statistical-data-x-and-y)|
+
+If the `type` attribute is not included or is not informed, no analysis will be performed, only linear plotting.
+
+Except for the `compare` type, which accepts strings as values for the x-axis, both the x-axis and the y-axis will only accept finite values.
+
+To plot `compare` type chart, all datasets must be of this type (`data`argument).
+
+If the analyzes result in non-finite values with insufficient amount of data, it will return false.
+
+
+```html
+<div id="chart"></div>
+```
+
+```js
+let h = wd.$("#chart");
+let data = [
+	{x: [0, 1, 2, 3], y: [0.1, 2.2, 3.9, 6], label: "Example 1", type: null}
+]
+h.chart(data, "TITLE", "XXXX", "YYYY");
+```
+
+![Simple plotting in the x-y plane. Points connected by lines and connected by circles.](images/chart1.png)
+
+```js
+data = [
+	{x: [0, 1, 2, 3], y: [0.1, 2.2, 3.9, 6], label: "Linear Regression", type: "lin"}
+]
+h.chart(data, "TITLE", "XXXX", "YYYY");
+```
+
+![Plotting with linear regression in the x-y plane.](images/chart2.png)
+
+```js
+data = [
+	{x: [0, 1, 2, 3], y: [0.1, 2.2, 3.9, 6], label: "Linear Regression", type: "lin"},
+	{x: [0, 1, 2, 3], y: [0.2, 2.9, 11.9, 27.3], label: "Geometric Regression", type: "geo"}
+]
+h.chart(data, "TITLE", "XXXX", "YYYY");
+```
+
+![Plotting with linear regression in the x-y plane.](images/chart3.png)
+
+```js
+data = [
+	{x: [0, 2*Math.PI], y: Math.sin, label: "Function", type: null}
+]
+h.chart(data, "TITLE", "XXXX", "YYYY");
+```
+
+![Plotting with linear regression in the x-y plane.](images/chart4.png)
+
+
+```js
+data = [
+	{x: [0, 1, 2, 3], y: [4, 5, 3, 6], label: "Sum", type: "sum"}
+]
+h.chart(data, "TITLE", "XXXX", "YYYY");
+```
+
+![Plotting with linear regression in the x-y plane.](images/chart5.png)
+
+```js
+data = [
+	{x: [0, 1, 2, 3], y: [4, 5, 3, 6], label: "Average", type: "avg"}
+]
+h.chart(data, "TITLE", "XXXX", "YYYY");
+```
+
+![Plotting with linear regression in the x-y plane.](images/chart6.png)
+
+
+```js
+data = [
+	{x: ["A", "B", "B", "C"], y: [40, 100, 15, 75], label: "Sum", type: "compare"}
+]
+h.chart(data, "TITLE", "XXXX", "YYYY");
+```
+
+![Plotting with linear regression in the x-y plane.](images/chart7.png)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+chart: { /* desenha gráfico de linhas e colunas */
+	value: functionreturn wd_html_chart(this.item(0), data, title, xlabel, ylabel);
+
+
+
+
+
+### css
+
+```js
+wd(html).css(obj)
+```
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`obj`|Object|Yes|Attribute manipulation instructions.|
+
+If the argument is `null`, the attribute content will be cleared.
+
+The argument object accepts the following attributes:
+
+|Name|Returns|Type|Descrition|
+|:--:|:-----:|:--:|:---------|
+|`add`|String|Function|CSS identifier to be inserted.|
+|`del`|String|Function|CSS identifier to be removed.|
+|`tgl`|String|Function|CSS identifier to be toggled.|
+|`rpl`|String|Function|CSS identifier to be replaced.|
+
+Each CSS identifier, if more than one, must be separated by a white space.
+
+In the case of the `rpl` attribute, only two values must be informed, the one to be located and its substitute.
+
+```js
+let a = wd.$$("div");
+a.css({
+	add: "css1 css2",
+	del: "css3",
+	tgl: "css4 css5",
+	rpl: "css6 css7"
+});
+```
+
+In the example above, all `div` elements will have the identifiers `css1` and `css2` added, the identifier `css3` removed, the identifiers `css4` and `css5` added, if they do not exist, otherwise they will be removed, and replaced the identifier `css6` by `css7` in the HTML attribute `class`.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ### action
 
