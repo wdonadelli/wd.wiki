@@ -10,8 +10,7 @@ There is no reference to the original array, that is, the object will create a c
 |Matrix|List of lists (multidimensional array).|
 |Number|Any numeric value.|
 |Number¹|Integer.|
-|Number²|Float.|
-|Number³|Finite numbers.|
+|Number²|Finite numbers.|
 
 ## Attributes
 
@@ -46,8 +45,13 @@ The array is not modified by the methods.
 ### add
 
 ```js
-wd(array).add(...)
+wd(array).add(item, ...)
 ```
+
+|Argument|Type|Mandatory|Description|
+|:------:|:-----:|:-------:|:----------|
+|`item`|Any|Yes|Values to be added.|
+
 
 ```js
 let a = wd([1,2,1,2,3]);
@@ -58,8 +62,12 @@ a.add(20,10); /* returns [1,2,1,2,3,20,10] */
 ### cell
 
 ```js
-wd(matrix).cell(...)
+wd(matrix).cell(address, ...)
 ```
+
+|Argument|Type|Mandatory|Description|
+|:------:|:-----:|:-------:|:----------|
+|`address`|Any|Yes|Matrix addresses.|
 
 Addresses are formed by **integers** that represent rows and columns separated by the character `:`. Row or column boundaries are defined by the `"-"` character. The address has the following configuration:
 
@@ -101,8 +109,13 @@ a.cell("0:1-2", "3:0-2"); /* returns ["01","02","30","31","32"] */
 ### check
 
 ```js
-wd(array).check(...)
+wd(array).check(item, ...)
 ```
+
+|Argument|Type|Mandatory|Description|
+|:------:|:-----:|:-------:|:----------|
+|`item`|Any|Yes|Values to be checked.|
+
 
 ```js
 let a = wd([1,2,1,2,3]);
@@ -135,8 +148,8 @@ wd(matrix).data(x, y)
 
 |Argument|Type|Mandatory|Description|
 |:------:|:-----:|:-------:|:----------|
-|`x`|Number³/String|Yes|Indicates the line that will be treated as the x-axis.|
-|`y`|Number³|Perhaps|Indicates the line that will be treated as the y-axis.|
+|`x`|Number²/String|Yes|Indicates the line that will be treated as the x-axis.|
+|`y`|Number²|Perhaps|Indicates the line that will be treated as the y-axis.|
 
 The returned value is an object containing attributes and a method whose values return statistical data. There are information that depend only on the `x` argument and others that also depend on the `y` argument.
 
@@ -257,8 +270,12 @@ Returns {
 ### del
 
 ```js
-wd(array).del(...)
+wd(array).del(item, ...)
 ```
+
+|Argument|Type|Mandatory|Description|
+|:------:|:-----:|:-------:|:----------|
+|`item`|Any|Yes|Values to be removed.|
 
 ```js
 let a = wd([1,2,1,2,3]);
@@ -327,8 +344,13 @@ a.search(-2); /* returns null */
 ### tgl
 
 ```js
-wd(array).tgl(...)
+wd(array).tgl(item, ...)
 ```
+
+|Argument|Type|Mandatory|Description|
+|:------:|:-----:|:-------:|:----------|
+|`item`|Any|Yes|Values to be toggled.|
+
 
 - If the item does not exist, it is added to the array;
 - If the item exists, it is removed from the array.
