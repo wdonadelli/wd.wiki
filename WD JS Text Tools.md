@@ -4,6 +4,13 @@ To be considered as `text` type, the value argument must be a String that does n
 
 The initial value cannot be modified by methods or attributes.
 
+
+### Definitions
+
+|Value|Description|
+|:---:|:----------|
+|Matrix|List of lists (multidimensional array).|
+
 ## Attributes
 
 |Name|Returns|Type|Descrition|
@@ -15,7 +22,7 @@ The initial value cannot be modified by methods or attributes.
 |`clear`|String|Getter|Returns the unaccented text of the alphabet.|
 |`camel`|String|Getter|Returns text in "camelCase" format.|
 |`dash`|String|Getter|Returns text separated by dashes.|
-|`csv`|Array|Getter|Returns text in **CSV** format in a multidimensional array.|
+|`csv`|Array|Getter|Returns text in **CSV** format in a matrix.|
 |`trim`|String|Getter|Returns text without unnecessary whitespace.|
 |`json`|Object|Getter|Returns text in JSON format in an object.|
 
@@ -103,6 +110,10 @@ The mask separator (?) has the function of testing several masks in sequence, if
 let a = wd("(##) ####-####?(##) # ####-####");
 a.mask("4433339999");  /* returns "(44) 3333-9999" */
 a.mask("44833339999"); /* returns "(44) 8 3333-9999" */
+let b = wd("0.0#?0.##?#.##");
+b.mask(1);   /* returns "0.01" */
+b.mask(12);  /* returns "0.12" */
+b.mask(123); /* returns "1.23" */
 ```
 
 The extra check function will receive the matched mask as an argument and should return, depending on the analysis, true for mask validation or false when invalid.

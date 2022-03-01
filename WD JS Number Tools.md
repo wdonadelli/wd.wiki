@@ -2,6 +2,16 @@
 
 When informed factorial or percentage values (Strings), the corresponding mathematical value will be assigned, that is, "10%" will be transformed to `0.1` and "3!" will be transformed to `6`.
 
+The initial value cannot be modified by methods or attributes.
+
+### Definitions
+
+|Value|Description|
+|:---:|:----------|
+|Number|Any numeric value.|
+|Number¹|Integer.|
+|Number²|Float.|
+|Number³|Finite numbers.|
 
 ## Attributes
 
@@ -15,10 +25,8 @@ When informed factorial or percentage values (Strings), the corresponding mathem
 |`byte`|String|Getter|Transforms the number (integer) into byte format.|
 |`str`|String|Getter|Returns the number in simplified format.|
 
-- ¹ _Integer_
-- ² _Float_
-
 Possible values for `ntype` are (strings):
+
 |Value|Example|
 |:---:|:----:|
 |`zero`|`0`|
@@ -47,20 +55,26 @@ let c = wd("8!");
 c.valueOf(); /* returns 40320 */
 ```
 
-## fixed
+## Methods
+
+|Name|Returns|Type|Descrition|
+|:--:|:-----:|:--:|:---------|
+|[fixed](#fixed)|String|Function|Defines the minimum number of integers and decimal places.|
+|[locale](#locale)|String|Function|Displays the value in local format (see [wd.lang](WD-JavaScript-Tools#wd-static-methods-and-properties)).|
+|[pow10](#pow10)|String|Function|Displays in scientific notation format.|
+|[round](#round)|Number|Function|Rounds the value.|
+|[test](#test)|Boolean|Function|Check the number type.|
+
+### fixed
 
 ```js
 wd(number).fixed(ldec, lint)
 ```
 
-Defines the minimum number of integers and decimal places, returning a String.
-
-|Argument|Returns|Mandatory|Description|
-|:------:|:-----:|:-------:|:----------|
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
 |`ldec`|Number¹|No|Number of decimal places to display. (default value 0)|
 |`lint`|Number¹|No|The minimum number of integer characters. (default value 0)|
-
-- ¹ _Integer_
 
 ```js
 let p = wd(3.456);
@@ -70,18 +84,15 @@ p.fixed(2,2); /* returns "03.46" */
 p.fixed(5,3); /* returns "003.45600" */
 ```
 
-## locale
+### locale
 
 ```js
 wd(number).locale(currency)
 ```
 
-Returns (String) the number in local format defined by the [wd.lang](WD-JavaScript-Tools#wd-static-methods-and-properties) method.
-
-|Argument|Returns|Mandatory|Description|
-|:------:|:-----:|:-------:|:----------|
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
 |`currency`|String|No|Defines the currency code ([ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)).|
-
 
 ```js
 let p = wd(1050.456);
@@ -95,16 +106,14 @@ p.locale("BRL"); /* returns "R$1,050.46" */
 p.locale("USD"); /* returns "$1,050.46" */
 ```
 
-## pow10
+### pow10
 
 ```js
 wd(number).pow10(width)
 ```
 
-Returns the value given in scientific notation.
-
-|Argument|Returns|Mandatory|Description|
-|:------:|:-----:|:-------:|:----------|
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
 |`width`|Number|No|Number of decimal places to display.|
 
 ```js
@@ -113,16 +122,15 @@ p.pow10();  /* returns "3.456 x 10⁺⁰" */
 p.pow10(2); /* returns "3.46 x 10⁺⁰" */
 ```
 
-## round
+### round
 
 ```js
 wd(number).round(width);
 ```
-Rounds the reported value as specified in the argument and returns it (Number).
 
-|Argument|Returns|Mandatory|Description|
-|:------:|:-----:|:-------:|:----------|
-|`width`|Number|No|Number of decimal places to round (default value 0)|
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`width`|Number|No|Number of decimal places to round (default value 0).|
 
 ```js
 let p = wd(3.456);
@@ -130,14 +138,17 @@ p.round();  /* returns 3 */
 p.round(2); /* returns 3.46 */
 ```
 
-## test
+### test
 
 ```js
-wd(number).test(...)
+wd(number).test(types, ...)
 ```
-Returns true if the value entered matches one of the parameters informed in the argument, otherwise, returns false.
 
-The possible values (strings) to check are:
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`types`|String|Yes|Types to check.|
+
+The possible values to check are:
 
 |Value|Description|
 |:----:|:---------|
