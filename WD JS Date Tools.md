@@ -17,6 +17,8 @@ The values have the following definitions:
 
 The textual representation of the date must be a valid date, otherwise it will not be treated as a date and a different object will be returned.
 
+The initial value can be modified by attributes.
+
 ### Definitions
 
 |Value|Description|
@@ -24,8 +26,6 @@ The textual representation of the date must be a valid date, otherwise it will n
 |Number¹|Integer.|
 
 ## Attributes
-
-The initial value can be modified by attributes.
 
 |Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:---------|
@@ -70,8 +70,6 @@ a.toString(); /* return 2010-05-01 */
 ```js
 wd(date).format(str)
 ```
-
-Returns the object's data according to the encoding given in the argument.
 
 |Argument|Type|Mandatory|Description|
 |:------:|:--:|:-------:|:----------|

@@ -17,6 +17,8 @@ The values have the following definitions:
 
 The textual representation of time must be a valid value, otherwise it will not be treated as a date and a different object will be returned.
 
+The initial value can be modified by attributes.
+
 ### Definitions
 
 |Value|Description|
@@ -25,13 +27,11 @@ The textual representation of time must be a valid value, otherwise it will not 
 
 ## Attributes
 
-The initial value can be modified by attributes.
-
 |Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:---------|
 |`hour`|Number¹|Setter/Getter|Get/Set the hour value (0-23).|
 |`h`|Number¹|Setter/Getter|Shortcut to `hour`.|
-|`minute`|Integer¹|Setter/Getter|Get/set minutes value (0-59).|
+|`minute`|Number¹|Setter/Getter|Get/set minutes value (0-59).|
 |`m`|Number¹|Setter/Getter|Shortcut to `minute`.|
 |`second`|Number¹|Setter/Getter|Get/set seconds value (0-59).|
 |`s`|Number¹|Setter/Getter|Shortcut to `second`.|
@@ -64,8 +64,6 @@ a.valueOf();   /* returns 0 */
 ```js
 wd(time).format(str)
 ```
-
-Returns the object's data according to the encoding given in the argument.
 
 |Argument|Type|Mandatory|Description|
 |:------:|:--:|:-------:|:----------|

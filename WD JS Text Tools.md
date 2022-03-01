@@ -2,9 +2,11 @@
 
 To be considered as `text` type, the value argument must be a String that does not meet the criteria for defining `date`, `time`, `number` or `null` (A String without a printable character is considered a null value).
 
+The initial value cannot be modified by methods or attributes.
+
 ## Attributes
 
-Name|JS Type|Type|Descrition|
+|Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:---------|
 |`upper`|String|Getter|Returns uppercase text.|
 |`lower`|String|Getter|Returns lowercase text.|
@@ -13,12 +15,18 @@ Name|JS Type|Type|Descrition|
 |`clear`|String|Getter|Returns the unaccented text of the alphabet.|
 |`camel`|String|Getter|Returns text in "camelCase" format.|
 |`dash`|String|Getter|Returns text separated by dashes.|
-|`csv`|Array|Getter|Returns text in CSV¹ format in a multidimensional array.|
+|`csv`|Array|Getter|Returns text in **CSV** format in a multidimensional array.|
 |`trim`|String|Getter|Returns text without unnecessary whitespace.|
 |`json`|Object|Getter|Returns text in JSON format in an object.|
 
+The columns of the **CSV** file must be separated by the character `\t` and the lines by the character `\n`:
 
-- ¹ _The columns of the CSV file must be separated by the character `\t` and the lines by the character `\n`_.
+```csv
+Cell00	Cell01	Cell02	Cell03
+Cell10	Cell11	Cell12	Cell13
+Cell20	Cell21	Cell22	Cell23
+Cell30	Cell31	Cell32	Cell33
+```
 
 ```js
 let a = wd("Stella maris");
@@ -34,13 +42,24 @@ let c = wd("{\"a\": 1, \"b\": \"unus\"}");
 c.json;  /* returns {a: 1, b: "unus"} */
 ```
 
-## format
+## Methods
+
+|Name|Returns|Type|Descrition|
+|:--:|:-----:|:--:|:---------|
+|[format](#format)|String|Function|Applies the object's attributes in sequence to form a new string.|
+|[mask](#mask)|String|Function|Checks the validity and applies a mask to the entered values.|
+|[rpl](#rpl)|String|Function|Replaces text fragments.|
+
+### format
 
 ```js
-wd(text).format(...)
+wd(text).format(attr...)
 ```
 
-Returns the text after applying, in sequence, the attributes informed as arguments. If no arguments match a valid attribute, returns null.
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`attr`|String|Yes|Name of attributes to call formatting.|
+
 
 ```js
 let a = wd("Stella maris");
@@ -48,29 +67,29 @@ a.format("dash", "upper"); /* returns "STELLA-MARIS" */
 a.format("upper", "dash"); /* returns "s-t-e-l-l-a-m-a-r-i-s" */
 ```
 
-## mask
+If no attribute is given, returns null.
+
+### mask
 
 ```js
 wd(text).mask(check, callback)
 ```
 
-Returns the application of a mask to a given set of characters the information matches the encoding of the mask. It also allows checking after the mask is applied in case an extra analysis is needed.
-
-In case of success, it will return a String with the result of applying the mask, otherwise, `null`.
-
-|Argument|JS Type|Mandatory|Description|
-|:------:|:-----:|:-------:|:----------|
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
 |`check`|String|Yes|Value to be checked by the mask.|
 |`callback`|Function|No|Extra validation function.|
 
+In case of success, it will return a String with the result of applying the mask, otherwise, `null`.
+
 The mask encoding is entered as the textual content and has the following options:
 
-|Code|RegExp Equivalence|Description|
-|:--:|:----------------:|:----------|
+|Code|RegExp|Description|
+|:--:|:----:|:----------|
 |#|`[0-9]`|Numerical values.|
 |@|`[a-zA-ZÀ-ÿ]`|Latin alphabet.|
 |*|`.`|Any character.|
-|?||Mask separator.|
+|?|None|Mask separator.|
 
 ```js
 let a = wd("(##) ####-####");
@@ -110,16 +129,14 @@ let a = wd("#\\# *@@@\\*");
 a.mask("1$ABC"); /* returns "1# $ABC*" */
 ```
 
-## rpl
+### rpl
 
 ```js
 wd(text).rpl(search, change)
 ```
 
-Returns the text with the values given in the first argument being replaced by the second.
-
-|Argument|JS Type|Mandatory|Description|
-|:------:|:-----:|:-------:|:----------|
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
 |`search`|String|Yes|Value to find and replace.|
 |`change`|String|Yes|Substitute value.|
 

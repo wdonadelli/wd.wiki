@@ -2,6 +2,8 @@
 
 There is no reference to the original array, that is, the object will create a copy of the array informed in the input argument to perform its manipulations.
 
+The initial value cannot be modified by methods or attributes.
+
 ### Definitions
 
 |Value|Description|
@@ -26,8 +28,6 @@ list.unique; /* returns [2, 4, 1, 5] */
 ```
 
 ## Methods
-
-The array is not modified by the methods.
 
 |Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:---------|
