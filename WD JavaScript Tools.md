@@ -136,7 +136,7 @@ a.finite; /* returns true */
 |Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:----------|
 |[notify](#notify)|null|Function|Issues a notification in the browser.|
-|[send](#send)|void|Function|Tool to execute web requests.|
+|[send](#send)|Boolean|Function|Tool to execute web requests.|
 |[signal](#signal)|null|Function|Emits a temporary message on the screen.|
 |[toString](#tostring)|String|Function|Returns the textual representation of the element.|
 |[valueOf](#valueof)|Number|Function|Returns the numeric representation of the element.|
@@ -203,9 +203,6 @@ Possible values for the `status` attribute are:
 |`"ERROR"`|An error occurred in the request.|
 |`"TIMEOUT"`|Request waiting time ended.|
 
-
-Returns `true` if no errors were detected until sending the request, otherwise false.
-
 ```js
 function printf(x) {
 	/* Print file contents */
@@ -215,6 +212,10 @@ function printf(x) {
 
 wd(value).send("MyFile.txt", printf, "GET");
 ```
+
+If the form is not validated or if a mistake is identified **prior** to sending the data, the method will return `false`, otherwise, `true`.
+
+If there are pending issues, the request will be interrupted. See the [vform](WD-JS-DOM-Tools#vform) attribute and the [form](WD-JS-DOM-Tools#form) method.
 
 #### Data Package
 
@@ -239,7 +240,10 @@ a.send("file?value="+a.toString(), null, "GET");
 
 If the data type is `number`, the [valueOf](#valueof) method will be used instead of [toString](#tostring).
 
-If the data type is `dom`, the information sent will be that available in HTML form elements that have the `name` attribute defined and a value defined.
+If the data type is `dom`, the information sent will be that available in HTML form elements that have the `name` attribute defined and a `value` defined.
+
+<!-- FIXME -->
+Only form elements are accepted. If there are other elements, the request will not be executed. Form elements are considered to be those with the `textarea`, `select` and `input` tags, except for the button type.
 
 ```html
 <form>
@@ -266,15 +270,13 @@ The behavior of `select` and `file` (`input`) forms is different than when submi
 
 - When empty, no information is captured;
 - If only one option is selected or if there is only one file informed, as the case may be, the information identifier will be the content of the HTML attribute "name".
-- If there are several options selected or if there is more than one file informed, as the case may be, the first data will have the value of the attribute "name" as an identifier, the others will be identified by the value of the attribute "name" followed by an index that represents your sequentially, as shown below:
+- If there are several options selected or if there is more than one file informed, as the case may be, the first data will have the value of the attribute "name" as an identifier, the others will be identified by the value of the attribute `name followed by an index that represents your sequentially, as shown below:
 
 |Name|Value|Identifier|
 |:--:|:--:|:----------|
 |fName|ItemA|`{fName: ItemA}`|
 |fName|ItemB|`{fName_1: ItemB}`|
 |fName|ItemC|`{fName_2: ItemC}`|
-
-
 
 ### signal
 

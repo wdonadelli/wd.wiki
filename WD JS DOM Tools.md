@@ -42,32 +42,49 @@ The following attributes are returned by the `info` attribute:
 |`type`|String|Getter|In case of form element, returns its type (default value `null`).|
 |`value`|See [type](WD-JavaScript-Tools#type)|Getter|Returns the content of the "value" attribute, for form only (default value `null`)|
 
+
+<!-- FIXME -->
+If there are elements other than forms, `vform` will return `false`.
+
+
+
+See the [Data Package](WD-JavaScript-Tools#data-package) section.
+
+
 ```html
 <form>
 	<label>Label</label>
-	<input type="search" class="my-class" value="My Value" />
-	<input type="number" min="0" max="10" value="100" />
+	<input type="search" class="my-class" value="My Value" name="search" />
+	<input type="number" min="0" max="10" value="100" name="number" />
 </form>
 ```
 
 ```js
 let e1 = wd.$("label");
-let e2 = wd.$("input[type=search]");
-let e3 = wd.$("input[type=number]");
-let f  = wd.$$("form > *");
 e1.info;
 /* returns {
 	tag: "label", value: null, type: null, text: "Label", className: "", index: 0, table: null
 } */
+
+let e2 = wd.$("input[type=search]");
 e2.info;
 /* returns {
 	tag: "input", value: "My Value", type: "search", text: "", className: "my-class", index: 1, table: null
 } */
+
+let e3 = wd.$("input[type=number]");
 e3.info;
 /* returns {
 	tag: "input", value: 100, type: "number", text: "", className: "", index: , table: null
 } */
+
+let f = wd.$$("form > input");
 f.vform; /* returns false (number type: 100 > 10) */
+document.querySelector("input[type=number]").value = 5;
+f.vform; /* returns true (number type: 0 <= 5 <= 10) */
+
+let f2  = wd.$$("form > *");
+f.vform; /* returns false (the "label" tag is not a form) */
 ```
 
 ## Methods
@@ -78,7 +95,7 @@ f.vform; /* returns false (number type: 100 > 10) */
 |[chart](#chart)|Boolean|Function|Create 2D line and column charts.|
 |[css](#css)|AUTO|Function|Handles the `class` HTML attribute.|
 |[data](#data)|AUTO|Function|Handles the `dataset` attribute (`data-`).|
-|[form](#form)|Boolean|Function|Returns the serialization of an HTML form.|
+|[form](#form)|Boolean|Function|Gets data from HTML forms.
 |[](#)||Function||
 |[](#)||Function||
 |[](#)||Function||
@@ -160,11 +177,24 @@ wd(html).form(get)
 
 |Argument|Type|Mandatory|Description|
 |:------:|:--:|:-------:|:----------|
-|`get`|Boolean|No||
+|`get`|Boolean|No|Indicates whether the method of getting data is of type `GET` (default value is false).|
 
-form: { /* obtém serialização de formulário */
-	value: function(get) return wd_html_form_submit(this._value, get);
+See the [Data Package](WD-JavaScript-Tools#data-package) section.
 
+The method does not check the validity of the form data. For that see the [vform](#vform) attribute.
+
+```html
+<form>
+	<label>Label</label>
+	<input type="search" class="my-class" value="My Value" name="search" />
+	<input type="number" min="0" max="10" value="100" name="number" />
+</form>
+```
+
+```js
+let f  = wd.$$("form > input");
+f.form(true); /* returns "search=My%20Value&number=100" */
+f.form();     /* returns FormData object */
 
 
 
