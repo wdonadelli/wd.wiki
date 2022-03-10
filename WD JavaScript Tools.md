@@ -213,9 +213,7 @@ function printf(x) {
 wd(value).send("MyFile.txt", printf, "GET");
 ```
 
-If the form is not validated or if a mistake is identified **prior** to sending the data, the method will return `false`, otherwise, `true`.
-
-If there are pending issues, the request will be interrupted. See the [vform](WD-JS-DOM-Tools#vform) attribute and the [form](WD-JS-DOM-Tools#form) method.
+If the form is not validated (See [vform](WD-JS-DOM-Tools#vform) attribute) or if a mistake is identified **prior** to sending the data, the method will return `false`, otherwise, `true`.
 
 #### Data Package
 
@@ -223,7 +221,7 @@ The data packet to be sent in the request depends on the type of information reg
 
 The packet will be sent in the format `{value: data}`. The default behavior is to send the content returned by the [toString](#tostring) method.
 
-If the send method is `POST`, the data will be stored in a `FormData` object. If the browser does not support the aforementioned object or the method is different, the information will be sent in the form of textual serialization.
+If the send method is `POST`, the data will be stored in a `FormData` object. If the browser does not support the aforementioned object or the method is different, the information will be sent in the form of textual serialization. See the [form](WD-JS-DOM-Tools#form) method.
 
 ```js
 let a = wd(data);
@@ -240,10 +238,7 @@ a.send("file?value="+a.toString(), null, "GET");
 
 If the data type is `number`, the [valueOf](#valueof) method will be used instead of [toString](#tostring).
 
-If the data type is `dom`, the information sent will be that available in HTML form elements that have the `name` attribute defined and a `value` defined.
-
-<!-- FIXME -->
-Only form elements are accepted. If there are other elements, the request will not be executed. Form elements are considered to be those with the `textarea`, `select` and `input` tags, except for the button type.
+If the data type is `dom`, the information sent will be that available in HTML form elements that that contain the `name` and `value` attributes defined. Form elements are considered to be those with the `textarea`, `select` and `input` tags, except for the button type.
 
 ```html
 <form>
@@ -269,8 +264,8 @@ a.send("file?input1=value1&input2=value2", null, "GET");
 The behavior of `select` and `file` (`input`) forms is different than when submitting a standard HTML form:
 
 - When empty, no information is captured;
-- If only one option is selected or if there is only one file informed, as the case may be, the information identifier will be the content of the HTML attribute "name".
-- If there are several options selected or if there is more than one file informed, as the case may be, the first data will have the value of the attribute "name" as an identifier, the others will be identified by the value of the attribute `name followed by an index that represents your sequentially, as shown below:
+- If only one option is selected or if there is only one file informed, as the case may be, the information identifier will be the content of the HTML attribute `name`.
+- If there are several options selected or if there is more than one file informed, as the case may be, the first data will have the value of the attribute `name` as an identifier, the others will be identified by the value of the attribute `name` followed by an index that represents your sequentially (`name_#`), as shown below:
 
 |Name|Value|Identifier|
 |:--:|:--:|:----------|

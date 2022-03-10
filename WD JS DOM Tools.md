@@ -42,14 +42,7 @@ The following attributes are returned by the `info` attribute:
 |`type`|String|Getter|In case of form element, returns its type (default value `null`).|
 |`value`|See [type](WD-JavaScript-Tools#type)|Getter|Returns the content of the "value" attribute, for form only (default value `null`)|
 
-
-<!-- FIXME -->
-If there are elements other than forms, `vform` will return `false`.
-
-
-
-See the [Data Package](WD-JavaScript-Tools#data-package) section.
-
+The `vform` attribute will return false if there is, within the element set, any form element properly implemented but with an invalid value, otherwise it will return true. See the [Data Package](WD-JavaScript-Tools#data-package) section.
 
 ```html
 <form>
@@ -78,13 +71,10 @@ e3.info;
 	tag: "input", value: 100, type: "number", text: "", className: "", index: , table: null
 } */
 
-let f = wd.$$("form > input");
+let f = wd.$$("form > *");
 f.vform; /* returns false (number type: 100 > 10) */
 document.querySelector("input[type=number]").value = 5;
 f.vform; /* returns true (number type: 0 <= 5 <= 10) */
-
-let f2  = wd.$$("form > *");
-f.vform; /* returns false (the "label" tag is not a form) */
 ```
 
 ## Methods
@@ -95,21 +85,15 @@ f.vform; /* returns false (the "label" tag is not a form) */
 |[chart](#chart)|Boolean|Function|Create 2D line and column charts.|
 |[css](#css)|AUTO|Function|Handles the `class` HTML attribute.|
 |[data](#data)|AUTO|Function|Handles the `dataset` attribute (`data-`).|
+|[delHandler](#delHandler)|AUTO|Function|Removes triggers from the element set.|
+|[filter](#filter)|AUTO|Function|Filters the child elements and display only those whose textual content matches the specified value.|
 |[form](#form)|Boolean|Function|Gets data from HTML forms.
+|[full](#full)|AUTO|Function|Makes the first element of the set fullscreen.|
 |[](#)||Function||
 |[](#)||Function||
 |[](#)||Function||
 |[](#)||Function||
 |[](#)||Function||
-|[](#)||Function||
-|[](#)||Function||
-
-
-
-full: { /* deixa o elemento em tela cheia (só primeiro elemento) */
-	value: function(exit) return wd_html_full(this._value[0], exit);
-
-
 
 
 
@@ -118,8 +102,6 @@ item: { /* retorna o item ou quantidade */
 	value: function(i) return wd_array_item(this.valueOf(), i);
 run: { /* executa um job nos elementos */
 	value: function(method) wd_dom_run.apply(this, arguments); return this;
-delHandler: { /* remove disparadores */
-	value: function(events) return this.run(wd_html_handler, events, true);
 style: { /* remove disparadores */
 	value: function(styles) return this.run(wd_html_style, styles);
 load: { /* carrega elementos HTML em forma de texto */
@@ -128,8 +110,6 @@ repeat: {  /* clona elementos por array repetindo-os */
 	value: function(json) return this.run(wd_html_repeat, json);
 nav: {  /* define exibições e inibições de elementos */
 	value: function(action) return this.run(wd_html_nav, action);
-filter: {  /* exibe somente o elemento que contenha o texto casado */
-	value: function(search, chars) return this.run(wd_html_filter, search, chars);
 set: {  /* define atributos/funcões no elemento */
 	value: function(attr, val) return this.run(wd_html_set, attr, val);
 page: {  /* exibe determinados grupos de elementos filhos */
@@ -158,7 +138,7 @@ wd(html).data(obj)
 
 
 ```js
-let h = wd(document.body);
+let h = wd(document.body)
 h.data({
 	attr: "attr1",      /* defines data-attr="attr1" */
 	attr-base: "attr2", /* defines data-attr-base="attr2" */
@@ -166,8 +146,61 @@ h.data({
 	attrNone: null      /* removes data-attr-none */
 });
 h.data(null); /* removes all "data-" attributes */
-
 ```
+
+### delHandler
+
+```js
+wd(html).delHandler(events)
+```
+
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`events`|Object|Yes|Definition of events and triggers.|
+
+It works like the (#addHandler)[addHandler] method, but in the sense of removing triggers.
+
+```js
+let h = wd.$$("button");
+h.delHandler({
+	click: alert1,
+	dblclick: alert2
+});
+```
+### filter
+
+```js
+wd(html).filter(search, chars)
+```
+
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`search`|Object|Yes|Definition of events and triggers.|
+|`chars`|Object|Yes|Definition of events and triggers.|
+
+
+
+filter: {  /* exibe somente o elemento que contenha o texto casado */
+	value: function(search, chars) return this.run(wd_html_filter, search, chars);
+
+
+It is a method that that displays only child elements that display the textual content entered in the argument. **[Returns the object itself](#self-return)**.
+
+```js
+filter(text, min, show)
+```
+
+`text`: It is the text to be located in the element.
+
+`min`: (optional) It is the minimum number of characters for the method to be executed. The default value is zero.
+
+`show`: (optional) It is a Boolean value and defines whether the elements to be found will be displayed as long as the minimum number of characters is not reached. The default value is true.
+
+
+
+
+
+
 
 ### form
 
@@ -194,41 +227,26 @@ The method does not check the validity of the form data. For that see the [vform
 ```js
 let f  = wd.$$("form > input");
 f.form(true); /* returns "search=My%20Value&number=100" */
-f.form();     /* returns FormData object */
+f.form();     /* returns a FormData object */
+```
 
+### full
 
+```js
+wd(html).full(exit)
+```
 
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`exit`|Boolean|No|Sets the output of full screen mode. (default value is false).|
 
+Depending on where the method is called, the browser may reject execution.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+```js
+let f  = wd.$$("*");
+f.full();     /* Makes the first element full screen. */
+f.full(true); /* Takes the first element out of fullscreen mode. */
+```
 
 
 
@@ -494,19 +512,6 @@ wd(document.body).class({
 wd$("div").class(null);
 ```
 
-### filter
-
-It is a method that that displays only child elements that display the textual content entered in the argument. **[Returns the object itself](#self-return)**.
-
-```js
-filter(text, min, show)
-```
-
-`text`: It is the text to be located in the element.
-
-`min`: (optional) It is the minimum number of characters for the method to be executed. The default value is zero.
-
-`show`: (optional) It is a Boolean value and defines whether the elements to be found will be displayed as long as the minimum number of characters is not reached. The default value is true.
 
 ### getStyle
 
