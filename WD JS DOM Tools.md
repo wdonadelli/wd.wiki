@@ -87,35 +87,38 @@ f.vform; /* returns true (number type: 0 <= 5 <= 10) */
 |[data](#data)|AUTO|Function|Handles the `dataset` attribute (`data-`).|
 |[delHandler](#delHandler)|AUTO|Function|Removes triggers from the element set.|
 |[filter](#filter)|AUTO|Function|Filters the child elements and display only those whose textual content matches the specified value.|
-|[form](#form)|Boolean|Function|Gets data from HTML forms.
+|[form](#form)|String/Object|Function|Gets data from HTML forms.|
 |[full](#full)|AUTO|Function|Makes the first element of the set fullscreen.|
-|[](#)||Function||
-|[](#)||Function||
-|[](#)||Function||
-|[](#)||Function||
-|[](#)||Function||
-
-
+|[item](#item)||Function||
+|[load](#load)|AUTO|Function||
+|[nav](#nav)|AUTO|Function||
+|[page](#page)|AUTO|Function||
+|[repeat](#repeat)|AUTO|Function||
+|[run](#run)|AUTO|Function||
+|[set](#set)|AUTO|Function||
+|[sort](#sort)|AUTO|Function||
+|[style](#style)|AUTO|Function||
+|[vstyle](#vstyle)||Function||
 
 
 item: { /* retorna o item ou quantidade */
 	value: function(i) return wd_array_item(this.valueOf(), i);
-run: { /* executa um job nos elementos */
-	value: function(method) wd_dom_run.apply(this, arguments); return this;
-style: { /* remove disparadores */
-	value: function(styles) return this.run(wd_html_style, styles);
 load: { /* carrega elementos HTML em forma de texto */
 	value: function(text) return this.run(wd_html_load, text);
-repeat: {  /* clona elementos por array repetindo-os */
-	value: function(json) return this.run(wd_html_repeat, json);
 nav: {  /* define exibições e inibições de elementos */
 	value: function(action) return this.run(wd_html_nav, action);
-set: {  /* define atributos/funcões no elemento */
-	value: function(attr, val) return this.run(wd_html_set, attr, val);
 page: {  /* exibe determinados grupos de elementos filhos */
 	value: function(page, size) return this.run(wd_html_page, page, size);
+repeat: {  /* clona elementos por array repetindo-os */
+	value: function(json) return this.run(wd_html_repeat, json);
+run: { /* executa um job nos elementos */
+	value: function(method) wd_dom_run.apply(this, arguments); return this;
+set: {  /* define atributos/funcões no elemento */
+	value: function(attr, val) return this.run(wd_html_set, attr, val);
 sort: { /* ordena elementos filho pelo conteúdo */
 	value: function(order, col) return this.run(wd_html_sort, order, col);
+style: { /* remove disparadores */
+	value: function(styles) return this.run(wd_html_style, styles);
 vstyle: { /* devolve o valor do estilo especificado (só primeiro elemento) */
 	value: function(css) return wd_html_style_get(this._value[0], css);
 
@@ -175,32 +178,33 @@ wd(html).filter(search, chars)
 
 |Argument|Type|Mandatory|Description|
 |:------:|:--:|:-------:|:----------|
-|`search`|Object|Yes|Definition of events and triggers.|
-|`chars`|Object|Yes|Definition of events and triggers.|
+|`search`|RegExp/String|Yes|Fragment to be located.|
+|`chars`|Number¹|No|Search when a minimum number of characters is entered in `search` (Default `1`).|
 
+If `search` is a String, the search will be of type _ignore case_, if it is a regular expression, it will obey the expression.
 
+If `chars` is greater than zero, and the number of characters in `search` is less than that specified in `chars`, the search will return all elements. If `chars` is less than zero, in the same situation, considering the absolute value, no element will be displayed. The number of characters does not apply to the regular expression.
 
-filter: {  /* exibe somente o elemento que contenha o texto casado */
-	value: function(search, chars) return this.run(wd_html_filter, search, chars);
-
-
-It is a method that that displays only child elements that display the textual content entered in the argument. **[Returns the object itself](#self-return)**.
-
-```js
-filter(text, min, show)
+```html
+<ul>
+	<li>0 Mario</li>
+	<li>1 Mary</li>
+	<li>2 Paul</li>
+	<li>3 Lucas</li>
+	<li>4 Maria</li>
+	<li>5 Alfred</li>
+	<li>6 Lisa</li>
+</ul>
 ```
 
-`text`: It is the text to be located in the element.
-
-`min`: (optional) It is the minimum number of characters for the method to be executed. The default value is zero.
-
-`show`: (optional) It is a Boolean value and defines whether the elements to be found will be displayed as long as the minimum number of characters is not reached. The default value is true.
-
-
-
-
-
-
+```js
+let h = wd.$("ul");
+h.filter("MAR");     /* displays children 0, 1 and 4. */
+h.filter(/MAR/);     /* no child elements are displayed. */
+h.filter(/MAR/i);    /* displays children 0, 1 and 4. */
+h.filter("MAR", 4);  /* all child elements are displayed. */
+h.filter("MAR", -4); /* no child elements are displayed. */
+```
 
 ### form
 
@@ -433,6 +437,15 @@ a.css({
 ```
 
 In the example above, all `div` elements will have the identifiers `css1` and `css2` added, the identifier `css3` removed, the identifiers `css4` and `css5` added, if they do not exist, otherwise they will be removed, and replaced the identifier `css6` by `css7` in the HTML attribute `class`.
+
+
+
+
+
+
+
+
+
 
 
 
