@@ -18,13 +18,35 @@ The initial value cannot be modified by methods or attributes.
 
 |Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:---------|
-|`sort`|Array|Getter|Returns the sorted array.|
+|`sort`|Array|Getter|Returns the sorted array (ascending order).|
 |`unique`|Array|Getter|Returns the array with no repeated values.|
+
+The macro sorting occurs by groups separated by types in the following order: number time, date, text, boolean, null, dom, array, object, function, regexp, undefined and unknown (see [type](WD-JavaScript-Tools#inherited-attributes) attribute). Micro-ordering takes place within each group.
+
 
 ```js
 let list = wd([2, 4, 1, 5, 4]);
 list.sort;   /* returns [1, 2, 4, 4, 5] */
 list.unique; /* returns [2, 4, 1, 5] */
+
+
+let data = [
+	"11:24 AM", "2020-03-10", 30, "John",
+	"10:24pm", "03/09/2020", "5!", "Mary",
+	"21:23:01", "11.03.2020", "40%", "Paul",
+	"00:01", "07.04.1999", -30, "Lisa",
+	"24:00", "07/04/1999", -30.1, "Alfred"
+];
+
+let list2 = wd(data);
+list2.sort;
+/* returns [
+	-30.1​, -30​, "40%"​, 30​, "5!"​,
+	"24:00"​, "00:01"​, "11:24 AM"​, "21:23:01"​, "10:24pm"​,
+	"07/04/1999"​, "07.04.1999"​, "2020-03-10"​, "03/09/2020"​, "11.03.2020"​,
+	"Alfred"​, "John"​, "Lisa"​, "Mary"​, "Paul"
+]
+*/
 ```
 
 ## Methods

@@ -89,9 +89,9 @@ f.vform; /* returns true (number type: 0 <= 5 <= 10) */
 |[filter](#filter)|AUTO|Function|Filters the child elements and display only those whose textual content matches the specified value.|
 |[form](#form)|String/Object|Function|Gets data from HTML forms.|
 |[full](#full)|AUTO|Function|Makes the first element of the set fullscreen.|
-|[item](#item)||Function||
-|[load](#load)|AUTO|Function||
-|[nav](#nav)|AUTO|Function||
+|[item](#item)|Number¹|Function|Returns the specified element or the length of the element list.|
+|[load](#load)|AUTO|Function|Load the HTML text content into the element similar to the `innerHTML` attribute.|
+|[nav](#nav)|AUTO|Function|Defines display, hide, and navigation actions for elements.|
 |[page](#page)|AUTO|Function||
 |[repeat](#repeat)|AUTO|Function||
 |[run](#run)|AUTO|Function||
@@ -101,12 +101,7 @@ f.vform; /* returns true (number type: 0 <= 5 <= 10) */
 |[vstyle](#vstyle)||Function||
 
 
-item: { /* retorna o item ou quantidade */
-	value: function(i) return wd_array_item(this.valueOf(), i);
-load: { /* carrega elementos HTML em forma de texto */
-	value: function(text) return this.run(wd_html_load, text);
-nav: {  /* define exibições e inibições de elementos */
-	value: function(action) return this.run(wd_html_nav, action);
+
 page: {  /* exibe determinados grupos de elementos filhos */
 	value: function(page, size) return this.run(wd_html_page, page, size);
 repeat: {  /* clona elementos por array repetindo-os */
@@ -252,10 +247,92 @@ f.full();     /* Makes the first element full screen. */
 f.full(true); /* Takes the first element out of fullscreen mode. */
 ```
 
+### item
+
+```js
+wd(html).item(index)
+```
+
+It works similarly to the method of the same name for objects of type array (see [item](WD-JS-Array-Tools#item)).
+
+### load
+
+```js
+wd(html).load(html)
+```
+
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`html`|String|No|It's HTML content.|
+
+If the argument is not informed, the internal content of the element will be cleared.
 
 
+```html
+<article id="parent"></article>
+```
+
+```js
+let h = wd.$("#parent");
+h.load("<section>My Section!</section>");
+```
+
+```html
+<!-- defines -->
+<article id="parent"><section>My Section!</section></article>
+```
+
+### nav
+
+```js
+wd(html).nav(action)
+```
+
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`action`|String|No|Action to be performed.|
+
+The following actions are defined:
+
+|Value|Description|
+|:---:|:----------|
+|`show`|Displays the element if it was hidden by the same method.|
+|`hide`|Hide the element.|
+|`toggle`|Toggles the display between `show` and `hide`.|
+|`next`|Displays **only** the first element or the next non-hidden element, depending on whether there are hidden elements.|
+|`prev`|Displays **only** the last element or the previous unhidden element, depending on whether there are hidden elements.|
+|`x:y`|Shows (`x > y`) or hides (`x < y`) a range of elements (`n` and `m` are positive integers).|
+|default|If the argument is not given, it will hide sibling elements and display only the defined element.|
+
+Actions `prev`, `next`, and `x:y` apply to **child** elements, the others to the element itself.
 
 
+```html
+<ul id="list">
+	<li id="item0">Item 0</li>
+	<li id="item1">Item 1</li>
+	<li id="item2">Item 2</li>
+	<li id="item3">Item 3</li>
+	<li id="item4">Item 4</li>
+</ul>
+```
+
+```js
+let list = wd.$("#list");
+list.nav("hide");     /* Hide the list. */
+list.nav("show");     /* Display the list. */
+list.nav("toggle");   /* Hide the list. */
+list.nav("toggle");   /* Display the list. */
+list.nav("next");     /* Displays only item 0. */
+list.nav("next");     /* Displays only item 1. */
+list.nav("next");     /* Displays only item 2. */
+list.nav("prev");     /* Displays only item 1. */
+list.nav("prev");     /* Displays only item 0. */
+list.nav("prev");     /* Displays only item 4. */
+list.nav("1:3");      /* Display only items 1 to 3. */
+list.nav("3:1");      /* Hide only items 1 to 3. */
+wd.$("#item2").nav(); /* Displays only item 2. */
+```
 
 <!--==========================================================================================================-->
 
@@ -476,35 +553,6 @@ In the example above, all `div` elements will have the identifiers `css1` and `c
 
 
 
-### action
-
-It is a method that defines actions for the element. **[Returns the object itself](#self-return)**.
-
-```js
-action(act)
-```
-
-**Note**: To increase compatibility, it is suggested that the name of the HTML element attributes be written in lower case.
-
-`act`: It is a string that represents the behavior to be applied to the element, as shown below:
-
-- _open_: If the element contains the open attribute, it will be set to true. Otherwise, the wd-open class will be added to the element becoming dependent on the style sheet.
-- _close_: If the element contains the open attribute, it will be set to false. Otherwise, the wd-open class, if any, will be removed from the element.
-- _toggle-open_: Toggles between "open" and "close".
-- _tab_: Displays only the element informed, your brothers will be hidden.
-- _next_: Similar to the "tab" action, but displays the next sibling element. The input element must be the parent element of the sibling elements.
-- _prev_: Like the "next" action, but displays the previous sibling element.
-- _show_: Shows the element.
-- _hide_: Hides the element.
-- _toggle-show_: Toggles between "show" and "hide".
-- _check_: Check input elements of type radio or checkbox.
-- _uncheck_: Uncheck input elements of type radio or checkbox.
-- _toggle-check_: Toggles the check of the input elements of the type radio or checkbox.
-- _enable_: Enables the form element.
-- _disable_: Disables the form element.
-- _toggle-enable_: Change the enabling of form elements.
-- _clean_: Clears the content of the element. 
-- _del_: Removes the element from DOM.
 
 ### class
 
@@ -537,39 +585,8 @@ getStyle(css)
 `css`: It is the name of the style attribute to search. The function return is an array whose items correspond to the values ​​of the attribute indicated in the argument for each element. It does not have self-return behavior.
 
 
-### item
 
-It is a method that returns the element contained in the element set from its numeric reference information.
 
-```js
-item(index)
-```
-
-`index`: (optional) It is a argument that indicates the element to return. The elements are organized as a list, each index in the list has a respective element. The operation of the method is similar to the method of the same name as the [WD JS Array Tools](wd-js-array-tools#item). The default value is zero.
-
-### load
-
-It is a method that loads HTML text content into the element similar to the innerHTML attribute. **[Returns the object itself](#self-return)**.
-
-```js
-load(html)
-```
-
-`html`: (optional) It's HTML content.
-
-### matrix
-
-It is a method that obtains the data from tables (tag table) and converts them to the format of numbers or text, as the case may be.
-
-```js
-matrix()
-```
-
-The method returns a list of objects, the size of which depends on the number of tables entered in the input field, containing the following attributes:
-
-- `title`: Records the name of the table.
-- `header`: List containing the column names of the table.
-- `matrix`: Two-dimensional list whose primary index identifies the rows and the secondary index identifies the columns (`[rows, columns]`).
 
 ### page
 
@@ -636,20 +653,4 @@ wd$("div").style({
 	backgroundColor: "#000000",
 	color: "#FFFFFF"
 });
-```
-
-### toString
-
-It is a method that returns the browser default value.
-
-```js
-toString()
-```
-
-### valueOf
-
-It is a method that returns an array of the reported elements.
-
-```js
-valueOf()
 ```
