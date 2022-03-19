@@ -441,6 +441,11 @@ wd(html).set(attr, val, ...)
 - If the `val` argument is a question mark (`"?"`), the key matches an attribute, and the attribute's value is boolean, the value will toggle between `true` and `false`.
 
 
+```js
+let h = wd.$$("input[type=checkbox]");
+h.set("checked", true); /* All checkboxes will be checked. */
+h.set("checked", "?");  /* All checked checkboxes will be unchecked with valid reciprocal. */
+```
 
 
 
