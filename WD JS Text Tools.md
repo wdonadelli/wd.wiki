@@ -4,13 +4,6 @@ To be considered as `text` type, the value argument must be a String that does n
 
 The initial value cannot be modified by methods or attributes.
 
-
-### Definitions
-
-|Value|Description|
-|:---:|:----------|
-|Matrix|List of lists (multidimensional array).|
-
 ## Attributes
 
 |Name|Returns|Type|Descrition|

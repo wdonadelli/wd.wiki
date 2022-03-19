@@ -23,29 +23,29 @@ The initial value can be modified by attributes.
 
 |Value|Description|
 |:---:|:----------|
-|Number¹|Integer.|
+|Integer|Integer.|
 
 ## Attributes
 
 |Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:---------|
-|`day`|Number¹|Setter/Getter|Get/Set the day value (1-31).|
-|`d`|Number¹|Setter/Getter|Shortcut to `day`.|
-|`month`|Number¹|Setter/Getter|Get/Set the month value (1-12).|
-|`m`|Number¹|Setter/Getter|Shortcut to `month`.|
-|`year`|Number¹|Setter/Getter|Get/Set the year value (1-9999).|
-|`y`|Number¹|Setter/Getter|Shortcut to `year`.|
-|`length`|Number¹|Getter|Returns the number of days in the year (365/366).|
+|`day`|Integer|Setter/Getter|Get/Set the day value (1-31).|
+|`d`|Integer|Setter/Getter|Shortcut to `day`.|
+|`month`|Integer|Setter/Getter|Get/Set the month value (1-12).|
+|`m`|Integer|Setter/Getter|Shortcut to `month`.|
+|`year`|Integer|Setter/Getter|Get/Set the year value (1-9999).|
+|`y`|Integer|Setter/Getter|Shortcut to `year`.|
+|`length`|Integer|Getter|Returns the number of days in the year (365/366).|
 |`shortMonth`|String|Getter|Returns the textual abbreviation of the month.|
 |`longMonth`|String|Getter|Returns the textual value of the month.|
 |`shortDay`|String|Getter|Returns the textual abbreviation of the day of the week.|
 |`longDay`|String|Getter|Returns the textual value of the day of the week.|
-|`today`|Number¹|Getter|Returns the numeric value of the day of the week, from Sunday to Saturday (1-7).|
-|`size`|Number¹|Getter|Returns the number of days in the month.|
-|`workingYear`|Number¹|Getter|Returns the total number of working days in the year (without Saturdays and Sundays).|
-|`working`|Number¹|Getter|Returns the number of working days until the date entered.|
-|`days`|Number¹|Getter|Returns the number of days until the given date.|
-|`week`|Number¹|Getter|Returns the week number of the given date.|
+|`today`|Integer|Getter|Returns the numeric value of the day of the week, from Sunday to Saturday (1-7).|
+|`size`|Integer|Getter|Returns the number of days in the month.|
+|`workingYear`|Integer|Getter|Returns the total number of working days in the year (without Saturdays and Sundays).|
+|`working`|Integer|Getter|Returns the number of working days until the date entered.|
+|`days`|Integer|Getter|Returns the number of days until the given date.|
+|`week`|Integer|Getter|Returns the week number of the given date.|
 
 The reference for the return of attributes `shortMonth`, `longMonth`, `shortDay` and `longDay` is the location defined by [`wd.lang`](WD-JavaScript-Tools#wd-static-methods-and-properties).
 

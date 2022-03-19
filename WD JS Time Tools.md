@@ -19,22 +19,16 @@ The textual representation of time must be a valid value, otherwise it will not 
 
 The initial value can be modified by attributes.
 
-### Definitions
-
-|Value|Description|
-|:---:|:----------|
-|Number¹|Integer.|
-
 ## Attributes
 
 |Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:---------|
-|`hour`|Number¹|Setter/Getter|Get/Set the hour value (0-23).|
-|`h`|Number¹|Setter/Getter|Shortcut to `hour`.|
-|`minute`|Number¹|Setter/Getter|Get/set minutes value (0-59).|
-|`m`|Number¹|Setter/Getter|Shortcut to `minute`.|
-|`second`|Number¹|Setter/Getter|Get/set seconds value (0-59).|
-|`s`|Number¹|Setter/Getter|Shortcut to `second`.|
+|`hour`|Integer|Setter/Getter|Get/Set the hour value (0-23).|
+|`h`|Integer|Setter/Getter|Shortcut to `hour`.|
+|`minute`|Integer|Setter/Getter|Get/set minutes value (0-59).|
+|`m`|Integer|Setter/Getter|Shortcut to `minute`.|
+|`second`|Integer|Setter/Getter|Get/set seconds value (0-59).|
+|`s`|Integer|Setter/Getter|Shortcut to `second`.|
 |`h12`|String|Getter|Returns the time in 12-hour format.|
 
 

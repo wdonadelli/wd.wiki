@@ -13,16 +13,6 @@ let a = wd(html);
 a.method1().method1().method2();
 ```
 
-### Definitions
-
-|Value|Description|
-|:---:|:----------|
-|Array|Simple list.|
-|Matrix|List of lists (multidimensional array).|
-|Number|Any numeric value.|
-|Number¹|Integer.|
-|AUTO|The object itself.|
-
 ## Attributes
 
 |Name|Returns|Type|Descrition|
@@ -35,7 +25,7 @@ The following attributes are returned by the `info` attribute:
 |Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:---------|
 |`className`|String|Getter|Returns the value of the `class` attribute.|
-|`index`|Number¹|Getter|Element position relative to its siblings (from zero).|
+|`index`|Integer|Getter|Element position relative to its siblings (from zero).|
 |`table`|Array|Getter|In case of a table, returns its data matrix (default value `null`).|
 |`tag`|String|Getter|Tag name.|
 |`text`|String|Getter|Textual content of the element.|
@@ -89,27 +79,19 @@ f.vform; /* returns true (number type: 0 <= 5 <= 10) */
 |[filter](#filter)|AUTO|Function|Filters the child elements and display only those whose textual content matches the specified value.|
 |[form](#form)|String/Object|Function|Gets data from HTML forms.|
 |[full](#full)|AUTO|Function|Makes the first element of the set fullscreen.|
-|[item](#item)|Number¹|Function|Returns the specified element or the length of the element list.|
-|[load](#load)|AUTO|Function|Load the HTML text content into the element similar to the `innerHTML` attribute.|
+|[item](#item)|Integer|Function|Returns the specified element or the length of the element list.|
+|[load](#load)|AUTO|Function|Transforms textual HTML content into an HTML object and adds it to the specified element (similar to `innerHTML`).|
 |[nav](#nav)|AUTO|Function|Defines display, hide, and navigation actions for elements.|
-|[page](#page)|AUTO|Function||
-|[repeat](#repeat)|AUTO|Function||
-|[run](#run)|AUTO|Function||
-|[set](#set)|AUTO|Function||
+|[page](#page)|AUTO|Function|Defines a sequential range of child elements to display.|
+|[repeat](#repeat)|AUTO|Function|Clones child elements from a reference list.|
+|[run](#run)|AUTO|Function|It loops through all specified elements and runs a defined script.
+|[set](#set)|AUTO|Function|Sets attributes or performs methods to group elements.|
 |[sort](#sort)|AUTO|Function||
 |[style](#style)|AUTO|Function||
 |[vstyle](#vstyle)||Function||
 
 
 
-page: {  /* exibe determinados grupos de elementos filhos */
-	value: function(page, size) return this.run(wd_html_page, page, size);
-repeat: {  /* clona elementos por array repetindo-os */
-	value: function(json) return this.run(wd_html_repeat, json);
-run: { /* executa um job nos elementos */
-	value: function(method) wd_dom_run.apply(this, arguments); return this;
-set: {  /* define atributos/funcões no elemento */
-	value: function(attr, val) return this.run(wd_html_set, attr, val);
 sort: { /* ordena elementos filho pelo conteúdo */
 	value: function(order, col) return this.run(wd_html_sort, order, col);
 style: { /* remove disparadores */
@@ -174,7 +156,7 @@ wd(html).filter(search, chars)
 |Argument|Type|Mandatory|Description|
 |:------:|:--:|:-------:|:----------|
 |`search`|RegExp/String|Yes|Fragment to be located.|
-|`chars`|Number¹|No|Search when a minimum number of characters is entered in `search` (Default `1`).|
+|`chars`|Integer|No|Search when a minimum number of characters is entered in `search` (Default `1`).|
 
 If `search` is a String, the search will be of type _ignore case_, if it is a regular expression, it will obey the expression.
 
@@ -258,12 +240,12 @@ It works similarly to the method of the same name for objects of type array (see
 ### load
 
 ```js
-wd(html).load(html)
+wd(html).load(text)
 ```
 
 |Argument|Type|Mandatory|Description|
 |:------:|:--:|:-------:|:----------|
-|`html`|String|No|It's HTML content.|
+|`text`|String|No|It's HTML content.|
 
 If the argument is not informed, the internal content of the element will be cleared.
 
@@ -333,6 +315,138 @@ list.nav("1:3");      /* Display only items 1 to 3. */
 list.nav("3:1");      /* Hide only items 1 to 3. */
 wd.$("#item2").nav(); /* Displays only item 2. */
 ```
+
+### page
+
+```js
+wd(html).page(page, size)
+```
+
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`page`|Integer/String|Yes|Defines the range to be displayed.|
+|`size`|Integer|Yes|Sets the size of the range.|
+
+- if `size` < `0`, get the whole sample;
+- if `size` < `1`, get a fraction of the sample;
+- if `size` >= `1`, get the sample.
+- if `size` = `0`, it will be considered as 1 (minimum value);
+- if `page` < `0`, display the last group (page);
+- if `size` &times; `page` >= number of children, display last group;
+- if `page`= `"+"`, display the next group; and
+- if `page` = `"-"`, display the previous group.
+
+```html
+<ul id="list">
+	<li>Item 0</li>
+	<li>Item 1</li>
+	<li>Item 2</li>
+	<li>Item 3</li>
+	<li>Item 4</li>
+	<li>Item 5</li>
+	<li>Item 6</li>
+	<li>Item 7</li>
+</ul>
+```
+
+```js
+let list = wd.$("#list");
+list.page(0, 4);   /* Displays items from 0 to 3 */
+list.page(0, 3);   /* Displays items from 0 to 2 */
+list.page(1, 3);   /* Displays items from 3 to 5 */
+list.page("+", 3); /* Displays items from 6 to 7 (next) */
+list.page("-", 3); /* Displays items from 3 to 5 (previus) */
+list.page(-1, 3);  /* Displays items from 6 to 7 (last page) */
+list.page(1, -1);  /* Displays items from 0 to 7 (all) */
+list.page(1, 1/4); /* Displays items from 2 to 3 (size = 1/4*8 => 2) */
+```
+
+### repeat
+
+```js
+wd(html).repeat(json)
+```
+
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`json`|Array|Yes|List of objects whose attributes represent the referential and their values the content to be defined.|
+
+Cloning will be performed from an initial template. The number of cloned children is equal to the number of items in the list. The reference in the child elements must be enclosed in double braces like this: `{{key}}`.
+
+```html
+<ul id="template">
+	<li>{{key1}} - {{key2}}</li>
+</ul>
+```
+
+```js
+let obj = [
+	{key1: "One",   key2: "I"},
+	{key1: "Two",   key2: "II"},
+	{key1: "Three", key2: "III"},
+	{key1: "Four",  key2: "VI"},
+	{key1: "Five",  key2: "V"}
+];
+
+let list = wd.$("#template");
+list.repeat(obj);
+```
+
+```html
+<ul id="template">
+	<li>One - I</li>
+	<li>Two - II</li>
+	<li>Three - III</li>
+	<li>Four - IV</li>
+	<li>Five - V</li>
+</ul>
+```
+
+### run
+
+```js
+wd(html).run(method)
+```
+
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`method`|Function|Yes|Function to apply to each element of the specified group.|
+
+Each element of the group will be assigned as an argument of the function.
+
+
+```js
+function red(x) {
+	x.style.color = "#FF0000";
+	x.style.backgroundColor = "#FFFFFF";
+}
+
+let h = wd.$$("div");
+h.run(red); /* all div elements will have red color and white background */
+```
+
+### set
+
+```js
+wd(html).set(attr, val, ...)
+```
+
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`attr`|String|Yes|Name of the attribute or method linked to the element.|
+|`val`|Any|No|Value to assign to attributes or values to be passed to the method.|
+
+- If the key (`attr`) matches an attribute, only the first argument of `val` is assigned;
+- If the key matches a method, all arguments of `val` are passed to the method; and
+- If the `val` argument is a question mark (`"?"`), the key matches an attribute, and the attribute's value is boolean, the value will toggle between `true` and `false`.
+
+
+
+
+
+
+
+
 
 <!--==========================================================================================================-->
 
@@ -588,43 +702,8 @@ getStyle(css)
 
 
 
-### page
 
-It is a method that divides the child elements into defined quantity groups and display a given group, leaving the others inhibited.  **[Returns the object itself](#self-return)**.
 
-```js
-page(page, size)
-```
-
-`page`: It is a integer that indicates the group to be displayed. Zero indicates the first group, 1 the second group, -1 the last group, -2 the penultimate group, and so on. If the reported value exceeds the number of groups, the threshold group is displayed, that is, the first or last group, as the case may be.
-
-`size`: It is Integer that indicates the size of each group. If the number is greater than zero and less than or equal to one, the size of the group will be defined by percentage.
-
-### repeat
-
-It is a method that clones the children of an HTML element from an **array of objects** whose keys indicate the reference and the respective value, the information to be replaced. Cloning will be performed if "model child elements" are defined. The number of clones will be equal to the number of items in the matrix and the reference in the child elements must be enclosed in double keys as follows: `{{key}}`. **[Returns the object itself](#self-return)**.
-
-```js
-repeat(array)
-```
-
-`array`: (optional) It is the array of objects.
-
-### run
-
-It is a method that runs through all the elements of the object and executes a specified script. **[Returns the object itself](#self-return)**.
-
-```js
-run(method)
-```
-
-`method`: The argument is the function to be performed for each element of the object. The function accepts an argument that will reference the elements individually.
-
-```js
-wd$("div").run(function(x) {
-	x.style.color = "#000000"
-});
-```
 
 ### sort
 

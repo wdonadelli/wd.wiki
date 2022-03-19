@@ -4,20 +4,12 @@ When informed factorial or percentage values (Strings), the corresponding mathem
 
 The initial value cannot be modified by methods or attributes.
 
-### Definitions
-
-|Value|Description|
-|:---:|:----------|
-|Number|Any numeric value.|
-|Number¹|Integer.|
-|Number²|Float.|
-
 ## Attributes
 
 |Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:---------|
-|`int`|Number¹|Getter|Returns the integer value.|
-|`dec`|Number²|Getter|Returns the decimal value.|
+|`int`|Integer|Getter|Returns the integer value.|
+|`dec`|Float|Getter|Returns the decimal value.|
 |`abs`|Number|Getter|Returns the absolute value.|
 |`ntype`|String|Getter|Returns the type of number.|
 |`frac`|String|Getter|Returns the number in fraction format (approximate value up to 3 digits).|
@@ -72,8 +64,8 @@ wd(number).fixed(ldec, lint)
 
 |Argument|Type|Mandatory|Description|
 |:------:|:--:|:-------:|:----------|
-|`ldec`|Number¹|No|Number of decimal places to display. (default value 0)|
-|`lint`|Number¹|No|The minimum number of integer characters. (default value 0)|
+|`ldec`|Integer|No|Number of decimal places to display. (default value 0)|
+|`lint`|Integer|No|The minimum number of integer characters. (default value 0)|
 
 ```js
 let p = wd(3.456);

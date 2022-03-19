@@ -4,16 +4,6 @@ There is no reference to the original array, that is, the object will create a c
 
 The initial value cannot be modified by methods or attributes.
 
-### Definitions
-
-|Value|Description|
-|:---:|:----------|
-|Array|Simple list.|
-|Matrix|List of lists (multidimensional array).|
-|Number|Any numeric value.|
-|Number¹|Integer.|
-|Number²|Finite numbers.|
-
 ## Attributes
 
 |Name|Returns|Type|Descrition|
@@ -21,7 +11,7 @@ The initial value cannot be modified by methods or attributes.
 |`sort`|Array|Getter|Returns the sorted array (ascending order).|
 |`unique`|Array|Getter|Returns the array with no repeated values.|
 
-The macro sorting occurs by groups separated by types in the following order: number time, date, text, boolean, null, dom, array, object, function, regexp, undefined and unknown (see [type](WD-JavaScript-Tools#inherited-attributes) attribute). Micro-ordering takes place within each group.
+The macro sorting occurs by groups separated by types in the following order: number, time, date, text, boolean, null, dom, array, object, function, regexp, undefined and unknown (see [type](WD-JavaScript-Tools#inherited-attributes) attribute). Micro-ordering takes place within each group.
 
 
 ```js
@@ -54,10 +44,10 @@ list2.sort;
 |[add](#add)|Array|Function|Append items to the array.|
 |[cell](#cell)|Array|Function|Gets a list of values contained in a matrix from their addresses.|
 |[check](#check)|Boolean|Function|Checks if all values provided as an argument are present in the array.|
-|[count](#count)|Number¹|Function|Indicates the number of times a value appears in the array.|
+|[count](#count)|Integer|Function|Indicates the number of times a value appears in the array.|
 |[data](#data)|Object|Function|Displays statistical data about the values contained in the matrix.|
 |[del](#del)|Array|Function|Remove items from array.|
-|[item](#item)|Number¹|Function|Returns the specified item or array length.|
+|[item](#item)|Integer|Function|Returns the specified item or array length.|
 |[rpl](#rpl)|Array|Function|Replaces items in the array.|
 |[search](#search)|Array|Function|Finds the indices of the entered value.|
 |[tgl](#tgl)|Array|Function|Toggles the existence of items in the array.|
@@ -168,8 +158,8 @@ wd(matrix).data(x, y)
 
 |Argument|Type|Mandatory|Description|
 |:------:|:--:|:-------:|:----------|
-|`x`|Number²/String|Yes|Indicates the line that will be treated as the x-axis.|
-|`y`|Number²|Perhaps|Indicates the line that will be treated as the y-axis.|
+|`x`|Finite|String|Yes|Indicates the line that will be treated as the x-axis.|
+|`y`|Finite|Perhaps|Indicates the line that will be treated as the y-axis.|
 
 The returned value is an object containing attributes and a method whose values return statistical data. There are information that depend only on the `x` argument and others that also depend on the `y` argument.
 
@@ -229,7 +219,7 @@ The `cmp` attribute will return an object whose attributes will correspond to th
 |Name|Returns|Type|Description|
 |:--:|:-----:|:--:|:----------|
 |`occ`|Number|Getter|Occurrence number of the element.|
-|`amt`|Number¹|Getter|Total amount of element.|
+|`amt`|Integer|Getter|Total amount of element.|
 |`avg`|Number|Getter|Element average (`amt/occ`).|
 |`per`|Number|Getter|Percentage of the element in relation to the group.|
 
@@ -322,7 +312,7 @@ wd(array).item(index)
 
 |Argument|Type|Mandatory|Description|
 |:------:|:--:|:-------:|:----------|
-|`index`|Number¹|No|Index value to be displayed.|
+|`index`|Integer|No|Index value to be displayed.|
 
 - If the argument is not specified, it will return the length of the array;
 - If the item does not exist, the behavior will be the default;

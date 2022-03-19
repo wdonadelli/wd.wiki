@@ -10,6 +10,27 @@ wd(value)
 
 The value, depending on its nature, can be informed in the standard JavaScript format or in the form of a String with certain characteristics. Whitespace, in the case of Strings, at the beginning and at the end <u>will be ignored</u>.
 
+
+
+### Definitions
+
+|Value|Description|
+|:---:|:----------|
+|Any|Any value.|
+|Array|Simple list.|
+|Matrix|List of lists (multidimensional array).|
+|Number|Any numeric value (Except `NaN`).|
+|Integer|Integer.|
+|+Integer|Positive integer.|
+|-Integer|Negative integer.|
+|Float|Floating number.|
+|+Float|Positive floating number.|
+|-Float|Negative floating number.|
+|Finite|Finite number.|
+|+Finite|Positive finite number.|
+|-Finite|Negative finite number.|
+|AUTO|The object itself.|
+
 ## Static Attributes
 
 |Name|Returns|Type|Descrition|
