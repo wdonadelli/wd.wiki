@@ -86,20 +86,193 @@ f.vform; /* returns true (number type: 0 <= 5 <= 10) */
 |[repeat](#repeat)|AUTO|Function|Clones child elements from a reference list.|
 |[run](#run)|AUTO|Function|It loops through all specified elements and runs a defined script.
 |[set](#set)|AUTO|Function|Sets attributes or performs methods to group elements.|
-|[sort](#sort)|AUTO|Function||
-|[style](#style)|AUTO|Function||
+|[sort](#sort)|AUTO|Function|Orders the child elements according to their textual content.|
+|[style](#style)|AUTO|Function|Sets styles to the specified elements (HTML style attribute).|
 |[vstyle](#vstyle)||Function||
 
 
 
-sort: { /* ordena elementos filho pelo conteúdo */
-	value: function(order, col) return this.run(wd_html_sort, order, col);
-style: { /* remove disparadores */
-	value: function(styles) return this.run(wd_html_style, styles);
-vstyle: { /* devolve o valor do estilo especificado (só primeiro elemento) */
-	value: function(css) return wd_html_style_get(this._value[0], css);
 
 
+
+
+### addHandler
+
+```js
+wd(html).addHandler(events);
+```
+
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`events`|Object|Yes|Definition of events and triggers.|
+
+The `events` object has as an attribute the name of the event to be observed and as a value the function to be triggered when the event occurs. Event names are not case sensitive and may or may not be prefixed with "on".
+
+```js
+function alert1() {
+	alert("A click was performed.");
+}
+
+function alert2() {
+	alert("A double click was performed.");
+}
+
+let h = wd.$$("button");
+h.addHandler({
+	click: alert1,
+	dblclick: alert2
+});
+```
+
+### chart
+
+```js
+wd(html).chart(data, title, xlabel, ylabel)
+```
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`data`|Array|Yes|Datasets to be plotted.|
+|`title`|String|No|Chart title.|
+|`xlabel`|String|No|X axis name.|
+|`ylabel`|String|No|Y-axis name.|
+
+The graphic will **only** be built on the first element of the set of HTML elements which, preferably, should be a generic container (`section`, `div`, `article`...).
+
+The `data` argument will consist of objects with the following attributes:
+
+|Name|Type|Mandatory|Description|
+|:--:|:--:|:-------:|:----------|
+|`x`|Array|Yes|x-axis values.|
+|`y`|Array/Function|Yes|Y-axis values or a function to be plotted.|
+|`label`|String|No|Name of set x-y.|
+|`type`|String|No|Specifies the type of data to be plotted.|
+
+The possible values of the `type` attribute are:
+
+|Type|Description|Reference|
+|:--:|:----------|:-------:|
+|`compare`|Column-shaped comparative chart.|[cmp](WD-JS-Array-Tools#complex-statistical-data-x-and-y)|
+|`avg`|Average value of a dataset (points connected by straight lines).|[ravg](WD-JS-Array-Tools#complex-statistical-data-x-and-y)|
+|`sum`|Approximate sum of curve height (points connected by straight lines).|[rsum](WD-JS-Array-Tools#complex-statistical-data-x-and-y)|
+|`lin`|Linear regression.|[rlin](WD-JS-Array-Tools#complex-statistical-data-x-and-y)|
+|`exp`|Exponential regression.|[rexp](WD-JS-Array-Tools#complex-statistical-data-x-and-y)|
+|`geo`|Geometric regression.|[rgeo](WD-JS-Array-Tools#complex-statistical-data-x-and-y)|
+
+If the `type` attribute is not included or is not informed, no analysis will be performed, only linear plotting.
+
+Except for the `compare` type, which accepts strings as values for the x-axis, both the x-axis and the y-axis will only accept finite values.
+
+To plot `compare` type chart, all datasets must be of this type (`data`argument).
+
+If the analyzes result in non-finite values with insufficient amount of data, it will return false.
+
+
+```html
+<div id="chart"></div>
+```
+
+```js
+let h = wd.$("#chart");
+let data = [
+	{x: [0, 1, 2, 3], y: [0.1, 2.2, 3.9, 6], label: "Example 1", type: null}
+];
+h.chart(data, "TITLE", "XXXX", "YYYY");
+```
+
+![Example 1 (plotting on the x-y plane): simple](images/chart1.png)
+
+```js
+data = [
+	{x: [0, 1, 2, 3], y: [0.1, 2.2, 3.9, 6], label: "Linear Regression", type: "lin"}
+];
+h.chart(data, "TITLE", "XXXX", "YYYY");
+```
+
+![Example 1 (plotting on the x-y plane): linear regression](images/chart2.png)
+
+```js
+data = [
+	{x: [0, 1, 2, 3], y: [0.1, 2.2, 3.9, 6], label: "Linear Regression", type: "lin"},
+	{x: [0, 1, 2, 3], y: [0.2, 2.9, 11.9, 27.3], label: "Geometric Regression", type: "geo"}
+];
+h.chart(data, "TITLE", "XXXX", "YYYY");
+```
+
+![Example 1 (plotting on the x-y plane): linear and geometric regression](images/chart3.png)
+
+```js
+data = [
+	{x: [0, 2*Math.PI], y: Math.sin, label: "Function", type: null}
+];
+h.chart(data, "TITLE", "XXXX", "YYYY");
+```
+
+![Example 1 (plotting on the x-y plane): sine function](images/chart4.png)
+
+
+```js
+data = [
+	{x: [0, 1, 2, 3], y: [4, 5, 3, 6], label: "Sum", type: "sum"}
+];
+h.chart(data, "TITLE", "XXXX", "YYYY");
+```
+
+![Example 1 (plotting on the x-y plane): summation](images/chart5.png)
+
+```js
+data = [
+	{x: [0, 1, 2, 3], y: [4, 5, 3, 6], label: "Average", type: "avg"}
+];
+h.chart(data, "TITLE", "XXXX", "YYYY");
+```
+
+![Example 1 (plotting on the x-y plane): average](images/chart6.png)
+
+
+```js
+data = [
+	{x: ["A", "B", "B", "C"], y: [40, 100, 15, 75], label: "Sum", type: "compare"}
+];
+h.chart(data, "TITLE", "XXXX", "YYYY");
+```
+
+![Example 1 (plotting on the x-y plane): comparative](images/chart7.png)
+
+### css
+
+```js
+wd(html).css(obj)
+```
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`obj`|Object/Null|Yes|Attribute manipulation instructions.|
+
+If the argument is `null`, the attribute content will be cleared.
+
+The argument object accepts the following attributes:
+
+|Name|Returns|Type|Descrition|
+|:--:|:-----:|:--:|:---------|
+|`add`|String|Function|CSS identifier to be inserted.|
+|`del`|String|Function|CSS identifier to be removed.|
+|`tgl`|String|Function|CSS identifier to be toggled.|
+|`rpl`|String|Function|CSS identifier to be replaced.|
+
+Each CSS identifier, if more than one, must be separated by a white space.
+
+In the case of the `rpl` attribute, only two values must be informed, the one to be located and its substitute.
+
+```js
+let a = wd.$$("div");
+a.css({
+	add: "css1 css2",
+	del: "css3",
+	tgl: "css4 css5",
+	rpl: "css6 css7"
+});
+```
+
+In the example above, all `div` elements will have the identifiers `css1` and `css2` added, the identifier `css3` removed, the identifiers `css4` and `css5` added, if they do not exist, otherwise they will be removed, and replaced the identifier `css6` by `css7` in the HTML attribute `class`.
 
 
 ### data
@@ -109,7 +282,7 @@ wd(html).data(obj)
 ```
 |Argument|Type|Mandatory|Description|
 |:------:|:--:|:-------:|:----------|
-|`obj`|Object|Yes|Defines attribute names and their contents.|
+|`obj`|Object/Null|Yes|Defines attribute names and their contents.|
 
 - If the value of the argument is `null`, all `dataset` (`data-`) attributes will be deleted from the element set.
 - If the attribute value is null, the respective `dataset` attribute will be deleted from the elements set.
@@ -428,16 +601,15 @@ h.run(red); /* all div elements will have red color and white background */
 ### set
 
 ```js
-wd(html).set(attr, val, ...)
+wd(html).set(attr, val)
 ```
 
 |Argument|Type|Mandatory|Description|
 |:------:|:--:|:-------:|:----------|
 |`attr`|String|Yes|Name of the attribute or method linked to the element.|
-|`val`|Any|No|Value to assign to attributes or values to be passed to the method.|
+|`val`|Any|No|Value to assign to the attribute or to be passed to the method.|
 
-- If the key (`attr`) matches an attribute, only the first argument of `val` is assigned;
-- If the key matches a method, all arguments of `val` are passed to the method; and
+- It is not possible to pass more than one argument when `attr` is a method identifier.
 - If the `val` argument is a question mark (`"?"`), the key matches an attribute, and the attribute's value is boolean, the value will toggle between `true` and `false`.
 
 
@@ -445,252 +617,95 @@ wd(html).set(attr, val, ...)
 let h = wd.$$("input[type=checkbox]");
 h.set("checked", true); /* All checkboxes will be checked. */
 h.set("checked", "?");  /* All checked checkboxes will be unchecked with valid reciprocal. */
+h.set("click");         /* Promotes a click() on elements. */
 ```
 
-
-
-
-
-
-
-<!--==========================================================================================================-->
-
-
-### addHandler
+### sort
 
 ```js
-wd(html).addHandler(events);
+wd(html).sort(order, col)
 ```
 
 |Argument|Type|Mandatory|Description|
 |:------:|:--:|:-------:|:----------|
-|`events`|Object|Yes|Definition of events and triggers.|
+|`order`|Finite|No|If negative, sort descending, otherwise ascending (default `1`).|
+|`col`|+Integer|No|Indicates the column number (from zero) to use as a reference to define the sort order.|
 
-The `events` object has as an attribute the name of the event to be observed and as a value the function to be triggered when the event occurs. Event names are not case sensitive and may or may not be prefixed with "on".
+For elements organized similarly to the HTML `table` element, where there is a parent container (**table**) with child elements (**rows**) containing other elements (**columns**), the `col` argument can be used to indicate the reference content to define the sorting the rows based on the defined column, which starts at zero and goes up to `n-1` columns.
 
-```js
-function alert1() {
-	alert("A click was performed.");
-}
-
-function alert2() {
-	alert("A double click was performed.");
-}
-
-let h = wd.$$("button");
-h.addHandler({
-	click: alert1,
-	dblclick: alert2
-});
-```
-
-### chart
-
-```js
-wd(html).chart(data, title, xlabel, ylabel)
-```
-|Argument|Type|Mandatory|Description|
-|:------:|:--:|:-------:|:----------|
-|`data`|Array|Yes|Datasets to be plotted.|
-|`title`|String|No|Chart title.|
-|`xlabel`|String|No|X axis name.|
-|`ylabel`|String|No|Y-axis name.|
-
-The graphic will **only** be built on the first element of the set of HTML elements which, preferably, should be a generic container (`section`, `div`, `article`...).
-
-The `data` argument will consist of objects with the following attributes:
-
-|Name|Type|Mandatory|Description|
-|:--:|:--:|:-------:|:----------|
-|`x`|Array|Yes|x-axis values.|
-|`y`|Array/Function|Yes|Y-axis values or a function to be plotted.|
-|`label`|String|No|Name of set x-y.|
-|`type`|String|No|Specifies the type of data to be plotted.|
-
-The possible values of the `type` attribute are:
-
-|Type|Description|Reference|
-|:--:|:----------|:-------:|
-|`compare`|Column-shaped comparative chart.|[cmp](WD-JS-Array-Tools#complex-statistical-data-x-and-y)|
-|`avg`|Average value of a dataset (points connected by straight lines).|[ravg](WD-JS-Array-Tools#complex-statistical-data-x-and-y)|
-|`sum`|Approximate sum of curve height (points connected by straight lines).|[rsum](WD-JS-Array-Tools#complex-statistical-data-x-and-y)|
-|`lin`|Linear regression.|[rlin](WD-JS-Array-Tools#complex-statistical-data-x-and-y)|
-|`exp`|Exponential regression.|[rexp](WD-JS-Array-Tools#complex-statistical-data-x-and-y)|
-|`geo`|Geometric regression.|[rgeo](WD-JS-Array-Tools#complex-statistical-data-x-and-y)|
-
-If the `type` attribute is not included or is not informed, no analysis will be performed, only linear plotting.
-
-Except for the `compare` type, which accepts strings as values for the x-axis, both the x-axis and the y-axis will only accept finite values.
-
-To plot `compare` type chart, all datasets must be of this type (`data`argument).
-
-If the analyzes result in non-finite values with insufficient amount of data, it will return false.
-
+The sorting rule is defined in the [sort](WD-JS-Array-Tools#attributes) attribute for elements of type `array`.
 
 ```html
-<div id="chart"></div>
+<ul>
+	<li>C</li>
+	<li>B</li>
+	<li>D</li>
+	<li>A</li>
+</ul>
 ```
 
 ```js
-let h = wd.$("#chart");
-let data = [
-	{x: [0, 1, 2, 3], y: [0.1, 2.2, 3.9, 6], label: "Example 1", type: null}
-];
-h.chart(data, "TITLE", "XXXX", "YYYY");
+let h = wd.$("ul");
+h.sort();   /* Sorting list in ascending order */
+h.sort(-1); /* Sorting list in descending order */
 ```
 
-![Example 1 (plotting on the x-y plane): simple](images/chart1.png)
+```html
+<table>
+	<thead>
+		<tr><th>Col 0</th><th>Col 1</th><th>Col 2</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>H</td><td>G</td><td>A</td></tr>
+		<tr><td>S</td><td>C</td><td>L</td></tr>
+		<tr><td>Y</td><td>J</td><td>R</td></tr>
+		<tr><td>L</td><td>K</td><td>E</td></tr>
+	</tbody>
+</table>
+```
 
 ```js
-data = [
-	{x: [0, 1, 2, 3], y: [0.1, 2.2, 3.9, 6], label: "Linear Regression", type: "lin"}
-];
-h.chart(data, "TITLE", "XXXX", "YYYY");
+let h = wd.$("tbody");
+h.sort(1, 1);  /* Sorting the table (tbody) in ascending order with reference to column 1. */
+h.sort(-1, 0); /* Sorting the table (tbody) in descending order with reference to column 0. */
 ```
 
-![Example 1 (plotting on the x-y plane): linear regression](images/chart2.png)
+### style
 
 ```js
-data = [
-	{x: [0, 1, 2, 3], y: [0.1, 2.2, 3.9, 6], label: "Linear Regression", type: "lin"},
-	{x: [0, 1, 2, 3], y: [0.2, 2.9, 11.9, 27.3], label: "Geometric Regression", type: "geo"}
-];
-h.chart(data, "TITLE", "XXXX", "YYYY");
+wd(html).style(styles);
 ```
 
-![Example 1 (plotting on the x-y plane): linear and geometric regression](images/chart3.png)
-
-```js
-data = [
-	{x: [0, 2*Math.PI], y: Math.sin, label: "Function", type: null}
-];
-h.chart(data, "TITLE", "XXXX", "YYYY");
-```
-
-![Example 1 (plotting on the x-y plane): sine function](images/chart4.png)
-
-
-```js
-data = [
-	{x: [0, 1, 2, 3], y: [4, 5, 3, 6], label: "Sum", type: "sum"}
-];
-h.chart(data, "TITLE", "XXXX", "YYYY");
-```
-
-![Example 1 (plotting on the x-y plane): summation](images/chart5.png)
-
-```js
-data = [
-	{x: [0, 1, 2, 3], y: [4, 5, 3, 6], label: "Average", type: "avg"}
-];
-h.chart(data, "TITLE", "XXXX", "YYYY");
-```
-
-![Example 1 (plotting on the x-y plane): average](images/chart6.png)
-
-
-```js
-data = [
-	{x: ["A", "B", "B", "C"], y: [40, 100, 15, 75], label: "Sum", type: "compare"}
-];
-h.chart(data, "TITLE", "XXXX", "YYYY");
-```
-
-![Example 1 (plotting on the x-y plane): comparative](images/chart7.png)
-
-### css
-
-```js
-wd(html).css(obj)
-```
 |Argument|Type|Mandatory|Description|
 |:------:|:--:|:-------:|:----------|
-|`obj`|Object|Yes|Attribute manipulation instructions.|
+|`styles`|Object/Null|Yes|Definition of events and triggers.|
 
 If the argument is `null`, the attribute content will be cleared.
 
-The argument object accepts the following attributes:
+The argument has as key the name of the attribute to be defined and as value the value of the respective attribute.
 
-|Name|Returns|Type|Descrition|
-|:--:|:-----:|:--:|:---------|
-|`add`|String|Function|CSS identifier to be inserted.|
-|`del`|String|Function|CSS identifier to be removed.|
-|`tgl`|String|Function|CSS identifier to be toggled.|
-|`rpl`|String|Function|CSS identifier to be replaced.|
-
-Each CSS identifier, if more than one, must be separated by a white space.
-
-In the case of the `rpl` attribute, only two values must be informed, the one to be located and its substitute.
 
 ```js
-let a = wd.$$("div");
-a.css({
-	add: "css1 css2",
-	del: "css3",
-	tgl: "css4 css5",
-	rpl: "css6 css7"
-});
+let stl = {
+	"background-color": "#00FF00",
+	"marginTop": "10px",
+	"color": "#0000FF"
+};
+
+let h = wd.$$("div");
+h.style(null); /* The style attribute of all div elements will have the clean attribute. */
+h.style(stl)   /* All div elements will have the styles defined by the argument. */
 ```
 
-In the example above, all `div` elements will have the identifiers `css1` and `css2` added, the identifier `css3` removed, the identifiers `css4` and `css5` added, if they do not exist, otherwise they will be removed, and replaced the identifier `css6` by `css7` in the HTML attribute `class`.
+
+<!----------------------------------------------------------------------------->
+vstyle: { /* devolve o valor do estilo especificado (só primeiro elemento) */
+	value: function(css) return wd_html_style_get(this._value[0], css);
 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### class
-
-It is a method that manipulates the `class` attribute. **[Returns the object itself](#self-return)**.
-
-```js
-class(list)
-```
-
-`list`: It is an object that accepts three keys: "add", "del" and "toggle", executed in this order. The key values ​​are strings that represent the value to be added, removed, or toggled, respectively. If there are more than one attribute to set, the values ​​must be separated by white space. If the value is null the value of the class attribute will be empty.
-
-```js
-wd(document.body).class({
-	add: "css1 css2",
-	del: "css3"
-});
-
-wd$("div").class(null);
-```
 
 
 ### getStyle
@@ -703,38 +718,3 @@ getStyle(css)
 
 `css`: It is the name of the style attribute to search. The function return is an array whose items correspond to the values ​​of the attribute indicated in the argument for each element. It does not have self-return behavior.
 
-
-
-
-
-
-
-
-### sort
-
-It is a method that sorts the child elements in ascending or descending order. **[Returns the object itself](#self-return)**.
-
-```js
-sort(order, col)
-```
-
-`order`: (optional) It is the number that indicates the order. If less than zero, decreasing, otherwise increasing. The default value is 1.
-
-`col`: (optional) It is a positive integer indicating the column to use as a reference to define the sort order. If the child elements to be sorted also have children (columns), you can use these elements as a parameter for sorting (for example, td elements, children of tr, from a table). The value starts at zero (first child) and cannot be greater than the number of children of the element to be sorted.
-
-### style
-
-It is a method that manipulates the style attribute. **[Returns the object itself](#self-return)**.
-
-```js
-style(list)
-```
-
-`list`: It is an object whose keys and values ​​represent, respectively, CSS attributes and values. Keys can be in CSS or camelCase style. If the value is null the value of the style attribute will be empty. If the attribute does not exist, it can be ignored.
-
-```js
-wd$("div").style({
-	backgroundColor: "#000000",
-	color: "#FFFFFF"
-});
-```

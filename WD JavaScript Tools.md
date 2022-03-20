@@ -29,6 +29,8 @@ The value, depending on its nature, can be informed in the standard JavaScript f
 |Finite|Finite number.|
 |+Finite|Positive finite number.|
 |-Finite|Negative finite number.|
+|Object|Especially of type `{...}` or other non-delimited types constructed this way.|
+|Null|Value of type `null`|
 |AUTO|The object itself.|
 
 ## Static Attributes
