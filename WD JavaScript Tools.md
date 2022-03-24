@@ -10,6 +10,12 @@ wd(value)
 
 The value, depending on its nature, can be informed in the standard JavaScript format or in the form of a String with certain characteristics. Whitespace, in the case of Strings, at the beginning and at the end <u>will be ignored</u>.
 
+- [Static Attributes](#static-attributes)
+- [Static Methods](#static-methods)
+- [Inherited Attributes](#inherited-attributes)
+- [Inherited Methods](#inherited-methods)
+- [Specific Objects](#specific-objects)
+
 ### Definitions
 
 |Value|Description|
@@ -92,7 +98,7 @@ wd.$$("div");
 wd(document.querySelectorAll("div"));
 ```
 
-## Inherited Attributes
+## Shared Attributes
 
 |Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:----------|
@@ -148,7 +154,7 @@ c.type;   /* returns "number" */
 a.finite; /* returns true */
 ```
 
-## Inherited Methods
+## Shared Methods
 
 |Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:----------|
