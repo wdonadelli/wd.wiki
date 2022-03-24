@@ -88,12 +88,7 @@ f.vform; /* returns true (number type: 0 <= 5 <= 10) */
 |[set](#set)|AUTO|Function|Sets attributes or performs methods to group elements.|
 |[sort](#sort)|AUTO|Function|Orders the child elements according to their textual content.|
 |[style](#style)|AUTO|Function|Sets styles to the specified elements (HTML style attribute).|
-|[vstyle](#vstyle)||Function||
-
-
-
-
-
+|[vstyle](#vstyle)|String|Function|Returns the style value, for the first element in the set, of the given attribute, if any, or `null`.|
 
 
 ### addHandler
@@ -609,8 +604,7 @@ wd(html).set(attr, val)
 |`attr`|String|Yes|Name of the attribute or method linked to the element.|
 |`val`|Any|No|Value to assign to the attribute or to be passed to the method.|
 
-- It is not possible to pass more than one argument when `attr` is a method identifier.
-- If the `val` argument is a question mark (`"?"`), the key matches an attribute, and the attribute's value is boolean, the value will toggle between `true` and `false`.
+If the `val` argument is a question mark (`"?"`), the key matches an attribute, and the attribute's value is boolean, the value will toggle between `true` and `false`.
 
 
 ```js
@@ -673,7 +667,7 @@ h.sort(-1, 0); /* Sorting the table (tbody) in descending order with reference t
 ### style
 
 ```js
-wd(html).style(styles);
+wd(html).style(styles)
 ```
 
 |Argument|Type|Mandatory|Description|
@@ -697,24 +691,18 @@ h.style(null); /* The style attribute of all div elements will have the clean at
 h.style(stl)   /* All div elements will have the styles defined by the argument. */
 ```
 
-
-<!----------------------------------------------------------------------------->
-vstyle: { /* devolve o valor do estilo especificado (só primeiro elemento) */
-	value: function(css) return wd_html_style_get(this._value[0], css);
-
-
-
-
-
-
-
-### getStyle
-
-It is a method that returns an array with the style of the component elements of the object. To know the requested style of a certain element, it is necessary to reference it by the array index.
+### vstyle
 
 ```js
-getStyle(css)
+wd(html).vstyle(css)
 ```
 
-`css`: It is the name of the style attribute to search. The function return is an array whose items correspond to the values ​​of the attribute indicated in the argument for each element. It does not have self-return behavior.
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`css`|String|Yes|Style attribute name.|
 
+```js
+let h = wd.$("div");
+h.vstyle("color"); /* Returns, for example, something like "rgb(0, 0, 0)" */
+h.vstyle("width"); /* Returns, for example, something like "500px" */
+```

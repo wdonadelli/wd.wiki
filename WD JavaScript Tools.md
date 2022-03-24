@@ -10,8 +10,6 @@ wd(value)
 
 The value, depending on its nature, can be informed in the standard JavaScript format or in the form of a String with certain characteristics. Whitespace, in the case of Strings, at the beginning and at the end <u>will be ignored</u>.
 
-
-
 ### Definitions
 
 |Value|Description|
@@ -61,10 +59,12 @@ wd(current.toTimeString().split(" ")[0]));
 
 |Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:----------|
-|`$`|Object|Function|Returns an object of type [DOM](WD-JS-DOM-Tools) referencing an HTML element identified by a CSS selector.|
-|`$$`|Object|Function|Returns an object of type [DOM](WD-JS-DOM-Tools) referencing a set of HTML elements identified by a CSS selector.|
+|[$](#query-selector)|Object|Function|Returns an object of type [DOM](WD-JS-DOM-Tools) referencing an HTML element identified by a CSS selector.|
+|[$$](#query-selector)|Object|Function|Returns an object of type [DOM](WD-JS-DOM-Tools) referencing a set of HTML elements identified by a CSS selector.|
 
-### $
+### Query Selector
+
+#### $
 
 ```js
 wd.$(css, root)
@@ -81,7 +81,7 @@ wd.$("div");
 wd(document.querySelector("div"));
 ```
 
-### $$
+#### $$
 
 ```js
 wd.$$(css, root)
