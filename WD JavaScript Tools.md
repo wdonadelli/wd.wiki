@@ -64,8 +64,6 @@ wd(current.toTimeString().split(" ")[0]));
 
 ### Query Selector
 
-#### $
-
 ```js
 wd.$(css, root)
 ```
@@ -74,14 +72,6 @@ wd.$(css, root)
 |:------:|:--:|:-------:|:----------|
 |`css`|String|Yes|CSS selector that identifies the HTML element.|
 |`root`|DOM|No|Reference HTML element to search for child elements (default `document`).|
-
-```js
-wd.$("div");
-/* It is similar to */
-wd(document.querySelector("div"));
-```
-
-#### $$
 
 ```js
 wd.$$(css, root)
@@ -93,6 +83,10 @@ wd.$$(css, root)
 |`root`|DOM|No|Reference HTML element to search for child elements (default `document`).|
 
 ```js
+wd.$("div");
+/* It is similar to */
+wd(document.querySelector("div"));
+
 wd.$$("div");
 /* It is similar to */
 wd(document.querySelectorAll("div"));
