@@ -13,7 +13,7 @@ To embed tools in the code, the generic `data` attribute is used. The attribute 
 ```
 
 |Name|Description|
-|:--:|:----------|
+|:---|:----------|
 |[tool](#tools)|Defines the name of the tool.|
 |[configuration](#configuration)|Defines the tool's configuration.|
 
@@ -25,139 +25,49 @@ The way to set the attribute depends on the specified tool, and can be in the fo
 |:---|:----------|:------:|
 |Simple|The value is represented by its content as specified.||
 |Argument|The content consists of the name of the argument followed by its value inserted between the characters `{}`.|`name{value}`|
-|Arguments|The content consists of multiple arguments in sequence.|`name¹{value¹}name²{value²}...`|
+|Arguments|The content consists of multiple arguments in sequence.|`arg¹{val¹}arg²{val²}...`|
 |Multiple|The content consists of multiple settings separated by the `&` character.|`arg¹{val¹}&arg²{val²}...`|
 
-
-
-### Simple Action
-
-Occurs when the attribute's value needs to specify an action whose indication is defined by its name followed by the characters `{}`. For example:
+There are two special arguments that generally indicate the target of the action to be performed by the tool defined in the attribute. The arguments are `$` and `$$`, which have the same working mechanism as the static methods of the same name (see [Query Selector](WD-JavaScript-Tools#query-selector)). They are not always necessary:
 
 ```html
-<div data-wd-tool="action{}"></div>
-```
-### Simple Action with Argument
-
-It occurs when the action may require additional information, similar to a function argument. If necessary, information should be inserted between the characters `{value}`. For example:
-
-```html
-<div data-wd-tool="action{value}"></div>
-```
-
-### Multiple Actions
-
-Occurs when the attribute's value can specify more than one action. For example:
-
-```html
-<div data-wd-tool="action¹{value¹}action²{value²}..."></div>
-```
-
-### Multiple Configurations
-
-Occurs when the attribute value can contain multiple groups of actions. The groups of actions must be separated by the **&** character. For example:
-
-```html
-<div data-wd-tool="action¹{value¹}action²{value²}&action¹{value³}action²{value⁴}..."></div>
-```
-
-
-
-
-
-
-
-
-
-
-
-
-### The Action $
-
-Some attributes require that a specific group of elements be specified, the targets of the action. This type of information is defined by the action `${}` whose value must be in the form of CSS selectors. For example:
-
-```html
-<div data-wd-tool="action{value}${css selectors}"></div>
+<tag data-wd-tool="argument{value}${css selector}"></tag>
+<tag data-wd-tool="argument{value}$${css selectors}"></tag>
 ```
 
 ## Sensitivity
 
-
 Each attribute is sensitive to one or more events and can affect the element itself that contains it or influence the behavior of other elements .
 
+|Event|Description|
+|:----|:----------|
+|Attribute change|Event linked to changing the attribute value using the [data](WD-JS-DOM-Tools#data) method.|
+|Click event|Event linked to the click action on the element.|
+|Input event|Event linked to the action of changing the value of forms.|
+|Loading page|Event linked to page loading.|
+|Loading procedures|Event linked to external data loading procedures.|
+|Screen resizing|Event linked to the resizing of the screen.|
+|Value change|Event linked to change of value in the form element.|
 
+## Tools
 
+Below is the list of available tools and their settings and sensitivities:
 
-The tools are executed when certain events occur, as shown below.
-
-### Attribute change
-
-Event linked to changing the attribute value using the [data](WD-JS-DOM-Tools#data) method.
-
-### Click event
-
-Event linked to the click action on the element.
-
-### Input event
-
-Event linked to the action of changing the value of forms.
-
-### Loading page
-
-Event linked to page loading.
-
-### Loading procedures
-
-Event linked to external data loading procedures.
-
-### Screen resizing
-
-Event linked to the resizing of the screen.
-
-### Typing action
-
-Event linked to the action of typing in forms.
-
-### Value change
-
-Event linked to change of value in the form element.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-The following attributes are defined:
-
-- [WD ATTR Action Tool](WD-ATTR-Action-Tool)
-- [WD ATTR Click Tool](WD-ATTR-Click-Tool)
-- [WD ATTR Config Tool](WD-ATTR-Config-Tool)
-- [WD ATTR Data Tool](WD-ATTR-Data-Tool)
-- [WD ATTR Device Tool](WD-ATTR-Device-Tool)
-- [WD ATTR Edit Tool](WD-ATTR-Edit-Tool)
-- [WD ATTR File Tool](WD-ATTR-File-Tool)
-- [WD ATTR Filter Tool](WD-ATTR-Filter-Tool)
-- [WD ATTR Load Tool](WD-ATTR-Load-Tool)
-- [WD ATTR Mask Tool](WD-ATTR-Mask-Tool)
-- [WD ATTR Page Tool](WD-ATTR-Page-Tool)
-- [WD ATTR Repeat Tool](WD-ATTR-Repeat-Tool)
-- [WD ATTR Send Tool](WD-ATTR-Send-Tool)
-- [WD ATTR Sort Tool](WD-ATTR-Sort-Tool)
-- [WD ATTR Sort Column Tool](WD-ATTR-Sort-Column-Tool)
+|Tool|Description|[Configuration](#configuration)|[Sensitivity](#sensitivity)|
+|:--:|:----------|:-----------------------------:|:-------------------------:|
+|[action](WD-ATTR-Action-Tool)||||
+|[click](WD-ATTR-Click-Tool)||||
+|[config](WD-ATTR-Config-Tool)||||
+|[data](WD-ATTR-Data-Tool)||||
+|[device](WD-ATTR-Device-Tool)||||
+|[edit](WD-ATTR-Edit-Tool)||||
+|[file](WD-ATTR-File-Tool)||||
+|[filter](WD-ATTR-Filter-Tool)||||
+|[load](WD-ATTR-Load-Tool)||||
+|[mask](WD-ATTR-Mask-Tool)||||
+|[page](WD-ATTR-Page-Tool)||||
+|[repeat](WD-ATTR-Repeat-Tool)||||
+|[send](WD-ATTR-Send-Tool)||||
+|[sort](WD-ATTR-Sort-Tool)||||
+|[sort Column](WD-ATTR-Sort-Column-Tool)||||
 
