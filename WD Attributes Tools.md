@@ -25,7 +25,7 @@ The way to set the attribute depends on the specified tool, and can be in the fo
 |:---|:----------|:------:|
 |Simple|The value is represented by its content as specified.||
 |Argument|The content is defined by the argument name and its value. The value, if necessary, will be informed between the characters `{}`, which must be inserted right after the name of the argument.|`argument{value}`|
-
+|Arguments|The content consists of multiple arguments in sequence.|`argument¹{value¹}argument²{value²}`|
 
 
 
