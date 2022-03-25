@@ -10,6 +10,8 @@ wd(value)
 
 The value, depending on its nature, can be informed in the standard JavaScript format or in the form of a String with certain characteristics. Whitespace, in the case of Strings, at the beginning and at the end <u>will be ignored</u>.
 
+### Sections
+
 - [Static Attributes](#static-attributes)
 - [Static Methods](#static-methods)
 - [Inherited Attributes](#inherited-attributes)
