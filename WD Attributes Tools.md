@@ -23,8 +23,8 @@ The way to set the attribute depends on the specified tool, and can be in the fo
 
 |Type|Description|Examples|
 |:---|:----------|:------:|
-|Simple|The value is represented by its content as specified.|`data-wd-tool="1"`|
-|Argument|The content is defined by the argument name and its value. The value, if necessary, will be informed between the characters `{}`, which must be inserted right after the name of the argument.|`data-wd-tool="arg{val}"`|
+|Simple|The value is represented by its content as specified.||
+|Argument|The content is defined by the argument name and its value. The value, if necessary, will be informed between the characters `{}`, which must be inserted right after the name of the argument.|`argument{value}`|
 
 
 
