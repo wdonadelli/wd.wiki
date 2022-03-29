@@ -41,7 +41,7 @@ The way to set the attribute depends on the specified tool, and can be in the fo
 
 <!-- miscellaneous type -->
 <tag data-wd-tool="name¹{value¹}name²{value²}&name³{value³}..." ></tag>
-'''
+```
 
 There are two special arguments that generally indicate the target of the action to be performed by the tool defined in the attribute. The arguments are `$` and `$$`, which have the same working mechanism as the static methods of the same name (see [Query Selector](WD-JavaScript-Tools#query-selector)). They are not always necessary:
 
