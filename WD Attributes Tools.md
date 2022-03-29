@@ -21,12 +21,27 @@ To embed tools in the code, the generic `data` attribute is used. The attribute 
 
 The way to set the attribute depends on the specified tool, and can be in the following ways:
 
-|Type|Description|Examples|
-|:---|:----------|:------:|
-|Simple|The value is represented by its content as specified.||
-|Argument|The content consists of the name of the argument followed by its value inserted between the characters `{}`.|`name{value}`|
-|Arguments|The content consists of multiple arguments in sequence.|`arg¹{val¹}arg²{val²}...`|
-|Multiple|The content consists of multiple settings separated by the `&` character.|`arg¹{val¹}&arg²{val²}...`|
+|Type|Description|
+|:---|:----------|
+|literal|The value is represented by its content as specified.|
+|indirect|The content consists of the name of the argument followed by its value inserted between the characters `{}`.|
+|multiple|The content consists of multiple arguments in sequence.|
+|miscellaneous|The content consists of multiple settings separated by the `&` character.|
+
+```html
+<!-- literal type -->
+<tag data-wd-tool="" ></tag>
+<tag data-wd-tool="1" ></tag>
+
+<!-- indirect type -->
+<tag data-wd-tool="name{value}" ></tag>
+
+<!-- multiple type -->
+<tag data-wd-tool="name¹{value¹}name²{value²}..." ></tag>
+
+<!-- miscellaneous type -->
+<tag data-wd-tool="name¹{value¹}name²{value²}&name³{value³}..." ></tag>
+'''
 
 There are two special arguments that generally indicate the target of the action to be performed by the tool defined in the attribute. The arguments are `$` and `$$`, which have the same working mechanism as the static methods of the same name (see [Query Selector](WD-JavaScript-Tools#query-selector)). They are not always necessary:
 
@@ -41,30 +56,32 @@ Each attribute is sensitive to one or more events and can affect the element its
 
 |Event|Description|
 |:----|:----------|
-|Attribute change|Event linked to changing the attribute value using the [data](WD-JS-DOM-Tools#data) method.|
-|Click event|Event linked to the click action on the element.|
-|Input event|Event linked to the action of changing the value of forms.|
-|Loading page|Event linked to page loading.|
-|Loading procedures|Event linked to external data loading procedures.|
-|Screen resizing|Event linked to the resizing of the screen.|
-|Value change|Event linked to change of value in the form element.|
+|boot|Event linked to page loading.|
+|click|Event linked to a click action on the element.|
+|input|Event linked to an action to change the value of form fields or editable fields.|
+|load|Event linked to external data loading procedures (unrelated to boot).|
+|out|Event linked to an output of form fields.|
+|resize|Event linked to the resizing of the screen.|
+|set|Event linked to a change or definition of the "data" attribute using the appropriate library method for this purpose (see [data](WD-JS-DOM-Tools#data))|
 
 ## Tools
 
 Below is the list of available tools and their settings and sensitivities:
 
-|Tool|Description|[Configuration](#configuration)|[Sensitivity](#sensitivity)|
-|:--:|:----------|:-----------------------------:|:-------------------------:|
-|[action](WD-ATTR-Action-Tool)||||
-|[click](WD-ATTR-Click-Tool)||||
-|[config](WD-ATTR-Config-Tool)||||
-|[data](WD-ATTR-Data-Tool)||||
-|[device](WD-ATTR-Device-Tool)||||
-|[edit](WD-ATTR-Edit-Tool)||||
-|[file](WD-ATTR-File-Tool)||||
-|[filter](WD-ATTR-Filter-Tool)||||
-|[load](WD-ATTR-Load-Tool)||||
-|[mask](WD-ATTR-Mask-Tool)||||
+|Tool|[Configuration](#configuration)|[Sensitivity](#sensitivity)|Description|
+|:--:|:-----------------------------:|:-------------------------:|:----------|
+|[chart](WD-ATTR-Chart-Tool)|multiple|load set|Graph plotting from a table or CSV file.|
+|[click](WD-ATTR-Click-Tool)|literal|load set|Triggers a click event.|
+|[css](WD-ATTR-Css-Tool)|miscellaneous|click|Handles the `class` attribute of the HTML element.|
+|[data](WD-ATTR-Data-Tool)|miscellaneous|click|Handles the `data` attribute of the HTML element.|
+|[device](WD-ATTR-Device-Tool)|multiple|load set resize|Handles the "class" attribute of the HTML element according to the screen size.|
+|[edit](WD-ATTR-Edit-Tool)|multiple|click|Handles the textual content of editable fields.|
+|[filter](WD-ATTR-Filter-Tool)|miscellaneous|load set input|Creates a mechanism to filter elements that match the textual content.|
+|[full](WD-ATTR-Load-Tool)|multiple|click|Displays the specified element in full screen.|
+|[load](WD-ATTR-Load-Tool)|multiple|boot load set|Load external documents.|
+|[mask](WD-ATTR-Mask-Tool)|multiple|load set out||
+
+
 |[page](WD-ATTR-Page-Tool)||||
 |[repeat](WD-ATTR-Repeat-Tool)||||
 |[send](WD-ATTR-Send-Tool)||||
