@@ -23,14 +23,19 @@ The way to set the attribute depends on the specified tool, and can be in the fo
 
 |Type|Description|
 |:---|:----------|
-|literal|The value is represented by its content as specified.|
-|indirect|The content consists of the name of the argument followed by its value inserted between the characters `{}`.|
-|multiple|The content consists of multiple arguments in sequence.|
-|miscellaneous|The content consists of multiple settings separated by the `&` character.|
+|none|It has no defined value.|
+|literal|The value is represented by its content literally.|
+|indirect|The value is defined by a structure of type `name{value}`, where _name_ represents an argument and _value_ its value.|
+|multiple|The value is defined by a sequence of indirect structures.|
+|miscellaneous|The value consists of a sequence of settings, indirect or multiple, for the same tool, separated by the character `&`.|
+
+The tool that accepts _miscellaneous_ configuration does not necessarily need to be configured as such, it depends on the need. The same can be said about the _multiple_ type tool.
 
 ```html
-<!-- literal type -->
+<!-- none type -->
 <tag data-wd-tool="" ></tag>
+
+<!-- literal type -->
 <tag data-wd-tool="1" ></tag>
 
 <!-- indirect type -->
@@ -43,12 +48,14 @@ The way to set the attribute depends on the specified tool, and can be in the fo
 <tag data-wd-tool="name¹{value¹}name²{value²}&name³{value³}..." ></tag>
 ```
 
-There are two special arguments that generally indicate the target of the action to be performed by the tool defined in the attribute. The arguments are `$` and `$$`, which have the same working mechanism as the static methods of the same name (see [Query Selector](WD-JavaScript-Tools#query-selector)). They are not always necessary:
+There are two special arguments that generally indicate the target of the action to be performed by the tool defined in the attribute. The arguments are `$` and `$$`, which have the same working mechanism as the static methods of the same name (see [Query Selector](WD-JavaScript-Tools#query-selector)). Some tools support multiple targets (`$$`), others do not, and are not always necessary:
 
 ```html
 <tag data-wd-tool="argument{value}${css selector}"></tag>
 <tag data-wd-tool="argument{value}$${css selectors}"></tag>
 ```
+
+Tools that require a target element to be specified, when not informed, **generally** assign the element where the attribute was informed as a target.
 
 ## Sensitivity
 
@@ -56,13 +63,29 @@ Each attribute is sensitive to one or more events and can affect the element its
 
 |Event|Description|
 |:----|:----------|
-|boot|Event linked to page loading.|
-|click|Event linked to a click action on the element.|
-|input|Event linked to an action to change the value of form fields or editable fields.|
-|load|Event linked to external data loading procedures (unrelated to boot).|
-|out|Event linked to an output of form fields.|
-|resize|Event linked to the resizing of the screen.|
-|set|Event linked to a change or definition of the "data" attribute using the appropriate library method for this purpose (see [data](WD-JS-DOM-Tools#data))|
+|boot|Event linked to page loading (_onload_).|
+|click|Event linked to a click action on the element (_onclick_).|
+|data|Event linked to change in HTML attribute `data-wd-tool` through [method](WD-JS-DOM-Tools#data) or [attribute](WD-ATTR-Data-Tool) _data_.|
+|input|Event linked to an action to change the value of form fields or editable fields (_oninput_).|
+|load|Event linked to external data loading procedures (_XMLHttpRequest_).|
+|focus|Event linked to an output of form fields (_onfocusout_).|
+|size|Event linked to the resizing of the screen (_onresize_).|
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## Tools
 
@@ -70,21 +93,25 @@ Below is the list of available tools and their settings and sensitivities:
 
 |Tool|[Configuration](#configuration)|[Sensitivity](#sensitivity)|Description|
 |:--:|:-----------------------------:|:-------------------------:|:----------|
-|[chart](WD-ATTR-Chart-Tool)|multiple|load set|Graph plotting from a table or CSV file.|
-|[click](WD-ATTR-Click-Tool)|literal|load set|Triggers a click event.|
+|[chart](WD-ATTR-Chart-Tool)|multiple|boot load data|Graph plotting from a table or CSV file.|
+|[click](WD-ATTR-Click-Tool)|none|boot load data|Triggers a click event.|
 |[css](WD-ATTR-Css-Tool)|miscellaneous|click|Handles the `class` attribute of the HTML element.|
 |[data](WD-ATTR-Data-Tool)|miscellaneous|click|Handles the `data` attribute of the HTML element.|
-|[device](WD-ATTR-Device-Tool)|multiple|load set resize|Handles the "class" attribute of the HTML element according to the screen size.|
+|[device](WD-ATTR-Device-Tool)|multiple|boot load data size|Handles the `class` attribute of the HTML element according to the screen size.|
 |[edit](WD-ATTR-Edit-Tool)|multiple|click|Handles the textual content of editable fields.|
-|[filter](WD-ATTR-Filter-Tool)|miscellaneous|load set input|Creates a mechanism to filter elements that match the textual content.|
+|[filter](WD-ATTR-Filter-Tool)|miscellaneous|boot load data input|Creates a mechanism to filter elements that match the textual content.|
 |[full](WD-ATTR-Load-Tool)|multiple|click|Displays the specified element in full screen.|
-|[load](WD-ATTR-Load-Tool)|multiple|boot load set|Load external documents.|
-|[mask](WD-ATTR-Mask-Tool)|multiple|load set out||
-
-
-|[page](WD-ATTR-Page-Tool)||||
-|[repeat](WD-ATTR-Repeat-Tool)||||
-|[send](WD-ATTR-Send-Tool)||||
-|[sort](WD-ATTR-Sort-Tool)||||
-|[sort Column](WD-ATTR-Sort-Column-Tool)||||
-
+|[load](WD-ATTR-Load-Tool)|multiple|boot load data|Load external documents.|
+|[mask](WD-ATTR-Mask-Tool)|multiple|boot load data focus|Defines a mask to apply to the element's content.|
+|[nav](WD-ATTR-Nav-Tool)|miscellaneous|click|Defines navigation and display of elements.|
+|[noBubbles](WD-ATTR-NoBubbles-Tool)|none|click|Secondary tool that prevents click events from spreading to parent elements.|
+|[output](WD-ATTR-Output-Tool)|multiple|boot load data input|Defines, through a function, the value of the element by changing other fields.|
+|[page](WD-ATTR-Page-Tool)|multiple|boot load data|Defines a set of child elements to display.|
+|[repeat](WD-ATTR-Repeat-Tool)|multiple|boot load data|Creates child elements from a template and a CSV or JSON file.|
+|[send](WD-ATTR-Send-Tool)|miscellaneous|click|Sends data through a request and performs a defined action.|
+|[set](WD-ATTR-Set-Tool)|miscellaneous|click|Sets values of specified HTML attributes.|
+|[shared](WD-ATTR-Shared-Tool)|literal|click|Sets link for sharing on other pages.|
+|[slide](WD-ATTR-Slide-Tool)|literal|boot load data|Creates a carousel-like mechanism for HTML elements.|
+|[sort](WD-ATTR-Sort-Tool)|multiple|boot load data|Orders elements by textual content.|
+|[tsort](WD-ATTR-Tsort-Column-Tool)|none|click|Sort columns in a table.|
+|[vform](WD-ATTR-Vform-Column-Tool)|literal|focus|Checks the validity of form fields.|
