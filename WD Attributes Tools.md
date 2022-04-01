@@ -71,22 +71,6 @@ Each attribute is sensitive to one or more events and can affect the element its
 |focus|Event linked to an output of form fields (_onfocusout_).|
 |size|Event linked to the resizing of the screen (_onresize_).|
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ## Tools
 
 Below is the list of available tools and their settings and sensitivities:
@@ -95,12 +79,12 @@ Below is the list of available tools and their settings and sensitivities:
 |:--:|:-----------------------------:|:-------------------------:|:----------|
 |[chart](WD-ATTR-Chart-Tool)|multiple|boot load data|Graph plotting from a table or CSV file.|
 |[click](WD-ATTR-Click-Tool)|none|boot load data|Triggers a click event.|
-|[css](WD-ATTR-Css-Tool)|miscellaneous|click|Handles the `class` attribute of the HTML element.|
+|[css](WD-ATTR-CSS-Tool)|miscellaneous|click|Handles the `class` attribute of the HTML element.|
 |[data](WD-ATTR-Data-Tool)|miscellaneous|click|Handles the `data` attribute of the HTML element.|
 |[device](WD-ATTR-Device-Tool)|multiple|boot load data size|Handles the `class` attribute of the HTML element according to the screen size.|
 |[edit](WD-ATTR-Edit-Tool)|multiple|click|Handles the textual content of editable fields.|
 |[filter](WD-ATTR-Filter-Tool)|miscellaneous|boot load data input|Creates a mechanism to filter elements that match the textual content.|
-|[full](WD-ATTR-Load-Tool)|multiple|click|Displays the specified element in full screen.|
+|[full](WD-ATTR-Full-Tool)|multiple|click|Displays the specified element in full screen.|
 |[load](WD-ATTR-Load-Tool)|multiple|boot load data|Load external documents.|
 |[mask](WD-ATTR-Mask-Tool)|multiple|boot load data focus|Defines a mask to apply to the element's content.|
 |[nav](WD-ATTR-Nav-Tool)|miscellaneous|click|Defines navigation and display of elements.|
