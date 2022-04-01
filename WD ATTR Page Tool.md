@@ -1,28 +1,26 @@
 # WD ATTR Page Tool
 
-
-
-
-## Linked Methods
+The reference for how the attribute works is in the following tools:
 
 - [page](WD-JS-DOM-Tools#page)
 
+The attribute's target is the containing element itself, and the result influences the child elements.
 
-## Target
+The attribute has the following arguments:
 
-Children of the element.
-
-## Attribute
+The attribute has the same arguments as the reference tool, with the same properties.
 
 ```html
-<div data-wd-page="size{value¹}page{value²}">
-	<div>Item 1</div>
-	<div>Item 2</div>
-	<div>Item 3</div>
-	...
-</div>
+<ul data-wd-page="size{3}page{1}">
+	<li>Item 1</li>
+	<li>Item 2</li>
+	<li>Item 3</li>
+	<li>Item 4</li>
+	<li>Item 5</li>
+	<li>Item 6</li>
+	<li>Item 7</li>
+	<li>Item 8</li>
+	<li>Item 9</li>
+	<li>Item 0</li>
+</ul>
 ```
-
-`value¹`: value linked to the `size` argument of the [page](WD-JS-DOM-Tools#page) method.
-
-`value²`: value linked to the `page` argument of the [page](WD-JS-DOM-Tools#page) method.
