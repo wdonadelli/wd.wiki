@@ -1,6 +1,6 @@
-# WD ATTR Sort Tool
+# WD ATTR Sort Column Tool
 
-The purpose of the attribute is splits the children of the element into groups and display only a certain group.
+The purpose of the attribute is to sort table columns (`table` tag).
 
 ## Linked Methods
 
@@ -8,13 +8,11 @@ The purpose of the attribute is splits the children of the element into groups a
 
 ## Sensitivity
 
-- [Attribute change](WD-Attributes-Tools#attribute-change)
-- [Loading page](WD-Attributes-Tools#loading-page)
-- [Loading procedures](WD-Attributes-Tools#loading-procedures)
+- [Click event](WD-Attributes-Tools#click-event)
 
 ## Target
 
-Children of the element.
+Columns contained within the `tbody` tag.
 
 ## Configuration
 
@@ -23,11 +21,28 @@ Children of the element.
 ## Attribute
 
 ```html
-<ul data-wd-sort="value">
-	<li>Item 3</li>
-	<li>Item 1</li>
-	<li>Item 2</li>
-</ul>
+data-wd-sort-col=""
 ```
 
-`value`: value linked to the `order` argument of the [sort](WD-JS-DOM-Tools#sort) method.
+_It requires no value_.
+
+
+## Note
+
+The attribute must be contained in the elements `td` or `th`, children of `tr`, child of `thead`:
+
+```html
+<table>
+	<thead>
+		<tr>
+			<th data-wd-sort-col="">Column 1</th>
+			...
+		</tr>
+	</thead>
+	<tbody>
+	...
+	</tbody>
+</table>
+```
+
+When the element with the attribute is clicked, its column will be sorted in ascending order. If you click again, the sort order will be reversed.
