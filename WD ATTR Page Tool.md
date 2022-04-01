@@ -2,7 +2,7 @@
 
 The reference for how the attribute works is in the following tools:
 
-- [page](WD-JS-DOM-Tools#page)
+- [WD JS DOM Tools::page](WD-JS-DOM-Tools#page)
 
 The attribute's target is the containing element itself, and the result influences the child elements.
 
