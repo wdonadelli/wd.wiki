@@ -1,33 +1,28 @@
-# WD ATTR Sort Tool
+# WD ATTR Tsort Tool
 
-The purpose of the attribute is splits the children of the element into groups and display only a certain group.
+The reference for how the attribute works is in the following tools:
 
-## Linked Methods
+- [WD JS DOM Tools: sort](WD-JS-DOM-Tools#sort)
 
-- [sort](WD-JS-DOM-Tools#sort)
-
-## Sensitivity
-
-- [Attribute change](WD-Attributes-Tools#attribute-change)
-- [Loading page](WD-Attributes-Tools#loading-page)
-- [Loading procedures](WD-Attributes-Tools#loading-procedures)
-
-## Target
-
-Children of the element.
-
-## Configuration
-
-- [Simple Value](WD-Attributes-Tools#simple-value)
-
-## Attribute
+The attribute targets are the cell elements (`tr` or `td`) contained in the row element (`tr`) inserted in the table header (`thead`). The result influences the row elements (`tr`) inserted in the table body (`tbody`).
 
 ```html
-<ul data-wd-sort="value">
-	<li>Item 3</li>
-	<li>Item 1</li>
-	<li>Item 2</li>
-</ul>
+<table>
+	<thead>
+		<tr>
+			<th>#</th>
+			<th data-wd-tsort="" >Col 1</th>
+			<th data-wd-tsort="" >Col 2</th>
+			<th data-wd-tsort="" >Col 3</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr><td>0</td><td>D</td><td>A</td><td>D</td></tr>
+		<tr><td>1</td><td>C</td><td>C</td><td>B</td></tr>
+		<tr><td>2</td><td>B</td><td>B</td><td>A</td></tr>
+		<tr><td>3</td><td>A</td><td>D</td><td>C</td></tr>
+	</tbody>
+</table>
 ```
 
-`value`: value linked to the `order` argument of the [sort](WD-JS-DOM-Tools#sort) method.
+When the element with the attribute is clicked, its column will be sorted in ascending order. If you click again, the sort order will be reversed.

@@ -1,48 +1,42 @@
-# WD ATTR Sort Column Tool
+# WD ATTR Sort Tool
 
-The purpose of the attribute is to sort table columns (`table` tag).
+The reference for how the attribute works is in the following tools:
 
-## Linked Methods
+- [WD JS DOM Tools: sort](WD-JS-DOM-Tools#sort)
 
-- [sort](WD-JS-DOM-Tools#sort)
+The attribute's target is the containing element itself, and the result influences the child elements.
 
-## Sensitivity
-
-- [Click event](WD-Attributes-Tools#click-event)
-
-## Target
-
-Columns contained within the `tbody` tag.
-
-## Configuration
-
-- [Simple Value](WD-Attributes-Tools#simple-value)
-
-## Attribute
+The attribute has the same arguments as the reference tool, with the same properties.
 
 ```html
-data-wd-sort-col=""
+<!-- Ascending order -->
+<ul data-wd-sort="order{1}" >
+	<li>Item 3</li>
+	<li>Item 1</li>
+	<li>Item 5</li>
+	<li>Item 4</li>
+	<li>Item 2</li>
+</ul>
+
+<!-- Descending order -->
+<ul data-wd-sort="order{-1}" >
+	<li>Item 3</li>
+	<li>Item 1</li>
+	<li>Item 5</li>
+	<li>Item 4</li>
+	<li>Item 2</li>
+</ul>
+
+<!-- Sorting the "div" elements with reference to the content of the second "span" element group -->
+<section data-wd-sort="order{1}col{1}" >
+	<div>
+		<span>C</span><span>A</span><span>B</span>
+	</div>
+	<div>
+		<span>B</span><span>C</span><span>A</span>
+	</div>
+	<div>
+		<span>A</span><span>B</span><span>C</span>
+	</div>
+</section>
 ```
-
-_It requires no value_.
-
-
-## Note
-
-The attribute must be contained in the elements `td` or `th`, children of `tr`, child of `thead`:
-
-```html
-<table>
-	<thead>
-		<tr>
-			<th data-wd-sort-col="">Column 1</th>
-			...
-		</tr>
-	</thead>
-	<tbody>
-	...
-	</tbody>
-</table>
-```
-
-When the element with the attribute is clicked, its column will be sorted in ascending order. If you click again, the sort order will be reversed.

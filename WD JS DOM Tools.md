@@ -650,10 +650,10 @@ h.sort(-1); /* Sorting list in descending order */
 		<tr><th>Col 0</th><th>Col 1</th><th>Col 2</th></tr>
 	</thead>
 	<tbody>
-		<tr><td>H</td><td>G</td><td>A</td></tr>
-		<tr><td>S</td><td>C</td><td>L</td></tr>
-		<tr><td>Y</td><td>J</td><td>R</td></tr>
-		<tr><td>L</td><td>K</td><td>E</td></tr>
+		<tr><td>D</td><td>A</td><td>D</td></tr>
+		<tr><td>C</td><td>C</td><td>B</td></tr>
+		<tr><td>B</td><td>B</td><td>A</td></tr>
+		<tr><td>A</td><td>D</td><td>C</td></tr>
 	</tbody>
 </table>
 ```
