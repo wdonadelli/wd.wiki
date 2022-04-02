@@ -38,6 +38,7 @@ The value, depending on its nature, can be informed in the standard JavaScript f
 |Object|Especially of type `{...}` or other non-delimited types constructed this way.|
 |Null|Value of type `null`|
 |AUTO|The object itself.|
+|CSS|CSS Selector (String).|
 
 ## Static Attributes
 
@@ -78,7 +79,7 @@ wd.$(css, root)
 
 |Argument|Type|Mandatory|Description|
 |:------:|:--:|:-------:|:----------|
-|`css`|String|Yes|CSS selector that identifies the HTML element.|
+|`css`|CSS|Yes|CSS selector that identifies the HTML element.|
 |`root`|DOM|No|Reference HTML element to search for child elements (default `document`).|
 
 ```js
@@ -87,7 +88,7 @@ wd.$$(css, root)
 
 |Argument|Type|Mandatory|Description|
 |:------:|:--:|:-------:|:----------|
-|`css`|String|Yes|CSS selector that identifies a set of HTML elements.|
+|`css`|CSS|Yes|CSS selector that identifies a set of HTML elements.|
 |`root`|DOM|No|Reference HTML element to search for child elements (default `document`).|
 
 ```js

@@ -4,7 +4,7 @@ The reference for how the attribute works is in the following tools:
 
 - [WD JS DOM Tools: sort](WD-JS-DOM-Tools#sort)
 
-The attribute targets are the cell elements (`tr` or `td`) contained in the row element (`tr`) inserted in the table header (`thead`). The result influences the row elements (`tr`) inserted in the table body (`tbody`).
+The attribute targets are the cell elements (`th` or `td`) contained in the row element (`tr`) inserted in the table header (`thead`). The result influences the row elements (`tr`) inserted in the table body (`tbody`).
 
 ```html
 <table>

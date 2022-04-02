@@ -8,6 +8,13 @@ The attribute's target is the containing element itself, and the result influenc
 
 The attribute has the same arguments as the reference tool, with the same properties.
 
+For dynamic assignments, see:
+
+- [data](WD-JS-DOM-Tools#data)
+- [data-wd-data](WD-ATTR-Data-Tool)
+- [nav](WD-JS-DOM-Tools#nav)
+- [data-wd-nav](WD-ATTR-Nav-Tool)
+
 ```html
 <ul data-wd-page="size{3}page{1}" >
 	<li>Item 1</li>

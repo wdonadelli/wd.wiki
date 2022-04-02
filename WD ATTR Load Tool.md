@@ -1,37 +1,40 @@
 # WD ATTR Load Tool
 
-The purpose of the attribute is to load an external page.
+The reference for how the attribute works is in the following tools:
 
-## Linked Methods
+- [WD JS DOM Tools: load](WD-JS-DOM-Tools#load)
+- [WD JavaScript Tools: send](WD-JavaScript-Tools#send)
 
-- [send](WD-JS-Shared-Tools#send)
-- [load](WD-JS-DOM-Tools#load)
+The target of the attribute is the containing element itself, and the result influences its content.
 
-## Sensitivity
+The attribute has the following arguments:
 
-- [Attribute change](WD-Attributes-Tools#attribute-change)
-- [Loading page](WD-Attributes-Tools#loading-page)
-- [Loading procedures](WD-Attributes-Tools#loading-procedures)
+|Name|Type|Mandatory|Description|
+|:--:|:--:|:-------:|:----------|
+|path|String|Yes|External file path with HTML content to be loaded into the element.|
+|method|String|No|Request method (POST/GET), see [send](WD-JavaScript-Tools#send).|
+|$ or $$|CSS|No|Necessary if you want to use form field values to make the request.|
 
-## Target
+Using the arguments `$`or `$$` is not very useful during page load, it is more interesting in situations of dynamic attribute definition.
 
-Element content.
+For dynamic assignments, see:
 
-## Configuration
+- [data](WD-JS-DOM-Tools#data)
+- [data-wd-data](WD-ATTR-Data-Tool)
 
-- [Multiple Actions](WD-Attributes-Tools#multiple-actions)
-
-## Attribute
 
 ```html
-<div data-wd-load="action{value}${css}"></div>
+<!-- Loading a simple HTML page -->
+<div data-wd-load="path{myFile.html}" ></div>
+
+<!-- Loading a file in the GET method -->
+<div data-wd-load="path{myFile.php?id=1234}method{get}" ></div>
+
+<!-- Loading a file with form data -->
+<form id="myForm">
+	<input type="text" name="name" value="default" />
+	<input type="number" name="age" value="0" />
+</form>
+
+<div data-wd-load="path{myFile.php}method{post}$${#myForm > input}" ></div>
 ```
-
-`action`: Request method:
-
-- get
-- post
-
-`value`: External page path.
-
-`$`: (Optional) If a CSS selector is informed that indicates form elements, the data contained in the fields will be sent in the request. (see [The Action $](WD-Attributes-Tools#the-action-)).

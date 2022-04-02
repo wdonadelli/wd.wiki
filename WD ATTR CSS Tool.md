@@ -1,46 +1,36 @@
 # WD ATTR CSS Tool
 
-The purpose of the attribute is to define some basic user interface settings.
+The reference for how the attribute works is in the following tools:
 
-## Linked Methods
+- [WD JS DOM Tools: css](WD-JS-DOM-Tools#css)
 
-_No associated method._.
+The tool's target is the elements identified in it and, if not defined, it will be applied to the element that contains it.
 
-## Sensitivity
+The attribute has the following arguments:
 
-- [Value change](WD-Attributes-Tools#value-change)
-
-## Target
-
-The `body` element. The attribute must be inserted from the document's body tag.
-
-## Configuration
-
-- [Multiple Actions](WD-Attributes-Tools#multiple-actions)
-
-## Attribute
+|Name|Type|Mandatory|Description|
+|:--:|:--:|:-------:|:----------|
+|add|String|No|See [css](WD-JS-DOM-Tools#css).|
+|tgl|String|No|See [css](WD-JS-DOM-Tools#css).|
+|del|String|No|See [css](WD-JS-DOM-Tools#css).|
+|rpl|String|No|See [css](WD-JS-DOM-Tools#css).|
+|$ or $$|CSS|No|Defines the tool's targets.|
 
 ```html
-<body data-wd-config="loading{value¹}bgcolor{value²}color{value³}fileSize{value⁴}fileTotal{value⁵}fileChar{value⁶}fileLen{value⁷}fileType{value⁸}" >
-	...
+<!-- Adding class values to div elements -->
+<button type="button" data-wd-css="add{css1 css2}$${div}" >Set DIV</button>
+
+<!-- Removing class values from a specific element -->
+<button type="button" data-wd-css="del{css2}${#myElement}" >Unset myElement</button>
+
+<!-- Toggling class values of the element itself -->
+<button type="button" data-wd-css="tgl{css1}" >Toggle Me</button>
+
+<!-- multiple configuration -->
+<button type="button" data-wd-css="add{css1 css2}del{css3}$${div}" >Set DIV</button>
+
+<!-- miscellaneous configuration -->
+<button type="button"
+	data-wd-css="add{css1 css2}del{css3}$${div}&tgl{css3}$${section}"
+>Set DIV and SECTION</button>
 ```
-
-`modalMsg`: Defines the phrase during the web request.
-
-`modalFg`: Defines the font color during the web request.
-
-`modalBg`: Defines the color of the window during the web request.
-
-`fileTitle`: Sets the title of the message box (see [WD ATTR File Tool](WD-ATTR-File-Tool)).
-
-`fileSize`: Defines the restriction phrase for the individual file size (see [WD ATTR File Tool](WD-ATTR-File-Tool)).
-
-`fileTotal`: Defines the total file size restriction phrase (see [WD ATTR File Tool](WD-ATTR-File-Tool)).
-
-`fileChar`: Defines the restriction phrase of the characters not allowed in the file name (see [WD ATTR File Tool](WD-ATTR-File-Tool)).
-
-`fileLen`: Defines the restriction phrase for the total number of files (see [WD ATTR File Tool](WD-ATTR-File-Tool)).
-
-`fileType`: Defines the restriction phrase for the file type (see [WD ATTR File Tool](WD-ATTR-File-Tool)).
-
-**Note**: All settings are optional.

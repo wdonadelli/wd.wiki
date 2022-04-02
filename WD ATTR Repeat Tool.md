@@ -1,64 +1,72 @@
 # WD ATTR Repeat Tool
 
-It is a method that clones the children of an HTML element from a JSON or CSV file.
+The reference for how the attribute works is in the following tools:
 
-To use the CSV file, the columns must be separated by the character `\t` and the lines by the character `\n`.
+- [WD JS DOM Tools: repeat](WD-JS-DOM-Tools#repeat)
+- [WD JavaScript Tools: send](WD-JavaScript-Tools#send)
+- [WD JS Text Tools: csv](WD-JS-Text-Tools#attributes)
+- [WD JS Text Tools: json](WD-JS-Text-Tools#attributes)
 
-## Linked Methods
+The target of the attribute is the containing element itself, and the result influences its content.
 
-- [send](WD-JS-Shared-Tools#send)
-- [repeat](WD-JS-DOM-Tools#repeat)
-- [json](WD-JS-Text-Tools#json)
-- [csv](WD-JS-Text-Tools#csv)
+The attribute has the following arguments:
 
-## Sensitivity
+|Name|Type|Mandatory|Description|
+|:--:|:--:|:-------:|:----------|
+|path|String|Yes|Path of the JSON or CSV file to use, in that order of prevalence, to clone child elements.|
+|method|String|No|Request method (POST/GET), see [send](WD-JavaScript-Tools#send).|
+|$ or $$|CSS|No|Necessary if you want to use form field values to make the request.|
 
-- [Attribute change](WD-Attributes-Tools#attribute-change)
-- [Loading page](WD-Attributes-Tools#loading-page)
-- [Loading procedures](WD-Attributes-Tools#loading-procedures)
+Using the arguments `$`or `$$` is not very useful during page load, it is more interesting in situations of dynamic attribute definition.
 
-## Target
+For dynamic assignments, see:
 
-Children of the element.
+- [data](WD-JS-DOM-Tools#data)
+- [data-wd-data](WD-ATTR-Data-Tool)
 
-## Configuration
-
-- [Multiple Actions](WD-Attributes-Tools#multiple-actions)
-
-## Attribute
-
-```html
-<ul data-wd-load="action{value}${css}">
-	<li>{{name}}, {{age}}</li>
-</ul>
-```
-
-`action`: Request method:
-
-- get
-- post
-
-`value`: JSON or CSV file path.
-
-`$`: (Optional) If a CSS selector is informed that indicates form elements, the data contained in the fields will be sent in the request. (see [The Action $](WD-Attributes-Tools#the-action-)).
-
-### Example JSON file
+#### Example JSON File
 
 ```json
 [
-	{"name": "Name 1", "age": 12},
-	{"name": "Name 2", "age": 21},
-	{"name": "Name 3", "age": 34},
-	{"name": "Name 4", "age": 43}
+	{"name": "Name1", "age": 10},
+	{"name": "Name2", "age": 20},
+	{"name": "Name3", "age": 30}
 ]
 ```
 
-### Example CSV file
+#### Example CSV File
 
 ```csv
 name	age
-Name 1	12
-Name 2	21
-Name 3	34
-Name 4	43
+Name1	10
+Name2	20
+Name3	30
+```
+
+##### HTML File
+
+```html
+<!-- Cloning with JSON file -->
+<ul data-wd-repeat="path{myFile.json}" >
+	<li>{{name}}, {{age}} years old.</li>
+</ul>
+
+<!-- Cloning with CSV file -->
+<ul data-wd-repeat="path{myFile.csv}" >
+	<li>{{name}}, {{age}} years old.</li>
+</ul>
+
+<!-- Loading data with sending information (must return a CSV or JSON structure) -->
+<ul data-wd-repeat="path{myFile.php?id=1234}method{get}" >
+	<li>{{name}}, {{age}} years old.</li>
+</ul>
+
+<!-- Loading data with form data (must return a CSV or JSON structure) -->
+<form id="myForm">
+	<input type="number" name="id" value="124" />
+</form>
+
+<ul data-wd-repeat="path{myFile.php}method{post}$${#myForm > input}" >
+	<li>{{name}}, {{age}} years old.</li>
+</ul>
 ```

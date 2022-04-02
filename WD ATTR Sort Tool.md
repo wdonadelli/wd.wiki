@@ -8,6 +8,12 @@ The attribute's target is the containing element itself, and the result influenc
 
 The attribute has the same arguments as the reference tool, with the same properties.
 
+For dynamic assignments, see:
+
+- [data](WD-JS-DOM-Tools#data)
+- [data-wd-data](WD-ATTR-Data-Tool)
+
+
 ```html
 <!-- Ascending order -->
 <ul data-wd-sort="order{1}" >

@@ -1,33 +1,37 @@
 # WD ATTR Slide Tool
 
-The purpose of the attribute is to toggle the display of child elements within the defined time interval, such as an automatic slide transition.
+The reference for how the attribute works is in the following tools:
 
-## Linked Methods
+- [WD JS DOM Tools: nav](WD-JS-DOM-Tools#nav)
 
-- [action](WD-JS-DOM-Tools#action)
+The attribute's target is the containing element itself, and the result influences the child elements.
 
-## Sensitivity
+The attribute value represents the time interval, in milliseconds, of transition between child elements.
 
-- [Attribute change](WD-Attributes-Tools#attribute-change)
-- [Loading page](WD-Attributes-Tools#loading-page)
-- [Loading procedures](WD-Attributes-Tools#loading-procedures)
+The non-mandatory value must be a non-zero integer (default value is 1000). If the number is positive, the transition advances, otherwise, it recedes.
 
-## Target
+For dynamic assignments, see:
 
-Children of the element.
+- [data](WD-JS-DOM-Tools#data)
+- [data-wd-data](WD-ATTR-Data-Tool)
+- [nav](WD-JS-DOM-Tools#nav)
+- [data-wd-nav](WD-ATTR-Nav-Tool)
 
-## Configuration
-
-- [Simple Value](WD-Attributes-Tools#simple-value)
-
-## Attribute
 
 ```html
-<div data-wd-slide="time">
+<!-- Transition rewinding every 1.5s -->
+<div data-wd-slide="-1500">
 	<div>Slide 1</div>
 	<div>Slide 2</div>
 	<div>Slide 3</div>
 </div>
-```
 
-`time`: Time interval of transitions between child elements. The value must be an integer greater than zero, the default value is 1000 milliseconds.
+<!-- Transition advancing every 4.5s -->
+<div data-wd-slide="4500">
+	<div>Slide 1</div>
+	<div>Slide 2</div>
+	<div>Slide 3</div>
+	<div>Slide 4</div>
+	<div>Slide 5</div>
+</div>
+```
