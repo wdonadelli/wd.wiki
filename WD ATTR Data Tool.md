@@ -1,31 +1,37 @@
 # WD ATTR Data Tool
 
-The purpose of the attribute is to define the value of the `data-` attribute of a given group of elements.
+The reference for how the attribute works is in the following tools:
 
-## Linked Methods
+- [WD JS DOM Tools: data](WD-JS-DOM-Tools#data)
 
-- [data](WD-JS-DOM-Tools#data)
+The tool's target is the elements identified in it and, if not defined, it will be applied to the element that contains it.
 
-## Sensitivity
+The attribute arguments, in addition to the `$$` or `$` CSS selectors that define the target element, represent the key of the `dataset` attribute to be defined.
 
-- [Click event](WD-Attributes-Tools#click-event)
-
-## Target
-
-Elements defined in the attribute.
-
-## Configuration
-
-- [Multiple Configurations](WD-Attributes-Tools#multiple-configurations)
-
-## Attribute
+For example, to define the attribute `data-wd-slide` with the value equal to `1000`, proceed as follows:
 
 ```html
-<button type="button" data-wd-data="action¹{value¹}action²{value²}${css¹}&..." >Action</button>
+<tag data-wd-data="wdSlide{1000}"></tag>
+<!-- or -->
+<tag data-wd-data="wd-slide{1000}"></tag>
 ```
 
-`action`: Key name of the object defined as an argument of the [data](WD-JS-DOM-Tools#data) method.
+This attribute has **important** use in the dynamic definition of other tools in the library.
 
-`value`: The respective key value of the object defined as the argument of the [data](WD-JS-DOM-Tools#data) method.
+For example, to create a dynamic list orderer using buttons, proceed as follows:
 
-`$`: CSS selector that defines the group of elements to be applied to the specified behavior. If undefined, it will be applied to the element itself (see [The Action $](WD-Attributes-Tools#the-action-)).
+```html
+<ul id="list" >
+	<li>Item 3</li>
+	<li>Item 1</li>
+	<li>Item 5</li>
+	<li>Item 4</li>
+	<li>Item 2</li>
+</ul>
+
+<!-- Sort ascending (data-wd-sort="order{1}"): -->
+<button type="button" data-wd-data="wdSort{order{1}}${#list}">Ascending</button>
+
+<!-- Sort descending (data-wd-sort="order{-1}"): -->
+<button type="button" data-wd-data="wdSort{order{-1}}${#list}">Descending</button>
+```

@@ -14,8 +14,8 @@ The value, depending on its nature, can be informed in the standard JavaScript f
 
 - [Static Attributes](#static-attributes)
 - [Static Methods](#static-methods)
-- [Inherited Attributes](#inherited-attributes)
-- [Inherited Methods](#inherited-methods)
+- [Inherited Attributes](#shared-attributes)
+- [Inherited Methods](#shared-methods)
 - [Specific Objects](#specific-objects)
 
 ### Definitions
@@ -44,10 +44,10 @@ The value, depending on its nature, can be informed in the standard JavaScript f
 
 |Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:---------|
-|`version`|String|Getter|Returns the library version identifier.|
 |`lang`|String|Getter|Returns the language defined on the page or by the browser ([ISO 3166](https://www.iso.org/iso-3166-country-codes.html) [ISO 639](https://www.iso.org/iso-639-language-codes.html)).|
-|`today`|Object|Getter|Returns an object of type [date](WD-JS-Date-Tools) whose value is the current date.|
 |`now`|Object|Getter|Returns an object of type [time](WD-JS-Time-Tools) whose value is the current time.|
+|`today`|Object|Getter|Returns an object of type [date](WD-JS-Date-Tools) whose value is the current date.|
+|`version`|String|Getter|Returns the library version identifier.|
 
 ```js
 wd.lang;  /* returns, for example, pt-BR, en-US... */
@@ -112,37 +112,37 @@ Below is a table informing the existing types:
 
 |Description|Type|Example|
 |:----------|:--:|:-----:|
-|JS null value|null||
 |Empty string|null|`""`|
-|String with blank characters|null|`"   "`|
-|JS undefined value|undefined||
-|JS boolean value|boolean||
-|JS Boolean object|boolean||
-|JS instance of HTMLElement object|dom||
-|JS instance of SVGElement object|dom||
-|JS instance of NodeList object|dom||
-|JS instance of HTMLCollection object|dom||
-|JS instance of HTMLAllCollection object|dom||
-|JS instance of HTMLOptionsCollection object|dom||
-|JS instance of HTMLFormControlsCollection object|dom||
-|JS functions|function||
-|JS Function object|function||
-|JS RegExp object|regexp||
 |JS Array object|array||
-|JS Object object|object||
+|JS Boolean object|boolean||
+|JS boolean value|boolean||
 |JS Date object|date||
+|JS Function object|function||
+|JS functions|function||
+|JS instance of HTMLAllCollection object|dom||
+|JS instance of HTMLCollection object|dom||
+|JS instance of HTMLElement object|dom||
+|JS instance of HTMLFormControlsCollection object|dom||
+|JS instance of HTMLOptionsCollection object|dom||
+|JS instance of NodeList object|dom||
+|JS instance of SVGElement object|dom||
+|JS null value|null||
+|JS Number object, except NaN;|number||
+|JS number value, except NaN|number||
+|JS Object object|object||
+|JS RegExp object|regexp||
+|JS String object that doesn't fit into other types.|text||
+|JS string value that doesn't fit into other types.|text||
+|JS undefined value|undefined||
 |String in date format: DD/MM/YYYY|date|`"15/04/2010"`|
 |String in date format: MM.DD.YYYY|date|`"04.15.2010"`|
 |String in date format: YYYY-MM-DD|date|`"2010-04-15"`|
-|String in time format: H:MM AMPM|time|`"9:45pm"`, `"09:45 AM"`|
-|String in time format: HH:MM:SS|time|`"9:45"`, `"09:45"`, `"24:45:00"`, `"00:45"`|
-|JS number value, except NaN|number||
-|JS Number object, except NaN;|number||
-|String in number format, except NaN and Infinity|number|`"1"`, `"-3e10"`, `".45"`|
 |String in factorial format|number|`"1!"`, `"3!"`|
+|String in number format, except NaN and Infinity|number|`"1"`, `"-3e10"`, `".45"`|
 |String in percentage format|number|`"-4.56%"`, `"3.4e-2%"`|
-|JS string value that doesn't fit into other types.|text||
-|JS String object that doesn't fit into other types.|text||
+|String in time format: HH:MM:SS|time|`"9:45"`, `"09:45"`, `"24:45:00"`, `"00:45"`|
+|String in time format: H:MM AMPM|time|`"9:45pm"`, `"09:45 AM"`|
+|String with blank characters|null|`"   "`|
 |Types not previously specified|unknown||
 
 ```js
