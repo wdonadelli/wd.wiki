@@ -17,7 +17,7 @@ The call function must be within the scope of `window` to be located.
 function myJoin() {
 	let first = document.getElementById("first").value;
 	let last  = document.getElementById("last").value;
-	return last.toUpperCase()+", "+first;
+	return last.toUpperCase()+", "+first.toLowerCase();
 }
 </script>
 
