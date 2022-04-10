@@ -16,6 +16,8 @@ For example, to define the attribute `data-wd-slide` with the value equal to `10
 <tag data-wd-data="wd-slide{1000}"></tag>
 ```
 
+To remove the attribute, just set the value to _null_ (`data-wd-data="wdSlide{null}"`).
+
 This attribute has **important** use in the dynamic definition of other tools in the library.
 
 For example, to create a dynamic list orderer using buttons, proceed as follows:

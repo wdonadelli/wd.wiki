@@ -16,6 +16,9 @@ The attribute has the following arguments:
 |rpl|String|No|See [css](WD-JS-DOM-Tools#css).|
 |$ or $$|CSS|No|Defines the tool's targets.|
 
+To clear the content of the class attribute, just do not inform the definition arguments (`add` `tgl` `del` `rpl`).
+
+
 ```html
 <!-- Adding class values to div elements -->
 <button type="button" data-wd-css="add{css1 css2}$${div}" >Set DIV</button>

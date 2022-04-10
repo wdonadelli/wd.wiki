@@ -40,7 +40,7 @@ In the example above, the `class` attribute will have the following values depen
 
 |Screen|Size (px)|class|
 |:----:|:-------:|:---:|
-|Desktop|`>= 768`|style0 style1 **style5**|
+|desktop|`>= 768`|style0 style1 **style5**|
 |tablet|`>= 600 && < 768`|_style2_ style4 **style5**|
 |phone|`< 600`|_style2_ style3 **style5**|
 

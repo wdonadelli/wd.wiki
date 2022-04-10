@@ -1,40 +1,55 @@
 # WD ATTR Mask Tool
 
-The purpose of the tribute is to apply a mask to the textual content of the element if its value matches the defined regular expression.
+The reference for how the attribute works is in the following tools:
 
-## Linked Methods
+- [WD JS Text Tools: mask](WD-JS-Text-Tools#mask)
 
-- [mask](WD-JS-RegExp-Tools#mask)
+The target of the attribute is the element that contains it and the result influences its textual content.
 
-## Sensitivity
+The attribute has the following arguments:
 
-- [Attribute change](WD-Attributes-Tools#attribute-change)
-- [Input event](WD-Attributes-Tools#input-event)
-- [Loading page](WD-Attributes-Tools#loading-page)
-- [Loading procedures](WD-Attributes-Tools#loading-procedures)
-- [Typing action](WD-Attributes-Tools#typing-action)
+|Name|Type|Mandatory|Description|
+|:--:|:--:|:-------:|:----------|
+|model|String|Yes|Special characters that define the mask to be verified.|
+|call|String|No|See [callback](WD-JS-Text-Tools#mask) argument.|
+|msg|String|No|Message to be displayed if the mask fails.|
 
-## Target
+The check function, whose name will be given in the `call` argument, must be within the scope of `window` to be located.
 
-Textual content of the element.
+The error message (`msg` argument) will only occur in form fields.
 
-## Configuration
+The tool has some special values (shortcuts) that define and check certain conditions. In addition to the textual format, the shortcut will also check its value, if applicable. The following values are possible (inform in the `model` argument):
 
-- [Simple Value](WD-Attributes-Tools#simple-value)
-
-## Attribute
+|Shortcut|Mask|Check|
+|:------:|:--:|:----|
+|`%DMY`|`##/##/####`|Date in the specified format.|
+|`%MDY`|`##.##.####`|Date in the specified format.|
+|`%YMD`|`####-##-##`|Date in the specified format.|
+|`%H`|`#:##?##:##?#:##:##?##:##:##`|Time in specified formats.|
 
 ```html
-<input type="text" data-wd-mask="value" />
+<!-- Time shortcut -->
+<input type="text" data-wd-mask="model{%H}" placeholder="Time" />
+
+<!-- Date shortcut -->
+<input type="text" data-wd-mask="model{%DMY}" placeholder="Date" />
+
+<!-- Some 3-digit group code -->
+<input type="text" data-wd-mask="model{###.###.###}" placeholder="Code" />
+
+<!-- Adding error message -->
+<input type="text" data-wd-mask="model{###.###.###}msg{Incorrect code!}" placeholder="Code*" />
+
+<!-- With a check function -->
+<script>
+function myCheck(x) {
+	/*-- Checking numbers in sequence --*/
+	let check = /(00|11|22|33|44|55|66|77|88|99)/;
+	return !check.test(x);
+}
+</script>
+
+<input type="text" placeholder="Code**"
+	data-wd-mask="model{###.###.###}msg{Incorrect code! Do not repeat numbers.}call{myCheck}"
+/>
 ```
-
-`value`: Regular expression that defines the mask format or the following shortcuts:
-
-- `YYYYMMDD`: Date in "9999-12-31" format.
-- `MMDDYYYY`: Date in "12/31/9999" format.
-- `DDMMYYYY`: Date in "31.12.9999" format.
-- `HHMMSS`: Time in "24:59:59" format.
-- `HHMM`: Time in "24h59" format.
-- `AMPM`: Time in "12:59am"/"12:59pm" format.
-
-**Note**: It is just a mask, the attribute will not check the value. In form elements (_input, textarea, select, button_), masks can only be applied to text input elements (_textarea, text, email, search, tel, url_) and buttons, except the "submit" type.

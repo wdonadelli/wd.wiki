@@ -71,6 +71,8 @@ Each attribute is sensitive to one or more events and can affect the element its
 |focus|Event linked to an output of form fields (_onfocusout_).|
 |size|Event linked to the resizing of the screen (_onresize_).|
 
+Typing events have a delay to trigger.
+
 ## Tools
 
 Below is the list of available tools and their settings and sensitivities:
