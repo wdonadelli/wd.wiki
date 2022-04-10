@@ -10,7 +10,7 @@ The attribute has the following arguments:
 
 |Name|Type|Mandatory|Description|
 |:--:|:--:|:-------:|:----------|
-|exit|None|No|See [css](WD-JS-DOM-Tools#css).|
+|exit|None|No|If set, its value will be `true` (see [exit](WD-JS-DOM-Tools#full)).|
 |$|CSS|No|Defines the tool's target.|
 
 ```html
