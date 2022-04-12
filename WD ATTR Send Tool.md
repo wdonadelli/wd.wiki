@@ -56,7 +56,7 @@ function myCheck(x) {
 <button type="button"
 	data-wd-send="path{myFile.php}$${#myForm2 > input}call{myCheck}"
 >Submit</button>
-
+```
 
 
 
