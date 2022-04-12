@@ -4,7 +4,7 @@ The reference for how the attribute works is in the following tools:
 
 - [WD JS DOM Tools: css](WD-JS-DOM-Tools#css)
 
-The tool's target is the elements identified in it and, if not defined, it will be applied to the element that contains it.
+The tool's targets is the elements identified in it and, if not defined, it will be applied to the element that contains it.
 
 The attribute has the following arguments:
 
