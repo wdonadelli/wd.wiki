@@ -3,7 +3,7 @@
 The reference for how the attribute works is in the following tools:
 
 - [WD JS Tools: send](WD-JavaScript-Tools#send)
-- [WD JS Tools: vform](WD-JS-DOM-Tools#vform)
+- [WD JS DOM Tools: vform](WD-JS-DOM-Tools#vform)
 
 The tool's target is the element that contains it. The tool makes web requests and can send form data. The elements specified in the tool, if any, must be form fields whose values are intended to be sent in the request.
 

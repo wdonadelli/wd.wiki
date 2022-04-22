@@ -2,7 +2,8 @@
 
 This library module consists of a set of JavaScript tools implemented through methods and attributes that, depending on the nature of the element, return a given object with specific attributes and methods.
 
-The toolset is called by the `wd` function, a constant. This function takes an argument that will define the object to be returned and the respective binding tools. Its syntax is as follows:
+The toolset is called by the `wd` function, a constant. This function receives an argument that will define the type of object to be returned and its respective tools linked to it. Its syntax is as follows:
+
 
 ```js
 wd(value)
@@ -12,33 +13,39 @@ The value, depending on its nature, can be informed in the standard JavaScript f
 
 ### Sections
 
-- [Static Attributes](#static-attributes)
-- [Static Methods](#static-methods)
-- [Inherited Attributes](#shared-attributes)
-- [Inherited Methods](#shared-methods)
-- [Specific Objects](#specific-objects)
+- [Definitions](#static-attributes): _Definitions used by the library._
+- [Static Attributes](#static-attributes): _Static attributes of the "wd" function._
+- [Static Methods](#static-methods): _Static methods of the "wd" function._
+- [Shared Attributes](#shared-attributes): _Attributes shared by all value types._
+- [Shared Methods](#shared-methods): _Methods shared by all value types._
+- [Specific Objects](#specific-objects): _Objects that handle specific values._
 
 ### Definitions
+
+The definitions below will be used to specify the type of argument accepted by the tools or the type of the value returned by them:
 
 |Value|Description|
 |:---:|:----------|
 |Any|Any value.|
 |Array|Simple list.|
-|Matrix|List of lists (multidimensional array).|
-|Number|Any numeric value (Except `NaN`).|
-|Integer|Integer.|
-|+Integer|Positive integer.|
-|-Integer|Negative integer.|
-|Float|Floating number.|
-|+Float|Positive floating number.|
-|-Float|Negative floating number.|
-|Finite|Finite number.|
-|+Finite|Positive finite number.|
-|-Finite|Negative finite number.|
-|Object|Especially of type `{...}` or other non-delimited types constructed this way.|
-|Null|Value of type `null`|
 |AUTO|The object itself.|
+|Boolean|Boolean values (`true`/`false`).|
 |CSS|CSS Selector (String).|
+|Finite|Finite number.|
+|-Finite|Negative finite number.|
+|+Finite|Positive finite number.|
+|Float|Floating number.|
+|-Float|Negative floating number.|
+|+Float|Positive floating number.|
+|Integer|Integer.|
+|-Integer|Negative integer.|
+|+Integer|Positive integer.|
+|Matrix|List of lists (multidimensional array).|
+|None|Nonexistent.|
+|Null|Value of type `null`|
+|Number|Any numeric value (Except `NaN`).|
+|Object|Especially of type `{...}` or other non-delimited types constructed this way.|
+|String|Character set.|
 
 ## Static Attributes
 
@@ -72,6 +79,8 @@ wd(current.toTimeString().split(" ")[0]));
 |[$$](#query-selector)|Object|Function|Returns an object of type [DOM](WD-JS-DOM-Tools) referencing a set of HTML elements identified by a CSS selector.|
 
 ### Query Selector
+
+The `$`and `$$` methods are shortcuts for specifying HTML elements via CSS selectors similar to the standart `querySelector` and `querySelectorAll` methods.
 
 ```js
 wd.$(css, root)
@@ -110,40 +119,33 @@ wd(document.querySelectorAll("div"));
 
 Below is a table informing the existing types:
 
-|Description|Type|Example|
-|:----------|:--:|:-----:|
-|Empty string|null|`""`|
-|JS Array object|array||
-|JS Boolean object|boolean||
-|JS boolean value|boolean||
-|JS Date object|date||
-|JS Function object|function||
-|JS functions|function||
-|JS instance of HTMLAllCollection object|dom||
-|JS instance of HTMLCollection object|dom||
-|JS instance of HTMLElement object|dom||
-|JS instance of HTMLFormControlsCollection object|dom||
-|JS instance of HTMLOptionsCollection object|dom||
-|JS instance of NodeList object|dom||
-|JS instance of SVGElement object|dom||
-|JS null value|null||
-|JS Number object, except NaN;|number||
-|JS number value, except NaN|number||
-|JS Object object|object||
-|JS RegExp object|regexp||
-|JS String object that doesn't fit into other types.|text||
-|JS string value that doesn't fit into other types.|text||
-|JS undefined value|undefined||
-|String in date format: DD/MM/YYYY|date|`"15/04/2010"`|
-|String in date format: MM.DD.YYYY|date|`"04.15.2010"`|
-|String in date format: YYYY-MM-DD|date|`"2010-04-15"`|
-|String in factorial format|number|`"1!"`, `"3!"`|
-|String in number format, except NaN and Infinity|number|`"1"`, `"-3e10"`, `".45"`|
-|String in percentage format|number|`"-4.56%"`, `"3.4e-2%"`|
-|String in time format: HH:MM:SS|time|`"9:45"`, `"09:45"`, `"24:45:00"`, `"00:45"`|
-|String in time format: H:MM AMPM|time|`"9:45pm"`, `"09:45 AM"`|
-|String with blank characters|null|`"   "`|
-|Types not previously specified|unknown||
+|Description|Type|
+|:----------|:--:|
+|Array object|array|
+|Boolean object or value|boolean|
+|Date object|date|
+|Empty String or with non-printable characters|null|
+|Function object or value|function|
+|HTMLAllCollection object instance|dom|
+|HTMLCollection object instance|dom|
+|HTMLElement object instance|dom|
+|HTMLFormControlsCollection object instance|dom|
+|HTMLOptionsCollection object instance|dom|
+|NodeList object instance|dom|
+|Null value|null|
+|Number object or value, except `NaN`|number|
+|Object object|object|
+|RegExp object|regexp|
+|String in [date format](WD-JS-Date-Tools): _DD/MM/YYYY, MM.DD.YYYY, YYYY-MM-DD_|date|
+|String in [factorial format](WD-JS-Number-Tools)|number|
+|String in number format, except `NaN` and `Infinity`|number|
+|String in [percentage format](WD-JS-Number-Tools)|number|
+|String in [time format](WD-JS-Time-Tools): _HH:MM:SS, H:MM AMPM_|time|
+|String object or value that doesn't fit into other types|text|
+|SVGElement object instance|dom|
+|Types not previously specified|unknown|
+|Undefined value|undefined|
+
 
 ```js
 let a = wd("15/04/2010");
@@ -197,6 +199,8 @@ wd(value).send(action, callback, method, async)
 |`method`|String|No|Defines the type of request to be made (default: `"POST"`).|
 |`async`|Boolean|No|Defines whether the request will be asynchronous (default: `true`).|
 
+#### Callback Function
+
 The `callback` function accepts an argument that will receive the status of the request, an object with the following characteristics:
 
 |Name|Returns|Type|Description|
@@ -239,15 +243,17 @@ function printf(x) {
 wd(value).send("MyFile.txt", printf, "GET");
 ```
 
-If the form is not validated (See [vform](WD-JS-DOM-Tools#vform) attribute) or if a mistake is identified **prior** to sending the data, the method will return `false`, otherwise, `true`.
+If the form is not validated (See [vform](WD-JS-DOM-Tools#vform) and [mask](WD-JS-Text-Tools#mask)) or if a mistake is identified **prior** to sending the data, the method will return `false`, otherwise, `true`.
 
 #### Data Package
 
-The data packet to be sent in the request depends on the type of information registered.
+The data packet to be sent in the request depends on the type of value informed.
 
-The packet will be sent in the format `{value: data}`. The default behavior is to send the content returned by the [toString](#tostring) method.
+The default behavior is to send the result of the [toString](#tostring) method as the data packet whose identifier will be the name "value".
 
-If the send method is `POST`, the data will be stored in a `FormData` object. If the browser does not support the aforementioned object or the method is different, the information will be sent in the form of textual serialization. See the [form](WD-JS-DOM-Tools#form) method.
+If the method is of type `GET`, the data packet will be sent along with the file name followed by the value "_?value=data_", where _data_ is the data packet ([toString](#tostring)).
+
+If the send method is `POST`, the data will be stored in a `FormData` object. If the browser does not support the quoted object, the data packet will be sent as in the GET method (see [form](WD-JS-DOM-Tools#form)).
 
 ```js
 let a = wd(data);
@@ -264,7 +270,7 @@ a.send("file?value="+a.toString(), null, "GET");
 
 If the data type is `number`, the [valueOf](#valueof) method will be used instead of [toString](#tostring).
 
-If the data type is `dom`, the information sent will be that available in HTML form elements that that contain the `name` and `value` attributes defined. Form elements are considered to be those with the `textarea`, `select` and `input` tags, except for the button type.
+If the data type is `dom`, the information sent will be that available in HTML form elements that contain the `name` and `value` attributes defined.
 
 ```html
 <form>
@@ -287,17 +293,46 @@ a.send("file", null, "GET");
 a.send("file?input1=value1&input2=value2", null, "GET");
 ```
 
-The behavior of `select` and `file` (`input`) forms is different than when submitting a standard HTML form:
+#### Form Fields
 
-- When empty, no information is captured;
-- If only one option is selected or if there is only one file informed, as the case may be, the information identifier will be the content of the HTML attribute `name`.
-- If there are several options selected or if there is more than one file informed, as the case may be, the first data will have the value of the attribute `name` as an identifier, the others will be identified by the value of the attribute `name` followed by an index that represents your sequentially (`name_#`), as shown below:
+The form elements that are able to be sent as data packets in requests are:
 
-|Name|Value|Identifier|
-|:--:|:--:|:----------|
-|fName|ItemA|`{fName: ItemA}`|
-|fName|ItemB|`{fName_1: ItemB}`|
-|fName|ItemC|`{fName_2: ItemC}`|
+|Tag|Type|Format|Sent blank|
+|:-:|:--:|:----:|:--------:|
+|input|checkbox||No|
+|input|color||Yes|
+|input|datetime-local|_YYYY-MM-DD_**T**_HH:MM:SS_|Yes|
+|input|datetime|_YYYY-MM-DD_**T**_HH:MM:SS_|Yes|
+|input|date|_YYYY-MM-DD_|Yes|
+|input|email||Yes|
+|input|file||No|
+|input|hidden||Yes|
+|input|month|_YYYY-MM_|Yes|
+|input|number||Yes|
+|input|password||Yes|
+|input|radio||No|
+|input|range||Yes|
+|input|search||Yes|
+|input|tel||Yes|
+|input|text||Yes|
+|input|time|_HH:MM:SS_|Yes|
+|input|url||Yes|
+|input|week|_YYYY_**-W**_WW_|Yes|
+|select|||No|
+|textarea|||Yes|
+
+_WW_ represents the week number from _01_ to _53_ (See [JS Time Tools](WD-JS-Time-Tools), [JS Date Tools](WD-JS-Date-Tools)) and [https://w3c.github.io/html-reference/datatypes.html](https://w3c.github.io/html-reference/datatypes.html) (_Accessed on 2022-04-20_).
+
+The behavior of the `select` and `file` (`input`) forms is different from the standard submission.
+
+Considering that such forms allow the submission of multiple options or files, as the case may be, the identifier of the data package (attribute _name_ or _id_ of the form, see below) will be in the amount of information collected plus an index that represents its sequence in the format `name_#`, where _#_ is the index starting at zero. This criterion is adopted even if only one information is collected.
+
+#### The Data Packet Identifier
+
+During the request, the information contained in a form is sent through an identifier. By default, the identifier is defined by the `name` attribute.
+
+The _send_ method also uses this identifier to send data packets. However, in a secondary way, if the attribute has not been defined, the method will use the value of the `id` attribute for this purpose. If neither of the two attributes have been informed, the form field will not participate in the request.
+
 
 ### signal
 
@@ -321,7 +356,8 @@ a.signal("Message Title.");
 ```js
 wd(value).toString()
 ```
-See [valueOf](#valueof) method.
+
+See [toString-valueOf Reference](#tostring-valueOf-reference).
 
 ### valueOf
 
@@ -329,7 +365,11 @@ See [valueOf](#valueof) method.
 wd(value).valueOf()
 ```
 
-Below is an informative table regarding the values returned referring to the [toString](#tostring) and valueOf methods.
+See [toString-valueOf Reference](#tostring-valueOf-reference).
+
+### toString-valueOf Reference
+
+Below is an informative table regarding the values returned referring to the [toString](#tostring) and [valueOf](#valueof) methods.
 
 |Type|Value|valueOf|toString|
 |:--:|:---:|:-----:|:------:|
