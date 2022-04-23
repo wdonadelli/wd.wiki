@@ -18,27 +18,28 @@ a.method1().method1().method2();
 |Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:---------|
 |`info`|Object|Getter|Returns information about the first, if more than one, HTML element.|
-|`vform`|Boolean|Getter|Checks the validity of form data.|
+|`vform`|Boolean|Getter|Checks the validity of the form element set.|
 
 The following attributes are returned by the `info` attribute:
 
 |Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:---------|
-|`className`|String|Getter|Returns the value of the `class` attribute.|
+|`className`|String|Getter|Returns the value of the `class` HTML attribute.|
 |`index`|Integer|Getter|Element position relative to its siblings (from zero).|
-|`table`|Array|Getter|In case of a table, returns its data matrix (default value `null`).|
+|`name`|String/Null|Getter|Returns the name of the form element (see [send](WD-JavaScript-Tools#send)).|
+|`table`|Matrix/Null|Getter|In case of a table, returns its data matrix (default value `null`).|
 |`tag`|String|Getter|Tag name.|
-|`text`|String|Getter|Textual content of the element.|
-|`type`|String|Getter|In case of form element, returns its type (default value `null`).|
-|`value`|See [type](WD-JavaScript-Tools#type)|Getter|Returns the content of the "value" attribute, for form only (default value `null`)|
+|`text`|String|Getter|Textual content of the element (`textContent` attribute).|
+|`type`|String/Null|Getter|Returns the type of the form element (see [send](WD-JavaScript-Tools#send)).|
+|`value`|Any/Null|Getter|Returns the value of the form field (see [send](WD-JavaScript-Tools#send)).|
 
-The `vform` attribute will return false if there is, within the element set, any form element properly implemented but with an invalid value, otherwise it will return true. See the [Data Package](WD-JavaScript-Tools#data-package) section.
+The `vform` attribute will return false if there are, within the element set, form fields with an invalid value, otherwise it will return true. See the [send](WD-JavaScript-Tools#send) section for details on forms.
 
 ```html
 <form>
 	<label>Label</label>
 	<input type="search" class="my-class" value="My Value" name="search" />
-	<input type="number" min="0" max="10" value="100" name="number" />
+	<input type="number" min="0" max="10" value="100" id="number" />
 </form>
 ```
 
@@ -46,19 +47,19 @@ The `vform` attribute will return false if there is, within the element set, any
 let e1 = wd.$("label");
 e1.info;
 /* returns {
-	tag: "label", value: null, type: null, text: "Label", className: "", index: 0, table: null
+	tag: "label", value: null, name: null, type: null, text: "Label", className: "", index: 0, table: null
 } */
 
 let e2 = wd.$("input[type=search]");
 e2.info;
 /* returns {
-	tag: "input", value: "My Value", type: "search", text: "", className: "my-class", index: 1, table: null
+	tag: "input", value: "My Value", name: "search", type: "search", text: "", className: "my-class", index: 1, table: null
 } */
 
 let e3 = wd.$("input[type=number]");
 e3.info;
 /* returns {
-	tag: "input", value: 100, type: "number", text: "", className: "", index: , table: null
+	tag: "input", value: 100, name: "number", type: "number", text: "", className: "", index: , table: null
 } */
 
 let f = wd.$$("form > *");
@@ -77,7 +78,7 @@ f.vform; /* returns true (number type: 0 <= 5 <= 10) */
 |[data](#data)|AUTO|Function|Handles the `dataset` attribute (`data-`).|
 |[delHandler](#delHandler)|AUTO|Function|Removes triggers from the element set.|
 |[filter](#filter)|AUTO|Function|Filters the child elements and display only those whose textual content matches the specified value.|
-|[form](#form)|String/Object|Function|Gets data from HTML forms.|
+|[form](#form)|String/Object|Function|Gets the data package of HTML forms, if valid.|
 |[full](#full)|AUTO|Function|Makes the first element of the set fullscreen.|
 |[item](#item)|Integer|Function|Returns the specified element or the length of the element list.|
 |[load](#load)|AUTO|Function|Transforms textual HTML content into an HTML object and adds it to the specified element (similar to `innerHTML`).|
@@ -361,9 +362,7 @@ wd(html).form(get)
 |:------:|:--:|:-------:|:----------|
 |`get`|Boolean|No|Indicates whether the method of getting data is of type `GET` (default value is false).|
 
-See the [Data Package](WD-JavaScript-Tools#data-package) section.
-
-The method does not check the validity of the form data. For that see the [vform](#vform) attribute.
+See the [send](WD-JavaScript-Tools#send) section for details on forms and the (vform)[#vform] attribute for identifying the validity of the element set.
 
 ```html
 <form>
