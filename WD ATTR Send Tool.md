@@ -19,7 +19,6 @@ The attribute has the following arguments:
 
 The `call` function must be within the scope of `window` to be located.
 
-path{file}method{get|post}${form}call{name}
 
 ```html
 <!-- Simple request -->
@@ -58,32 +57,3 @@ function myCheck(x) {
 	data-wd-send="path{myFile.php}$${#myForm2 > input}call{myCheck}"
 >Submit</button>
 ```
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-```html
-<button type="button" data-wd-send="action{path}${css}callback{function}">Send</button>
-```
-
-`action`: Request method:
-
-- get
-- post
-
-`path`: path/file for sending information.
-
-
-`css`: (optional) CSS selector that defines the form elements for obtaining information (see [The Action $](WD-Attributes-Tools#the-action-)).
-
-`function`: (optional) Defines the function to be performed during the request. The function must be within the scope of the `window` object.
