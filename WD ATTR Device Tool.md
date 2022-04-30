@@ -27,7 +27,7 @@ Regarding the types of device and their prevalence, see the table below:
 |desktop|Eliminates classes defined on mobile, tablet and phone.|
 |tablet|Eliminates classes defined on desktop and phone.|
 |phone|Eliminates classes defined on desktop and tablet.|
-|mobile|Encompasses "phone" and "tablet" devices and Eliminates classes defined on desktop.|
+|mobile|Encompasses _phone_ and _tablet_ devices and eliminates classes defined on _desktop_.|
 
 ```html
 <tag
