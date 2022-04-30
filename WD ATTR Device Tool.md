@@ -3,6 +3,7 @@
 The reference for how the attribute works is in the following tools:
 
 - [WD JS DOM Tools: css](WD-JS-DOM-Tools#css)
+- [WD JS Tools: device](WD-JavaScript-Tools#static-attributes)
 
 The target of the attribute is the element that contains it and the result influences its style through CSS styling (`class` attribute).
 
@@ -17,18 +18,16 @@ The attribute has the following arguments:
 
 #### Screen definitions:
 
-- desktop
-	- For screen sizes starting at 768px.
-	- Eliminates classes defined on mobile, tablet and phone.
-- mobile
-	- For screen sizes smaller than 768px.
-	- Eliminates classes defined on desktop.
-- tablet
-	- For screen sizes from 600 to 767px.
-	- Eliminates classes defined on desktop and phone.
-- phone
-	- For screen sizes smaller than 600px.
-	- Eliminates classes defined on desktop and tablet.
+See the [device](WD-JavaScript-Tools#static-attributes) attribute to understand the binding of device to screen size.
+
+Regarding the types of device and their prevalence, see the table below:
+
+|Device|Description|
+|:----:|:----------|
+|desktop|Eliminates classes defined on mobile, tablet and phone.|
+|tablet|Eliminates classes defined on desktop and phone.|
+|phone|Eliminates classes defined on desktop and tablet.|
+|mobile|Encompasses "phone" and "tablet" devices and Eliminates classes defined on desktop.|
 
 ```html
 <tag
@@ -38,9 +37,9 @@ The attribute has the following arguments:
 
 In the example above, the `class` attribute will have the following values depending on the screen:
 
-|Screen|Size (px)|class|
-|:----:|:-------:|:---:|
-|desktop|`>= 768`|style0 style1 **style5**|
-|tablet|`>= 600 && < 768`|_style2_ style4 **style5**|
-|phone|`< 600`|_style2_ style3 **style5**|
+|Screen|class|
+|:----:|:---:|
+|desktop|style0 style1 **style5**|
+|tablet|_style2_ style4 **style5**|
+|phone|_style2_ style3 **style5**|
 

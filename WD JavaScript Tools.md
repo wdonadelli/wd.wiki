@@ -49,15 +49,27 @@ The definitions below will be used to specify the type of argument accepted by t
 
 ## Static Attributes
 
-|Name|Returns|Type|Descrition|
-|:--:|:-----:|:--:|:---------|
+|Name|Returns|Type|Description|
+|:--:|:-----:|:--:|:----------|
+|`device`|String|Getter|Returns the device type according to the screen size.|
 |`lang`|String|Getter|Returns the language defined on the page or by the browser ([ISO 3166](https://www.iso.org/iso-3166-country-codes.html) [ISO 639](https://www.iso.org/iso-639-language-codes.html)).|
 |`now`|Object|Getter|Returns an object of type [time](WD-JS-Time-Tools) whose value is the current time.|
 |`today`|Object|Getter|Returns an object of type [date](WD-JS-Date-Tools) whose value is the current date.|
 |`version`|String|Getter|Returns the library version identifier.|
 
+The values returned from `device` are:
+
+|Value|Description|
+|:---:|:----------|
+|desktop|For screen sizes starting at 768px (`>= 768`).|
+|tablet|For screen sizes from 600 to 767px (`>= 600 && < 768`).|
+|phone|For screen sizes smaller than 600px (`< 600`).|
+
+
 ```js
 wd.lang;  /* returns, for example, pt-BR, en-US... */
+
+wd.device; /* return phone, desktop or tablet (Depends on screen size) */
 
 let current = new Date();
 
@@ -77,6 +89,7 @@ wd(current.toTimeString().split(" ")[0]));
 |:--:|:-----:|:--:|:----------|
 |[$](#query-selector)|Object|Function|Returns an object of type [DOM](WD-JS-DOM-Tools) referencing an HTML element identified by a CSS selector.|
 |[$$](#query-selector)|Object|Function|Returns an object of type [DOM](WD-JS-DOM-Tools) referencing a set of HTML elements identified by a CSS selector.|
+|[url](#url)|String/Null|Function|Returns URL information.|
 
 ### Query Selector
 
@@ -109,6 +122,45 @@ wd.$$("div");
 /* It is similar to */
 wd(document.querySelectorAll("div"));
 ```
+
+### url
+
+```js
+wd.url(name)
+```
+
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`name`|String|Yes|Defines the type of url information to be captured.|
+
+The parameterized values of the "name" argument are:
+
+|Value|Description|
+|:---:|:----------|
+|`*`|Returns the URL.|
+|`:`|Returns the protocol of the URL (without the `:` character).|
+|`@`|Returns the URL host.|
+|`$`|Returns the URL hostname.|
+|`/`|Returns the path within the URL (without the `/` character).|
+|`?`|Returns the URL data (without the `?` character).|
+|`#`|Returns the URL anchor (without the `#` character).|
+
+The argument can also return the value of a specific URL data.
+
+As an example, if the URL were _http://www.space.com:4097/page/a?date=2009-01-04&time=10:45:25#target_, we would get the following values when passing the indicated arguments:
+
+```js
+wd.url("*"); /* returns "http://space.com:4097/page/a/?date=2009-01-04&time=10:45:25#target" */
+wd.url(":"); /* returns "http" */
+wd.url("@"); /* returns "space.com:4097" */
+wd.url("$"); /* returns "space.com" */
+wd.url("/"); /* returns "page/a/" */
+wd.url("?"); /* returns "date=2009-01-04&time=10:45:25" */
+wd.url("#"); /* returns "target" */
+wd.url("date"); /* returns "2009-01-04" */
+wd.url("time"); /* returns "10:45:25" */
+```
+Any other value returns `null`.
 
 ## Shared Attributes
 

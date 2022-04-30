@@ -100,4 +100,5 @@ Below is the list of available tools and their settings and sensitivities:
 |[slide](WD-ATTR-Slide-Tool)|literal|boot load data|Creates a carousel-like mechanism for HTML elements.|
 |[sort](WD-ATTR-Sort-Tool)|multiple|boot load data|Orders elements by textual content.|
 |[tsort](WD-ATTR-Tsort-Column-Tool)|none|click|Sort columns in a table.|
+|[url](WD-ATTR-URL-Tool)|literal|boot load data|Retrieves URL information for element content.|
 |[vform](WD-ATTR-Vform-Column-Tool)|literal|focus|Checks the validity of form fields.|

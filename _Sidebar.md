@@ -32,6 +32,7 @@
 - [WD ATTR Slide Tool](WD-ATTR-Slide-Tool)
 - [WD ATTR Sort Tool](WD-ATTR-Sort-Tool)
 - [WD ATTR Tsort Tool](WD-ATTR-Tsort-Tool)
+- [WD ATTR URL Tool](WD-ATTR-URL-Tool)
 - [WD ATTR Vform Tool](WD-ATTR-Vform-Tool)
 
 ### [WD Style Sheet](WD-Style-Sheet)
