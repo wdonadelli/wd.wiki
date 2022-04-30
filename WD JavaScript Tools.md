@@ -133,17 +133,17 @@ wd.url(name)
 |:------:|:--:|:-------:|:----------|
 |`name`|String|Yes|Defines the type of url information to be captured.|
 
-The parameterized values of the "name" argument are:
+The parameterized values of the `name` argument are:
 
 |Value|Description|
 |:---:|:----------|
-|`*`|Returns the URL.|
-|`:`|Returns the protocol of the URL (without the `:` character).|
-|`@`|Returns the URL host.|
-|`$`|Returns the URL hostname.|
-|`/`|Returns the path within the URL (without the `/` character).|
-|`?`|Returns the URL data (without the `?` character).|
-|`#`|Returns the URL anchor (without the `#` character).|
+|*|Returns the URL.|
+|:|Returns the protocol of the URL (without the `:` character).|
+|@|Returns the URL host.|
+|$|Returns the URL hostname.|
+|/|Returns the path within the URL (without the `/` character).|
+|?|Returns the URL data (without the `?` character).|
+|#|Returns the URL anchor (without the `#` character).|
 
 The argument can also return the value of a specific URL data.
 
