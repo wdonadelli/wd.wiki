@@ -4,7 +4,6 @@ This library module consists of a set of JavaScript tools implemented through me
 
 The toolset is called by the `wd` function, a constant. This function receives an argument that will define the type of object to be returned and its respective tools linked to it. Its syntax is as follows:
 
-
 ```js
 wd(value)
 ```
@@ -13,39 +12,11 @@ The value, depending on its nature, can be informed in the standard JavaScript f
 
 ### Sections
 
-- [Definitions](#static-attributes): _Definitions used by the library._
 - [Static Attributes](#static-attributes): _Static attributes of the "wd" function._
 - [Static Methods](#static-methods): _Static methods of the "wd" function._
 - [Shared Attributes](#shared-attributes): _Attributes shared by all value types._
 - [Shared Methods](#shared-methods): _Methods shared by all value types._
 - [Specific Objects](#specific-objects): _Objects that handle specific values._
-
-### Definitions
-
-The definitions below will be used to specify the type of argument accepted by the tools or the type of the value returned by them:
-
-|Value|Description|
-|:---:|:----------|
-|Any|Any value.|
-|Array|Simple list.|
-|AUTO|The object itself.|
-|Boolean|Boolean values (`true`/`false`).|
-|CSS|CSS Selector (String).|
-|Finite|Finite number.|
-|-Finite|Negative finite number.|
-|+Finite|Positive finite number.|
-|Float|Floating number.|
-|-Float|Negative floating number.|
-|+Float|Positive floating number.|
-|Integer|Integer.|
-|-Integer|Negative integer.|
-|+Integer|Positive integer.|
-|Matrix|List of lists (multidimensional array).|
-|None|Nonexistent.|
-|Null|Value of type `null`|
-|Number|Any numeric value (Except `NaN`).|
-|Object|Especially of type `{...}` or other non-delimited types constructed this way.|
-|String|Character set.|
 
 ## Static Attributes
 
@@ -166,38 +137,8 @@ Any other value returns `null`.
 
 |Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:----------|
-|`type`|String|Getter|Returns the nature of the value.|
+|`type`|String|Getter|Returns the nature of the value (see [Types](Types#type)).|
 |`finite`|Boolean|Getter|Returns `true` if the argument is a number other than infinity, otherwise `false`.|
-
-Below is a table informing the existing types:
-
-|Description|Type|
-|:----------|:--:|
-|Array object|array|
-|Boolean object or value|boolean|
-|Date object|date|
-|Empty String or with non-printable characters|null|
-|Function object or value|function|
-|HTMLAllCollection object instance|dom|
-|HTMLCollection object instance|dom|
-|HTMLElement object instance|dom|
-|HTMLFormControlsCollection object instance|dom|
-|HTMLOptionsCollection object instance|dom|
-|NodeList object instance|dom|
-|Null value|null|
-|Number object or value, except `NaN`|number|
-|Object object|object|
-|RegExp object|regexp|
-|String in [date format](WD-JS-Date-Tools): _DD/MM/YYYY, MM.DD.YYYY, YYYY-MM-DD_|date|
-|String in [factorial format](WD-JS-Number-Tools)|number|
-|String in number format, except `NaN` and `Infinity`|number|
-|String in [percentage format](WD-JS-Number-Tools)|number|
-|String in [time format](WD-JS-Time-Tools): _HH:MM:SS, H:MM AMPM_|time|
-|String object or value that doesn't fit into other types|text|
-|SVGElement object instance|dom|
-|Types not previously specified|unknown|
-|Undefined value|undefined|
-
 
 ```js
 let a = wd("15/04/2010");
@@ -301,7 +242,7 @@ If the form is not validated (See [vform](WD-JS-DOM-Tools#vform) and [mask](WD-J
 
 The data packet to be sent in the request depends on the type of value informed.
 
-The default behavior is to send the result of the [toString](#tostring) method as the data packet whose identifier will be the name "value".
+The default behavior is to send the result of the [toString](#tostring) method as the data packet whose identifier will be the name "_value_".
 
 If the method is of type `GET`, the data packet will be sent along with the file name followed by the value "_?value=data_", where _data_ is the data packet ([toString](#tostring)).
 
@@ -322,12 +263,13 @@ a.send("file?value="+a.toString(), null, "GET");
 
 If the data type is `number`, the [valueOf](#valueof) method will be used instead of [toString](#tostring).
 
-If the data type is `dom`, the information sent will be that available in HTML form elements that contain the `name` and `value` attributes defined.
+If the data type is `dom`, the information sent will be that available in HTML form elements (see [Form Elements](Form)).
+
 
 ```html
 <form>
 	<input type="text" name="input1" value="value1" />
-	<input type="text" name="input2" value="value2" />
+	<input type="text" id="input2"   value="value2" />
 </form>
 ```
 
@@ -344,47 +286,6 @@ a.send("file", null, "GET");
 /* The sending packet looks like */
 a.send("file?input1=value1&input2=value2", null, "GET");
 ```
-
-#### Form Fields
-
-The form elements that are able to be sent as data packets in requests are:
-
-|Tag|Type|Format|Sent blank|
-|:-:|:--:|:----:|:--------:|
-|input|checkbox||No|
-|input|color||Yes|
-|input|datetime-local|_YYYY-MM-DD_**T**_HH:MM:SS_|Yes|
-|input|datetime|_YYYY-MM-DD_**T**_HH:MM:SS_|Yes|
-|input|date|_YYYY-MM-DD_|Yes|
-|input|email||Yes|
-|input|file||No|
-|input|hidden||Yes|
-|input|month|_YYYY-MM_|Yes|
-|input|number||Yes|
-|input|password||Yes|
-|input|radio||No|
-|input|range||Yes|
-|input|search||Yes|
-|input|tel||Yes|
-|input|text||Yes|
-|input|time|_HH:MM:SS_|Yes|
-|input|url||Yes|
-|input|week|_YYYY_**-W**_WW_|Yes|
-|select|||No|
-|textarea|||Yes|
-
-_WW_ represents the week number from _01_ to _53_ (See [JS Time Tools](WD-JS-Time-Tools), [JS Date Tools](WD-JS-Date-Tools) and [https://w3c.github.io/html-reference/datatypes.html](https://w3c.github.io/html-reference/datatypes.html) _Accessed on 2022-04-20_).
-
-The behavior of the `select` and `file` (`input`) forms is different from the standard submission.
-
-Considering that such forms allow the submission of multiple options or files, as the case may be, the identifier of the data package (attribute _name_ or _id_ of the form, see below) will be in the amount of information collected plus an index that represents its sequence in the format `name_#`, where _#_ is the index starting at zero. This criterion is adopted even if only one information is collected.
-
-#### The Data Packet Identifier
-
-During the request, the information contained in a form is sent through an identifier. By default, the identifier is defined by the `name` attribute.
-
-The _send_ method also uses this identifier to send data packets. However, in a secondary way, if the attribute has not been defined, the method will use the value of the `id` attribute for this purpose. If neither of the two attributes have been informed, the form field will not participate in the request.
-
 
 ### signal
 
@@ -409,7 +310,13 @@ a.signal("Message Title.");
 wd(value).toString()
 ```
 
-See [toString-valueOf Reference](#tostring-valueOf-reference).
+See [Types](Types#values-and-strings).
+
+```js
+let a = wd("10:40");
+a.toString(); /* returns "10:40:00" */
+```
+
 
 ### valueOf
 
@@ -417,33 +324,11 @@ See [toString-valueOf Reference](#tostring-valueOf-reference).
 wd(value).valueOf()
 ```
 
-See [toString-valueOf Reference](#tostring-valueOf-reference).
+See [Types](Types#values-and-strings).
 
-### toString-valueOf Reference
-
-Below is an informative table regarding the values returned referring to the [toString](#tostring) and [valueOf](#valueof) methods.
-
-|Type|Value|valueOf|toString|
-|:--:|:---:|:-----:|:------:|
-|undefined||`Infinity`|`"?"`|
-|null||`0`|`""`|
-|boolean|`true`|`1`|`"True"`|
-|boolean|`false`|`0`|`"False"`|
-|function||default function behavior|default function behavior|
-|object||default object behavior|object JSON format|
-|text||default string behavior|default string behavior|
-|number||default number behavior|default number behavior|
-|number|`Infinity`|default number behavior|"&#x002B;&#x221E;"|
-|number|`-Infinity`|default number behavior|"&#x2212;&#x221E;"|
-|time||`3600*HH + 60*MM + SS`|`"HH:MM:SS"`|
-|data||`[Date Object].valueOf() / (24*60*60*1000)`|`"YYYY-MM-DD"`|
-|array||array copy|array JSON format|
-|dom||a copy of the array with the HTML elements|default array behavior|
-|unknown||default behavior|default behavior|
 
 ```js
 let a = wd("10:40");
-a.toString(); /* returns "10:40:00" */
 a.valueOf();  /* returns 38400 */
 ```
 
