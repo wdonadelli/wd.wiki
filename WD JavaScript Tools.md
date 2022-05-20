@@ -19,6 +19,15 @@ For types `null`, `undefined`, `function`, `boolean`, `object`, `regexp` and `un
 - [WD JS Text Tools](WD-JS-Text-Tools)
 - [WD JS Time Tools](WD-JS-Time-Tools)
 
+To describe the tools presented in this section, it is recommended to read the following topics:
+
+- [Form](Form)
+- [Release Notes](WD-Release-Notes#project-versioning-rule)
+- [Shared Methods and Attributes](Structure#js-shared-methods-and-attributes)
+- [Static Methods and Attributes](Structure#js-static-methods-and-attributes)
+- [Types](Types)
+
+
 ## device
 
 The values returned from _device_ attribute are:
@@ -35,7 +44,7 @@ wd.device; /* return phone, desktop or tablet (Depends on screen size) */
 
 ## finite
 
-See [Structure](Structure#js-shared-attributes).
+See [Structure](Structure#js-shared-methods-and-attributes).
 
 ```js
 let a = wd("15/04/2010");
@@ -295,7 +304,7 @@ a.toString(); /* returns "10:40:00" */
 
 ## type
 
-See [Structure](Structure#js-shared-attributes) and [Types](Types).
+See [Structure](Structure#js-shared-methods-and-attributes) and [Types](Types).
 
 ```js
 let a = wd("15/04/2010");
@@ -360,7 +369,7 @@ a.valueOf();  /* returns 38400 */
 
 ## version
 
-See [Structure](Structure#js-static-methods-and-attributes) and (Release Notes)[WD-Release-Notes#project-versioning-rule].
+See [Structure](Structure#js-static-methods-and-attributes) and [Release Notes](WD-Release-Notes#project-versioning-rule).
 
 ```js
 wd.version;  /* Returns the library version */
