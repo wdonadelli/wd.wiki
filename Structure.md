@@ -14,8 +14,8 @@ For additional information, access the link related to each tool.
 |[today](WD-JavaScript-Tools#today)|Object|Getter|Returns an object of type [date](WD-JS-Date-Tools) whose value is the current date.|
 |[url](WD-JavaScript-Tools#url)|String/Null|Function|Returns URL information.|
 |[version](WD-JavaScript-Tools#version)|String|Getter|Returns the library version identifier.|
-|[$](#query-selector)|Object|Function|Returns an object of type [DOM](WD-JS-DOM-Tools) referencing an HTML element identified by a CSS selector.|
-|[$$](#query-selector-all)|Object|Function|Returns an object of type [DOM](WD-JS-DOM-Tools) referencing a set of HTML elements identified by a CSS selector.|
+|[$](WD-JavaScript-Tools#query-selector)|Object|Function|Returns an object of type [DOM](WD-JS-DOM-Tools) referencing an HTML element identified by a CSS selector.|
+|[$$](WD-JavaScript-Tools#query-selector-all)|Object|Function|Returns an object of type [DOM](WD-JS-DOM-Tools) referencing a set of HTML elements identified by a CSS selector.|
 
 ## JS Shared Methods and Attributes
 
