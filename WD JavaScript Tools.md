@@ -10,25 +10,18 @@ wd(value)
 
 The value, depending on its nature, can be informed in the standard JavaScript format or in the form of a String with certain characteristics. Whitespace, in the case of Strings, at the beginning and at the end <u>will be ignored</u>.
 
-### Sections
+For types `null`, `undefined`, `function`, `boolean`, `object`, `regexp` and `unknown` there are no specific methods. For the others, see the modules below:
 
-- [Static Attributes](#static-attributes): _Static attributes of the "wd" function._
-- [Static Methods](#static-methods): _Static methods of the "wd" function._
-- [Shared Attributes](#shared-attributes): _Attributes shared by all value types._
-- [Shared Methods](#shared-methods): _Methods shared by all value types._
-- [Specific Objects](#specific-objects): _Objects that handle specific values._
+- [WD JS Array Tools](WD-JS-Array-Tools)
+- [WD JS Date Tools](WD-JS-Date-Tools)
+- [WD JS DOM Tools](WD-JS-DOM-Tools)
+- [WD JS Number Tools](WD-JS-Number-Tools)
+- [WD JS Text Tools](WD-JS-Text-Tools)
+- [WD JS Time Tools](WD-JS-Time-Tools)
 
-## Static Attributes
+## device
 
-|Name|Returns|Type|Description|
-|:--:|:-----:|:--:|:----------|
-|`device`|String|Getter|Returns the device type according to the screen size.|
-|`lang`|String|Getter|Returns the language defined on the page or by the browser ([ISO 3166](https://www.iso.org/iso-3166-country-codes.html) [ISO 639](https://www.iso.org/iso-639-language-codes.html)).|
-|`now`|Object|Getter|Returns an object of type [time](WD-JS-Time-Tools) whose value is the current time.|
-|`today`|Object|Getter|Returns an object of type [date](WD-JS-Date-Tools) whose value is the current date.|
-|`version`|String|Getter|Returns the library version identifier.|
-
-The values returned from `device` are:
+The values returned from _device_ attribute are:
 
 |Value|Description|
 |:---:|:----------|
@@ -36,133 +29,33 @@ The values returned from `device` are:
 |tablet|For screen sizes from 600 to 767px (`>= 600 && < 768`).|
 |phone|For screen sizes smaller than 600px (`< 600`).|
 
-
 ```js
-wd.lang;  /* returns, for example, pt-BR, en-US... */
-
 wd.device; /* return phone, desktop or tablet (Depends on screen size) */
-
-let current = new Date();
-
-wd.today;
-/* It is similar to */
-wd(current);
-
-wd.now;
-/* It is similar to */
-wd(current.toTimeString().split(" ")[0]));
-/* only if the toTimeString method returns a String that starts with the format "HH:MM:SS " */
 ```
 
-## Static Methods
+## finite
 
-|Name|Returns|Type|Descrition|
-|:--:|:-----:|:--:|:----------|
-|[$](#query-selector)|Object|Function|Returns an object of type [DOM](WD-JS-DOM-Tools) referencing an HTML element identified by a CSS selector.|
-|[$$](#query-selector)|Object|Function|Returns an object of type [DOM](WD-JS-DOM-Tools) referencing a set of HTML elements identified by a CSS selector.|
-|[url](#url)|String/Null|Function|Returns URL information.|
-
-### Query Selector
-
-The `$`and `$$` methods are shortcuts for specifying HTML elements via CSS selectors similar to the standart `querySelector` and `querySelectorAll` methods.
-
-```js
-wd.$(css, root)
-```
-
-|Argument|Type|Mandatory|Description|
-|:------:|:--:|:-------:|:----------|
-|`css`|CSS|Yes|CSS selector that identifies the HTML element.|
-|`root`|DOM|No|Reference HTML element to search for child elements (default `document`).|
-
-```js
-wd.$$(css, root)
-```
-
-|Argument|Type|Mandatory|Description|
-|:------:|:--:|:-------:|:----------|
-|`css`|CSS|Yes|CSS selector that identifies a set of HTML elements.|
-|`root`|DOM|No|Reference HTML element to search for child elements (default `document`).|
-
-```js
-wd.$("div");
-/* It is similar to */
-wd(document.querySelector("div"));
-
-wd.$$("div");
-/* It is similar to */
-wd(document.querySelectorAll("div"));
-```
-
-### url
-
-```js
-wd.url(name)
-```
-
-|Argument|Type|Mandatory|Description|
-|:------:|:--:|:-------:|:----------|
-|`name`|String|Yes|Defines the type of url information to be captured.|
-
-The parameterized values of the `name` argument are:
-
-|Value|Description|
-|:---:|:----------|
-|*|Returns the URL.|
-|:|Returns the protocol of the URL (without the `:` character).|
-|@|Returns the URL host.|
-|$|Returns the URL hostname.|
-|/|Returns the path within the URL (without the `/` character).|
-|?|Returns the URL data (without the `?` character).|
-|#|Returns the URL anchor (without the `#` character).|
-
-The argument can also return the value of a specific URL data.
-
-As an example, if the URL were _http://www.space.com:4097/page/a?date=2009-01-04&time=10:45:25#target_, we would get the following values when passing the indicated arguments:
-
-```js
-wd.url("*"); /* returns "http://space.com:4097/page/a/?date=2009-01-04&time=10:45:25#target" */
-wd.url(":"); /* returns "http" */
-wd.url("@"); /* returns "space.com:4097" */
-wd.url("$"); /* returns "space.com" */
-wd.url("/"); /* returns "page/a/" */
-wd.url("?"); /* returns "date=2009-01-04&time=10:45:25" */
-wd.url("#"); /* returns "target" */
-wd.url("date"); /* returns "2009-01-04" */
-wd.url("time"); /* returns "10:45:25" */
-```
-Any other value returns `null`.
-
-## Shared Attributes
-
-|Name|Returns|Type|Descrition|
-|:--:|:-----:|:--:|:----------|
-|`type`|String|Getter|Returns the nature of the value (see [Types](Types#type)).|
-|`finite`|Boolean|Getter|Returns `true` if the argument is a number other than infinity, otherwise `false`.|
+See [Structure](Structure#js-shared-attributes).
 
 ```js
 let a = wd("15/04/2010");
-a.type;   /* returns "date" */
 a.finite; /* returns false */
 let b = wd("9:45 am");
-b.type;   /* returns "time" */
 b.finite; /* returns false */
 let c = wd(" 45% ");
-c.type;   /* returns "number" */
 a.finite; /* returns true */
 ```
 
-## Shared Methods
+## lang
 
-|Name|Returns|Type|Descrition|
-|:--:|:-----:|:--:|:----------|
-|[notify](#notify)|null|Function|Issues a notification in the browser.|
-|[send](#send)|Boolean|Function|Tool to execute web requests.|
-|[signal](#signal)|null|Function|Emits a temporary message on the screen.|
-|[toString](#tostring)|String|Function|Returns the textual representation of the element.|
-|[valueOf](#valueof)|Number|Function|Returns the numeric representation of the element.|
+See [Structure](Structure#js-static-methods-and-attributes).
 
-### notify
+
+```js
+wd.lang;  /* returns, for example, pt-BR, en-US... */
+```
+
+## notify
 
 ```js
 wd(value).notify(title)
@@ -179,7 +72,65 @@ let a = wd("Notification content.");
 a.notify("Notification Title.");
 ```
 
-### send
+## now
+
+See [Structure](Structure#js-static-methods-and-attributes).
+
+```js
+let current = new Date();
+
+wd.now;
+/* It is similar to */
+wd(current.toTimeString().split(" ")[0]));
+/* only if the toTimeString method returns a String that starts with the format "HH:MM:SS " */
+```
+
+## Query Selector
+
+```js
+wd.$(css, root)
+```
+
+The _$_ method is a shortcut for specifying HTML elements via CSS selectors similar to the standard _querySelector_ method.
+
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`css`|CSS|Yes|CSS selector that identifies the HTML element.|
+|`root`|DOM|No|Reference HTML element to search for child elements (default `document`).|
+
+```js
+wd.$("div");
+/* It is similar to */
+wd(document.querySelector("div"));
+```
+
+## Query Selector All
+
+```js
+wd.$$(css, root)
+```
+
+The _$$_ method is a shortcut for specifying HTML elements via CSS selectors similar to the standard _querySelectorAll_ method.
+
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`css`|CSS|Yes|CSS selector that identifies a set of HTML elements.|
+|`root`|DOM|No|Reference HTML element to search for child elements (default `document`).|
+
+```js
+wd.$$("div");
+/* It is similar to */
+wd(document.querySelectorAll("div"));
+```
+
+
+
+
+
+
+<!-- FIXME -->
+
+## send
 
 ```js
 wd(value).send(action, callback, method, async)
@@ -192,7 +143,7 @@ wd(value).send(action, callback, method, async)
 |`method`|String|No|Defines the type of request to be made (default: `"POST"`).|
 |`async`|Boolean|No|Defines whether the request will be asynchronous (default: `true`).|
 
-#### Callback Function
+### Callback Function
 
 The `callback` function accepts an argument that will receive the status of the request, an object with the following characteristics:
 
@@ -238,7 +189,7 @@ wd(value).send("MyFile.txt", printf, "GET");
 
 If the form is not validated (See [vform](WD-JS-DOM-Tools#vform) and [mask](WD-JS-Text-Tools#mask)) or if a mistake is identified **prior** to sending the data, the method will return `false`, otherwise, `true`.
 
-#### Data Package
+### Data Package
 
 The data packet to be sent in the request depends on the type of value informed.
 
@@ -287,7 +238,21 @@ a.send("file", null, "GET");
 a.send("file?input1=value1&input2=value2", null, "GET");
 ```
 
-### signal
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## signal
 
 ```js
 wd(value).signal(title)
@@ -303,42 +268,93 @@ a.signal("Message Title.");
 
 ![Image with the example of a message box using the method.](images/signal.png)
 
+## today
 
-### toString
+See [Structure](Structure#js-static-methods-and-attributes).
+
+```js
+let current = new Date();
+
+wd.today;
+/* It is similar to */
+wd(current);
+```
+
+## type
+
+See [Structure](Structure#js-shared-attributes) and [Types](Types).
+
+```js
+let a = wd("15/04/2010");
+a.type;   /* returns "date" */
+let b = wd("9:45 am");
+b.type;   /* returns "time" */
+let c = wd(" 45% ");
+c.type;   /* returns "number" */
+```
+
+## toString
 
 ```js
 wd(value).toString()
 ```
 
-See [Types](Types#values-and-strings).
+See [Types](Types#values-and-strings) and [Structure](Structure#js-shared-methods-and-attributes).
 
 ```js
 let a = wd("10:40");
 a.toString(); /* returns "10:40:00" */
 ```
 
+## url
 
-### valueOf
+```js
+wd.url(name)
+```
+
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`name`|String|Yes|Defines the type of url information to be captured.|
+
+The parameterized values of the `name` argument are:
+
+|Value|Description|
+|:---:|:----------|
+|*|Returns the URL.|
+|:|Returns the protocol of the URL (without the `:` character).|
+|@|Returns the URL host.|
+|$|Returns the URL hostname.|
+|/|Returns the path within the URL (without the `/` character).|
+|?|Returns the URL data (without the `?` character).|
+|#|Returns the URL anchor (without the `#` character).|
+
+The argument can also return the value of a specific URL data.
+
+As an example, if the URL were _http://www.space.com:4097/page/a?date=2009-01-04&time=10:45:25#target_, we would get the following values when passing the indicated arguments:
+
+```js
+wd.url("*"); /* returns "http://space.com:4097/page/a/?date=2009-01-04&time=10:45:25#target" */
+wd.url(":"); /* returns "http" */
+wd.url("@"); /* returns "space.com:4097" */
+wd.url("$"); /* returns "space.com" */
+wd.url("/"); /* returns "page/a/" */
+wd.url("?"); /* returns "date=2009-01-04&time=10:45:25" */
+wd.url("#"); /* returns "target" */
+wd.url("date"); /* returns "2009-01-04" */
+wd.url("time"); /* returns "10:45:25" */
+```
+Any other value returns `null`.
+
+## valueOf
 
 ```js
 wd(value).valueOf()
 ```
 
-See [Types](Types#values-and-strings).
-
+See [Types](Types#values-and-strings) and [Structure](Structure#js-shared-methods-and-attributes).
 
 ```js
 let a = wd("10:40");
 a.valueOf();  /* returns 38400 */
 ```
 
-## Specific Objects
-
-For types `null`, `undefined`, `function`, `boolean`, `object`, `regexp` and `unknown` there are no specific methods. For the others, see the modules below:
-
-- [WD JS Array Tools](WD-JS-Array-Tools)
-- [WD JS Date Tools](WD-JS-Date-Tools)
-- [WD JS DOM Tools](WD-JS-DOM-Tools)
-- [WD JS Number Tools](WD-JS-Number-Tools)
-- [WD JS Text Tools](WD-JS-Text-Tools)
-- [WD JS Time Tools](WD-JS-Time-Tools)

@@ -38,7 +38,13 @@ The form elements that are able to be sent as data packets in requests are:
 |select|||No|
 |textarea|||Yes|
 
-_WW_ represents the week number from _01_ to _53_ (See [JS Time Tools](WD-JS-Time-Tools), [JS Date Tools](WD-JS-Date-Tools) and [https://w3c.github.io/html-reference/datatypes.html](https://w3c.github.io/html-reference/datatypes.html) _Accessed on 2022-04-20_).
+See [Definitions](Definitions#date-and-time) and [https://w3c.github.io/html-reference/datatypes.html](https://w3c.github.io/html-reference/datatypes.html) (_Accessed on 2022-04-20_).
+
+
+
+
+
+
 
 The behavior of the `select` and `file` (`input`) forms is different from the standard submission.
 
