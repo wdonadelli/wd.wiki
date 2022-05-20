@@ -280,19 +280,6 @@ wd.today;
 wd(current);
 ```
 
-## type
-
-See [Structure](Structure#js-shared-attributes) and [Types](Types).
-
-```js
-let a = wd("15/04/2010");
-a.type;   /* returns "date" */
-let b = wd("9:45 am");
-b.type;   /* returns "time" */
-let c = wd(" 45% ");
-c.type;   /* returns "number" */
-```
-
 ## toString
 
 ```js
@@ -304,6 +291,19 @@ See [Types](Types#values-and-strings) and [Structure](Structure#js-shared-method
 ```js
 let a = wd("10:40");
 a.toString(); /* returns "10:40:00" */
+```
+
+## type
+
+See [Structure](Structure#js-shared-attributes) and [Types](Types).
+
+```js
+let a = wd("15/04/2010");
+a.type;   /* returns "date" */
+let b = wd("9:45 am");
+b.type;   /* returns "time" */
+let c = wd(" 45% ");
+c.type;   /* returns "number" */
 ```
 
 ## url
@@ -356,5 +356,13 @@ See [Types](Types#values-and-strings) and [Structure](Structure#js-shared-method
 ```js
 let a = wd("10:40");
 a.valueOf();  /* returns 38400 */
+```
+
+## version
+
+See [Structure](Structure#js-static-methods-and-attributes) and (Release Notes)[WD-Release-Notes#project-versioning-rule].
+
+```js
+wd.version;  /* Returns the library version */
 ```
 
