@@ -2,7 +2,7 @@
 
 This library module consists of a set of JavaScript tools implemented through methods and attributes that, depending on the nature of the element, return a given object with specific attributes and methods.
 
-The toolset is called by the `wd` function, a constant. This function receives an argument that will define the type of object to be returned and its respective tools linked to it. Its syntax is as follows:
+The toolset is called by the _wd_ function, a constant. This function receives an argument that will define the type of object to be returned and its respective tools linked to it. Its syntax is as follows:
 
 ```js
 wd(value)
@@ -10,7 +10,7 @@ wd(value)
 
 The value, depending on its nature, can be informed in the standard JavaScript format or in the form of a String with certain characteristics. Whitespace, in the case of Strings, at the beginning and at the end <u>will be ignored</u>.
 
-For types `null`, `undefined`, `function`, `boolean`, `object`, `regexp` and `unknown` there are no specific methods. For the others, see the modules below:
+For types _null_, _undefined_, _function_, _boolean_, _object_, _regexp_ and _unknown_ there are no specific methods. For the others, see the modules below:
 
 - [WD JS Array Tools](WD-JS-Array-Tools)
 - [WD JS Date Tools](WD-JS-Date-Tools)
@@ -19,7 +19,7 @@ For types `null`, `undefined`, `function`, `boolean`, `object`, `regexp` and `un
 - [WD JS Text Tools](WD-JS-Text-Tools)
 - [WD JS Time Tools](WD-JS-Time-Tools)
 
-To describe the tools presented in this section, it is recommended to read the following topics:
+To find the description of the tools presented in this section, it is recommended that you read the following topics:
 
 - [Form](Form)
 - [Release Notes](WD-Release-Notes#project-versioning-rule)
