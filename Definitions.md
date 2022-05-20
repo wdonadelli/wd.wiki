@@ -31,17 +31,17 @@ The definitions below will be used to specify the type of argument accepted by t
 
 The definitions below will be used to specify the date and time elements:
 
-|Value|Description|
-|:---:|:----------|
-|YYYY|Four-digit year (integer from 0001 to 9999)|
-|MM|Month with two digits (integer from 01 to 12)|
-|DD|Day with two digits (integer from 01 to 31)|
-|HH|Hour with one or two digits (integer from 0 to 24)|
-|H|12h clock with one or two digits (integer from 1 to 12)|
-|MM|Minutes with two digits (integer from 00 to 59)|
-|SS|Seconds with two digits (integer from 00 to 59)|
-|AMPM|Ante Meridiem (AM) or Post Meridiem (PM)|
-|ww|Week number with two digits from 01 to 53|
+|Type|Value|Description|
+|:--:|:---:|:----------|
+|Date|DD|Day with two digits (integer from 01 to 31)|
+|Date|MM|Month with two digits (integer from 01 to 12)|
+|Date|ww|Week number with two digits from 01 to 53|
+|Date|YYYY|Four-digit year (integer from 0001 to 9999)|
+|Time|AMPM|Ante Meridiem (AM) or Post Meridiem (PM)|
+|Time|H|12h clock with one or two digits (integer from 1 to 12)|
+|Time|HH|Hour with one or two digits (integer from 0 to 24)|
+|Time|MM|Minutes with two digits (integer from 00 to 59)|
+|Time|SS|Seconds with two digits (integer from 00 to 59)|
 
 
 

@@ -21,11 +21,11 @@ For types _null_, _undefined_, _function_, _boolean_, _object_, _regexp_ and _un
 
 To find the description of the tools presented in this section, it is recommended that you read the following topics:
 
-- [Form](Form)
-- [Release Notes](WD-Release-Notes#project-versioning-rule)
+- [Form Section](Form)
+- [Project Versioning Rule](WD-Release-Notes#project-versioning-rule)
 - [Shared Methods and Attributes](Structure#js-shared-methods-and-attributes)
 - [Static Methods and Attributes](Structure#js-static-methods-and-attributes)
-- [Types](Types)
+- [Types Section](Types)
 
 
 ## device
