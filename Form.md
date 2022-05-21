@@ -23,20 +23,20 @@ The form elements that are able to be sent as data packets in requests are:
 |datetime-local|[Date-Time Note](#date-time-note)|Yes|YYYY-MM-DD**T**HH:MM:SS|Yes|
 |datetime|[Date-Time Note](#date-time-note)|Yes|YYYY-MM-DD**T**HH:MM:SS|Yes|
 |date|[Date-Time Note](#date-time-note)|Yes|YYYY-MM-DD|Yes|
-|email|Default|Yes|Default|No|
+|email|Default|Yes|Default (comma separated)|Yes|
 |file|[File-Select Note](#file-select-note)|Yes|[File-Select Note](#file-select-note)|No|
 |hidden|Default|Yes|Default|No|
-|month|[Date-Time Note](#date-time-note)Yes|YYYY-MM|Yes|
+|month|[Date-Time Note](#date-time-note)|Yes|YYYY-MM|Yes|
 |number|Number|Yes|Number (String)|Yes|
 |password|Default|Yes|Default|No|
-|radio||Default|No|Default|No|
+|radio|Default|No|Default|No|
 |range|Number|Yes|Number (String)|Yes|
 |search|Default|Yes|Default|No|
 |tel|Default|Yes|Default|No|
 |text|Default|Yes|Default|No|
 |time|[Date-Time Note](#date-time-note)|Yes|HH:MM:SS|Yes|
 |url|Default|Yes|Default|No|
-|week|[Date-Time Note](#date-time-note)|Yes|YYYY**-W**ww|Yes|
+|week|[Date-Time Note](#date-time-note)|Yes|YYYY-Www|Yes|
 |select|[File-Select Note](#file-select-note)|No|[File-Select Note](#file-select-note)|Yes|
 |textarea|Default|Yes|Default|No|
 
@@ -55,9 +55,9 @@ The following formats are supported for data verification purposes for date and 
 - **date**: Any date value recognized by the library (see [WD JS Date Tools](WD-JS-Date-Tools)).
 - **time**: Any time value recognized by the library (see [WD JS Time Tools](WD-JS-Time-Tools)).
 - **month**: Accepted formats are _YYYY-MM_, _MM/YYYY_ and _MM.YYYY_.
-- **week**: Accepted formats are _YYYY_**W**_ww_ and _ww, YYYY_.
+- **week**: Accepted formats are _YYYY-Www_ and _ww, YYYY_.
 
-See [WD ATTR Mask Tools](WD-ATTR-Mask_Tools).
+See [WD ATTR Mask Tool](WD-ATTR-Mask-Tool).
 
 ### File-Select Note
 
@@ -65,5 +65,5 @@ Submission of the _select_ and _file_ form types by the library is different fro
 
 Considering that such forms allow the submission of multiple options or files, as the case may be, the data packet identifier (see [Name and Value](#name-and-value)), when not empty, will follow the following rules:
 
-- if only one file or option, as the case may be, is selected, the data package will be identified by the name of the form element.
-- if there are multiple files or options, as the case may be, the data package will be identified in the same number of options or selected files. For this, the identifier will be the name of the form element followed by an unscore and an integer that will represent the sequence of the selection starting from zero: `name_0=option0&name_1=option1&...`.
+- if only one file or option, as the case may be, is selected, the data package will be identified by the name of the form element (`name=optionA`).
+- if there are multiple files or options, as the case may be, the data package will be identified in the same number of options or selected files. For this, the identifier will be the name of the form element followed by an unscore and an integer that will represent the sequence of the selection starting from zero (`name_0=optionA&name_1=optionB&...`).
