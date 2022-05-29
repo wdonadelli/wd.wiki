@@ -67,9 +67,9 @@ The information sent in the submission of fields that can have multiple possibil
 
 File field submission occurs differently.
 
-The form identifier (see see [Name and Value](#name-and-value)) will register the number of files informed in the respective field (an integer). The data packet containing the information of each file will be sent individually and its identifier in the submission will be the field identifier followed by an underscore and an integer (from zero) that will represent the selection sequence.
+The form identifier (see [Name and Value](#name-and-value)) will register the number of files informed in the respective field (an integer). The data packet containing the information of each file will be sent individually and its identifier in the submission will be the field identifier followed by an underscore and an integer (from zero) that will represent the selection sequence.
 
-For example, if the form field name is _myFiles_ and three files (A, B and C) are selected for submission, the identifier **myFiles** will contain the value _3_ (number of files), **myFiles_0** will contain the data package from file _A_, **myFiles_1** the data package from file _B_, and **myFiles_** the data package from file _C_.
+For example, if the form field name is _myFiles_ and three files (_A_, _B_ and _C_) are selected for submission, the identifier **myFiles** will contain the value _3_ (number of files), **myFiles_0** will contain the data package from _file A_, **myFiles_1** the data package from _file B_, and **myFiles_** the data package from _file C_.
 
 If no file is selected for submission, the identifier **myFiles** would have the value _0_ and no data packets (identifiers **myFile_#**) would be sent in the request.
 
