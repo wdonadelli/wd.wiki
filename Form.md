@@ -43,7 +43,7 @@ The form elements that are able to be sent as data packets in requests are:
 - The **Format** column indicates which formats are accepted by the library for the respective form type, if no value is specified, it will obey browser rules.
 - The **Blank** column indicates whether the data will be sent when the data is blank or not selected.
 - The **Sent** column indicates the format of the data that will be submitted in the request, if valid. The _Default_ value indicates that the information sent is that obtained by the _value_ attribute.
-- The **Validator** column indicates whether the library does any verification of the value in order to invalidate it and not allow submission.
+- The **Validator** column indicates whether the library does any verification of the value in order to invalidate it and not allow submission. If there is a validator in the request, the submitted value may have its appropriate format, without prejudice to its validity, to be sent.
 
 <!-- [https://w3c.github.io/html-reference/datatypes.html](https://w3c.github.io/html-reference/datatypes.html) (_Accessed on 2022-04-20_). -->
 
@@ -55,9 +55,11 @@ The following formats are supported for data verification purposes for date and 
 - **date**: Any date value recognized by the library (see [WD JS Date Tools](WD-JS-Date-Tools)).
 - **time**: Any time value recognized by the library (see [WD JS Time Tools](WD-JS-Time-Tools)).
 - **month**: Accepted formats are _YYYY-MM_, _MM/YYYY_ and _MM.YYYY_.
-- **week**: Accepted formats are _YYYY-Www_ and _ww, YYYY_.
+- **week**: Accepted formats are _YYYY-Www_ and _ww, YYYY_ (comma followed by a blank space.).
 
 See [WD ATTR Mask Tool](WD-ATTR-Mask-Tool).
+
+When the browser has a built-in field validator, the accepted values will be those defined by the browser.
 
 ### Multiple
 
