@@ -45,7 +45,7 @@ The form elements that are able to be sent as data packets in requests are:
 - The **Sent** column indicates the format of the data that will be submitted in the request, if valid. The _Default_ value indicates that the information sent is that obtained by the _value_ attribute.
 - The **Validator** column indicates whether the library does any verification of the value in order to invalidate it and not allow submission.
 
-<!-- [https://w3c.github.io/html-reference/datatypes.html](https://w3c.github.io/html-reference/datatypes.html) (_Accessed on 2022-04-20_) -->.
+<!-- [https://w3c.github.io/html-reference/datatypes.html](https://w3c.github.io/html-reference/datatypes.html) (_Accessed on 2022-04-20_). -->
 
 ### Date-Time
 
