@@ -47,6 +47,8 @@ The form elements that are able to be sent as data packets in requests are:
 
 <!-- [https://w3c.github.io/html-reference/datatypes.html](https://w3c.github.io/html-reference/datatypes.html) (_Accessed on 2022-04-20_). -->
 
+When the browser has a built-in field validator, the accepted values will be those defined by the browser.
+
 ### Date-Time
 
 The following formats are supported for data verification purposes for date and time form elements:
@@ -58,8 +60,6 @@ The following formats are supported for data verification purposes for date and 
 - **week**: Accepted formats are _YYYY-Www_ and _ww, YYYY_ (comma followed by a blank space.).
 
 See [WD ATTR Mask Tool](WD-ATTR-Mask-Tool).
-
-When the browser has a built-in field validator, the accepted values will be those defined by the browser.
 
 ### Multiple
 
