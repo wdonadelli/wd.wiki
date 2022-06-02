@@ -2,8 +2,8 @@
 
 - [Definitions](Definitions)
 - [Form Elements](Form)
+- [Tools](Tools)
 - [Types](Types)
-- [Structure](Structure)
 
 ### [WD JavaScript Tools](WD-JavaScript-Tools)
 

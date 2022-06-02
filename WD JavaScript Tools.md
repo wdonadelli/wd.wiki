@@ -21,15 +21,19 @@ For types _null_, _undefined_, _function_, _boolean_, _object_, _regexp_ and _un
 
 To find the description of the tools presented in this section, it is recommended that you read the following topics:
 
-- [Form Section](Form)
-- [Project Versioning Rule](WD-Release-Notes#project-versioning-rule)
-- [Shared Methods and Attributes](Structure#js-shared-methods-and-attributes)
-- [Static Methods and Attributes](Structure#js-static-methods-and-attributes)
-- [Types Section](Types)
+- [Form](Form)
+- [Tools: Shared](Tools#shared)
+- [Tools: Static](Tools#static)
+- [Types](Types)
+- [Versioning Rules](WD-Release-Notes#project-versioning-rule)
 
-## JS Static Methods and Attributes
+## Static Methods and Attributes
 
 ### device
+
+```js
+wd.device
+```
 
 The values returned from _device_ attribute are:
 
@@ -39,27 +43,25 @@ The values returned from _device_ attribute are:
 |tablet|For screen sizes from 600 to 767px (`>= 600 && < 768`).|
 |phone|For screen sizes smaller than 600px (`< 600`).|
 
-```js
-wd.device; /* return phone, desktop or tablet (Depends on screen size) */
-```
-
 ### lang
 
-See [Structure](Structure#js-static-methods-and-attributes).
-
 ```js
-wd.lang;  /* returns, for example, pt-BR, en-US... */
+wd.lang
 ```
+
+Returns, for example, pt-BR, en-US...
 
 ### now
 
-See [Structure](Structure#js-static-methods-and-attributes).
+```js
+wd.now
+```
 
 ```js
-let current = new Date();
-
 wd.now;
+
 /* It is similar to */
+let current = new Date();
 wd(current.toTimeString().split(" ")[0]));
 /* only if the toTimeString method returns a String that starts with the format "HH:MM:SS " */
 ```
@@ -104,13 +106,15 @@ wd(document.querySelectorAll("div"));
 
 ### today
 
-See [Structure](Structure#js-static-methods-and-attributes).
+```js
+wd.today
+```
 
 ```js
-let current = new Date();
-
 wd.today;
+
 /* It is similar to */
+let current = new Date();
 wd(current);
 ```
 
@@ -155,17 +159,19 @@ Any other value returns `null`.
 
 ### version
 
-See [Structure](Structure#js-static-methods-and-attributes) and [Release Notes](WD-Release-Notes#project-versioning-rule).
-
 ```js
-wd.version;  /* Returns the library version */
+wd.version
 ```
 
-## JS Shared Methods and Attributes
+Returns the library version according to [versioning rules](WD-Release-Notes#project-versioning-rule).
+
+## Shared Methods and Attributes
 
 ### finite
 
-See [Structure](Structure#js-shared-methods-and-attributes).
+```js
+wd.finite
+```
 
 ```js
 let a = wd("15/04/2010");
@@ -278,8 +284,7 @@ a.send("file?value="+a.toString(), null, "GET");
 
 If the data type is `number`, the [valueOf](#valueof) method will be used instead of [toString](#tostring).
 
-If the data type is `dom`, the information sent will be that available in HTML form elements (see [Form Elements](Form)).
-
+If the data type is `dom`, the information sent will be that available in HTML form elements (see [Form](Form) Section).
 
 ```html
 <form>
@@ -318,14 +323,13 @@ a.signal("Message Title.");
 
 ![Image with the example of a message box using the method.](images/signal.png)
 
-
 ### toString
 
 ```js
 wd(value).toString()
 ```
 
-See [Types](Types#values-and-strings) and [Structure](Structure#js-shared-methods-and-attributes).
+See [Types](Types#values-and-strings).
 
 ```js
 let a = wd("10:40");
@@ -334,7 +338,11 @@ a.toString(); /* returns "10:40:00" */
 
 ### type
 
-See [Structure](Structure#js-shared-methods-and-attributes) and [Types](Types).
+```js
+wd(value).type
+```
+
+See [Structure](Tools#js-shared-methods-and-attributes) and [Types](Types).
 
 ```js
 let a = wd("15/04/2010");
@@ -351,7 +359,7 @@ c.type;   /* returns "number" */
 wd(value).valueOf()
 ```
 
-See [Types](Types#values-and-strings) and [Structure](Structure#js-shared-methods-and-attributes).
+See [Types](Types#values-and-strings) and [Structure](Tools#js-shared-methods-and-attributes).
 
 ```js
 let a = wd("10:40");
