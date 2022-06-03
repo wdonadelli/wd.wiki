@@ -7,65 +7,188 @@ The time zone effects are disregarded and the value of the argument take the fol
 - `"DD/MM/YYYY"`
 - JavaScript Date Object
 
-The values have the following definitions:
-
-|Code|Description|
-|:--:|:----------|
-|`"YYYY"`|Four-digit year (integer from 0001 to 9999).|
-|`"MM"`|Month with two digits (integer from 01 to 12).|
-|`"DD"`|Day with two digits (integer from 01 to 31). |
-
 The textual representation of the date must be a valid date, otherwise it will not be treated as a date and a different object will be returned.
 
 The initial value can be modified by attributes.
 
-### Definitions
+To find the description of the tools presented in this section, it is recommended that you read the following topics:
 
-|Value|Description|
-|:---:|:----------|
-|Integer|Integer.|
+- [Definitions: Date and Time](Definitions#date-and-time)
+- [Static: lang](WD-JavaScript-Tools#lang)
+- [Tools: Date](Tools#date)
 
-## Attributes
-
-|Name|Returns|Type|Descrition|
-|:--:|:-----:|:--:|:---------|
-|`day`|Integer|Setter/Getter|Get/Set the day value (1-31).|
-|`d`|Integer|Setter/Getter|Shortcut to `day`.|
-|`month`|Integer|Setter/Getter|Get/Set the month value (1-12).|
-|`m`|Integer|Setter/Getter|Shortcut to `month`.|
-|`year`|Integer|Setter/Getter|Get/Set the year value (1-9999).|
-|`y`|Integer|Setter/Getter|Shortcut to `year`.|
-|`length`|Integer|Getter|Returns the number of days in the year (365/366).|
-|`shortMonth`|String|Getter|Returns the textual abbreviation of the month.|
-|`longMonth`|String|Getter|Returns the textual value of the month.|
-|`shortDay`|String|Getter|Returns the textual abbreviation of the day of the week.|
-|`longDay`|String|Getter|Returns the textual value of the day of the week.|
-|`today`|Integer|Getter|Returns the numeric value of the day of the week, from Sunday to Saturday (1-7).|
-|`size`|Integer|Getter|Returns the number of days in the month.|
-|`workingYear`|Integer|Getter|Returns the total number of working days in the year (without Saturdays and Sundays).|
-|`working`|Integer|Getter|Returns the number of working days until the date entered.|
-|`days`|Integer|Getter|Returns the number of days until the given date.|
-|`week`|Integer|Getter|Returns the week number of the given date.|
-
-The reference for the return of attributes `shortMonth`, `longMonth`, `shortDay` and `longDay` is the location defined by [`wd.lang`](WD-JavaScript-Tools#wd-static-methods-and-properties).
+## day
 
 ```js
-let a = wd("15/04/2010");
-a.day = 30;
-a.day;        /* return 30 */
-a.toString(); /* return 2010-04-30 */
-a.day = 31;
-a.day;        /* return 1 */
-a.toString(); /* return 2010-05-01 */
+wd(date).day
+/* shortcut */
+wd(date).d
 ```
 
-## Methods
+```js
+let a = wd("2010-04-15");
+a.day = 30;
+a.day;        /* return 30 */
+a.toString(); /* return "2010-04-30" */
+a.day = 31;
+a.day;        /* return 1 */
+a.toString(); /* return "2010-05-01" */
+```
 
-|Name|Returns|Type|Descrition|
-|:--:|:-----:|:--:|:---------|
-|[format](#format)|String|Function|Returns custom information.|
+## days
 
-### format
+```js
+wd(date).days
+```
+
+```js
+let a = wd("2010-01-01");
+let b = wd("2010-12-31");
+let c = wd("2010-04-15");
+a.days; /* returns 1 */
+b.days; /* returns 365 */
+c.days; /* returns 105 */
+```
+
+## length
+
+```js
+wd(date).length
+```
+
+```js
+let a = wd("2010-01-01");
+let b = wd("2020-12-31");
+a.lenght; /* returns 365 */
+b.length; /* returns 366 */
+```
+
+## longDay
+
+```js
+wd(date).longDay
+```
+
+The reference location for the tool's return is the [lang](WD-JavaScript-Tools#lang) static attribute and its value depends on the behavior of the browser.
+
+
+```js
+/* if wd.lang == "en-US" */
+let a = wd("2010-04-15");
+a.longDay; /* returns "Thursday" */
+```
+
+## longMonth
+
+```js
+wd(date).longMonth
+```
+
+The reference location for the tool's return is the [lang](WD-JavaScript-Tools#lang) static attribute and its value depends on the behavior of the browser.
+
+```js
+/* if wd.lang == "en-US" */
+let a = wd("2010-04-15");
+a.longMonth; /* returns "April" */
+```
+
+## month
+
+```js
+wd(date).month
+/* shortcut */
+wd(date).m
+```
+
+## shortDay
+
+```js
+wd(date).shortDay
+```
+
+The reference location for the tool's return is the [lang](WD-JavaScript-Tools#lang) static attribute and its value depends on the behavior of the browser.
+
+```js
+/* if wd.lang == "en-US" */
+let a = wd("2010-04-15");
+a.shortDay; /* returns "Thu" */
+```
+
+## shortMonth
+
+```js
+wd(date).shortMonth
+```
+
+The reference location for the tool's return is the [lang](WD-JavaScript-Tools#lang) static attribute and its value depends on the behavior of the browser.
+
+```js
+/* if wd.lang == "en-US" */
+let a = wd("2010-04-15");
+a.shortMonth; /* returns "Apr" */
+```
+
+## size
+
+```js
+wd(date).size
+```
+
+```js
+let a = wd("2010-01-01");
+let b = wd("2010-04-01");
+let c = wd("2010-02-01");
+let d = wd("2020-02-01");
+a.size; /* returns 31 */
+b.size; /* returns 30 */
+c.size; /* returns 28 */
+d.size; /* returns 29 */
+```
+
+## today
+
+```js
+wd(date).today
+```
+
+## week
+
+```js
+wd(date).week
+```
+
+## working
+
+```js
+wd(date).working
+```
+
+## workingYear
+
+```js
+wd(date).workingYear
+```
+
+## year
+
+```js
+wd(date).year
+/* shortcut */
+wd(date).y
+```
+
+
+
+
+
+
+
+
+
+
+
+
+## format
 
 ```js
 wd(date).format(str)

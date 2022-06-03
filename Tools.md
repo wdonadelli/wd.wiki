@@ -21,6 +21,30 @@ For additional information, access the link related to each tool.
 |[tgl](WD-JS-Array-Tools#tgl)|Array|Function|Toggles the existence of items in the array.|
 |[unique](WD-JS-Array-Tools#unique)|Array|Getter|Returns the array with no repeated values.|
 
+## Date
+
+|Name|Returns|Type|Descrition|
+|:--:|:-----:|:--:|:---------|
+|[day](WD-JS-Date-Tools#day)|Integer|Setter/Getter|Get/Set the day value (1-31).|
+|[d](WD-JS-Date-Tools#day)|Integer|Setter/Getter|Shortcut to _day_.|
+|[days](WD-JS-Date-Tools#days)|Integer|Getter|Returns the number of days until the given date.|
+|[format](WD-JS-Date-Tools#format)|String|Function|Returns custom information.|
+|[length](WD-JS-Date-Tools#length)|Integer|Getter|Returns the number of days in the year (365/366).|
+|[longDay](WD-JS-Date-Tools#format)|String|Getter|Returns the textual value of the day of the week.|
+|[longMonth](WD-JS-Date-Tools#longmonth)|String|Getter|Returns the textual value of the month.|
+|[month](WD-JS-Date-Tools#month)|Integer|Setter/Getter|Get/Set the month value (1-12).|
+|[m](WD-JS-Date-Tools#month)|Integer|Setter/Getter|Shortcut to _month_.|
+|[shortDay](WD-JS-Date-Tools#shortday)|String|Getter|Returns the textual abbreviation of the day of the week.|
+|[shortMonth](WD-JS-Date-Tools#shortmonth)|String|Getter|Returns the textual abbreviation of the month.|
+|[size](WD-JS-Date-Tools#size)|Integer|Getter|Returns the number of days in the month.|
+|[today](WD-JS-Date-Tools#today)|Integer|Getter|Returns the numeric value of the day of the week, from Sunday to Saturday (1-7).|
+|[week](WD-JS-Date-Tools#week)|Integer|Getter|Returns the week number of the given date.|
+|[working](WD-JS-Date-Tools#working)|Integer|Getter|Returns the number of working days until the date entered.|
+|[workingYear](WD-JS-Date-Tools#workingyear)|Integer|Getter|Returns the total number of working days in the year (without Saturdays and Sundays).|
+|[year](WD-JS-Date-Tools#year)|Integer|Setter/Getter|Get/Set the year value (1-9999).|
+|[y](WD-JS-Date-Tools#year)|Integer|Setter/Getter|Shortcut to _year_.|
+
+
 ## Shared
 
 |Name|Returns|Type|Descrition|

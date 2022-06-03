@@ -323,7 +323,7 @@ a.search(-2); /* returns null */
 wd(array).sort
 ```
 
-The macro sorting occurs by groups separated by types in the following order: number, time, date, text, boolean, null, dom, array, object, function, regexp, undefined and unknown. Micro-ordering takes place within each group.
+The macro sorting occurs by groups separated by [types](Types#type) in the following order: _number_, _time_, _date_, _text_, _boolean_, _null_, _dom_, _array_, _object_, _function_, _regexp_, _undefined_ and _unknown_. Micro-ordering takes place within each group.
 
 ```js
 let list = wd([2, 4, 1, 5, 4]);
@@ -374,7 +374,7 @@ a.tgl(1,5); /* returns [2,2,3,5] */
 wd(array).unique
 ```
 
-The _unique_ tool compares identical elements only, that is, _1_ is different from _"1"_, keeping both.
+The _unique_ tool compares identical elements only, that is, `1` is different from `"1"`, keeping both.
 
 ```js
 let list = wd([2, 4, 1, 5, 4, "4"]);
