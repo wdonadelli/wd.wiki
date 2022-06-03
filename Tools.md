@@ -1,10 +1,12 @@
-# Tools: Methods and Attributes
+# Tools
 
 In this section, the structure of the entire library is presented, containing the description of all its tools.
 
 For additional information, access the link related to each tool.
 
-## Array
+## JS Methods and Attributes
+
+### Array
 
 |Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:---------|
@@ -21,7 +23,7 @@ For additional information, access the link related to each tool.
 |[tgl](WD-JS-Array-Tools#tgl)|Array|Function|Toggles the existence of items in the array.|
 |[unique](WD-JS-Array-Tools#unique)|Array|Getter|Returns the array with no repeated values.|
 
-## Date
+### Date
 
 |Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:---------|
@@ -45,7 +47,7 @@ For additional information, access the link related to each tool.
 |[y](WD-JS-Date-Tools#year)|Integer|Setter/Getter|Shortcut to _year_.|
 
 
-## Shared
+### Shared
 
 |Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:----------|
@@ -57,7 +59,7 @@ For additional information, access the link related to each tool.
 |[type](WD-JavaScript-Tools#type)|String|Getter|Returns the nature of the value (see [Types](Types#type)).|
 |[valueOf](WD-JavaScript-Tools#valueof)|Number|Function|Returns the numeric representation of the element.|
 
-## Static
+### Static
 
 |Name|Returns|Type|Description|
 |:--:|:-----:|:--:|:----------|
