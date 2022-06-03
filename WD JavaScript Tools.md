@@ -170,7 +170,7 @@ Returns the library version according to [versioning rules](WD-Release-Notes#pro
 ### finite
 
 ```js
-wd.finite
+wd(value).finite
 ```
 
 ```js
@@ -198,7 +198,6 @@ If the browser does not contemplate such a task, the [signal](#signal) method is
 let a = wd("Notification content.");
 a.notify("Notification Title.");
 ```
-
 
 ### send
 
@@ -257,7 +256,7 @@ function printf(x) {
 wd(value).send("MyFile.txt", printf, "GET");
 ```
 
-If the form is not validated (See [vform](WD-JS-DOM-Tools#vform)) or if a mistake is identified **prior** to sending the data, the method will return `false`, otherwise, `true`.
+If the form is not validated (See [DOM:vform](WD-JS-DOM-Tools#vform)) or if a mistake is identified **prior** to sending the data, the method will return `false`, otherwise, `true`.
 
 #### Data Package
 
@@ -267,7 +266,7 @@ The default behavior is to send the result of the [toString](#tostring) method a
 
 If the method is of type `GET`, the data packet will be sent along with the file name followed by the value "_?value=data_", where _data_ is the data packet ([toString](#tostring)).
 
-If the send method is `POST`, the data will be stored in a `FormData` object. If the browser does not support the quoted object, the data packet will be sent as in the GET method (see [form](WD-JS-DOM-Tools#form) method).
+If the send method is `POST`, the data will be stored in a `FormData` object. If the browser does not support the quoted object, the data packet will be sent as in the GET method (see [DOM: form](WD-JS-DOM-Tools#form) method).
 
 ```js
 let a = wd(data);
@@ -284,7 +283,7 @@ a.send("file?value="+a.toString(), null, "GET");
 
 If the data type is `number`, the [valueOf](#valueof) method will be used instead of [toString](#tostring).
 
-If the data type is `dom`, the information sent will be that available in HTML form elements (see [Form](Form) Section).
+If the data type is `dom`, the information sent will be that available in HTML form elements (see [Form Section](Form)).
 
 ```html
 <form>
@@ -329,7 +328,7 @@ a.signal("Message Title.");
 wd(value).toString()
 ```
 
-See [Types](Types#values-and-strings).
+See [Types: Values and Strings](Types#values-and-strings).
 
 ```js
 let a = wd("10:40");
@@ -342,7 +341,7 @@ a.toString(); /* returns "10:40:00" */
 wd(value).type
 ```
 
-See [Structure](Tools#js-shared-methods-and-attributes) and [Types](Types).
+See [Types: type](Types#type).
 
 ```js
 let a = wd("15/04/2010");
@@ -359,7 +358,7 @@ c.type;   /* returns "number" */
 wd(value).valueOf()
 ```
 
-See [Types](Types#values-and-strings) and [Structure](Tools#js-shared-methods-and-attributes).
+See [Types: Values and Strings](Types#values-and-strings).
 
 ```js
 let a = wd("10:40");

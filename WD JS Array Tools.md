@@ -4,55 +4,12 @@ There is no reference to the original array, that is, the object will create a c
 
 The initial value cannot be modified by methods or attributes.
 
-## Attributes
+To find the description of the tools presented in this section, it is recommended that you read the following topics:
 
-|Name|Returns|Type|Descrition|
-|:--:|:-----:|:--:|:---------|
-|`sort`|Array|Getter|Returns the sorted array (ascending order).|
-|`unique`|Array|Getter|Returns the array with no repeated values.|
+- [Tools: Array](Tools#array)
+- [Types](Types)
 
-The macro sorting occurs by groups separated by types in the following order: number, time, date, text, boolean, null, dom, array, object, function, regexp, undefined and unknown (see [type](WD-JavaScript-Tools#inherited-attributes) attribute). Micro-ordering takes place within each group.
-
-
-```js
-let list = wd([2, 4, 1, 5, 4]);
-list.sort;   /* returns [1, 2, 4, 4, 5] */
-list.unique; /* returns [2, 4, 1, 5] */
-
-let data = [
-	"11:24 AM", "2020-03-10", 30, "John",
-	"10:24pm", "03/09/2020", "5!", "Mary",
-	"21:23:01", "11.03.2020", "40%", "Paul",
-	"00:01", "07.04.1999", -30, "Lisa",
-	"24:00", "07/04/1999", -30.1, "Alfred"
-];
-
-let list2 = wd(data);
-list2.sort;
-/* returns [
-	-30.1​, -30​, "40%"​, 30​, "5!"​,
-	"24:00"​, "00:01"​, "11:24 AM"​, "21:23:01"​, "10:24pm"​,
-	"07/04/1999"​, "07.04.1999"​, "2020-03-10"​, "03/09/2020"​, "11.03.2020"​,
-	"Alfred"​, "John"​, "Lisa"​, "Mary"​, "Paul"
-] */
-```
-
-## Methods
-
-|Name|Returns|Type|Descrition|
-|:--:|:-----:|:--:|:---------|
-|[add](#add)|Array|Function|Append items to the array.|
-|[cell](#cell)|Array|Function|Gets a list of values contained in a matrix from their addresses.|
-|[check](#check)|Boolean|Function|Checks if all values provided as an argument are present in the array.|
-|[count](#count)|Integer|Function|Indicates the number of times a value appears in the array.|
-|[data](#data)|Object|Function|Displays statistical data about the values contained in the matrix.|
-|[del](#del)|Array|Function|Remove items from array.|
-|[item](#item)|Integer|Function|Returns the specified item or array length.|
-|[rpl](#rpl)|Array|Function|Replaces items in the array.|
-|[search](#search)|Array|Function|Finds the indices of the entered value.|
-|[tgl](#tgl)|Array|Function|Toggles the existence of items in the array.|
-
-### add
+## add
 
 ```js
 wd(array).add(item, ...)
@@ -62,14 +19,13 @@ wd(array).add(item, ...)
 |:------:|:--:|:-------:|:----------|
 |`item`|Any|Yes|Values to be added.|
 
-
 ```js
 let a = wd([1,2,1,2,3]);
 a.add(100);   /* returns [1,2,1,2,3,100] */
 a.add(20,10); /* returns [1,2,1,2,3,20,10] */
 ```
 
-### cell
+## cell
 
 ```js
 wd(matrix).cell(address, ...)
@@ -116,7 +72,7 @@ a.cell("0:1-2");          /* returns ["01","02"] */
 a.cell("0:1-2", "3:0-2"); /* returns ["01","02","30","31","32"] */
 ```
 
-### check
+## check
 
 ```js
 wd(array).check(item, ...)
@@ -133,7 +89,7 @@ a.check(2,1); /* returns true */
 a.check(-2);  /* returns false */
 ```
 
-### count
+## count
 
 ```js
 wd(array).count(value)
@@ -150,7 +106,7 @@ a.count(2); /* returns 2 */
 a.count(5); /* returns 0 */
 ```
 
-### data
+## data
 
 ```js
 wd(matrix).data(x, y)
@@ -163,7 +119,7 @@ wd(matrix).data(x, y)
 
 The returned value is an object containing attributes and a method whose values return statistical data. There are information that depend only on the `x` argument and others that also depend on the `y` argument.
 
-#### Simple Statistical Data (x only)
+### Simple Statistical Data (x only)
 
 |Name|Returns|Type|Description|
 |:--:|:-----:|:--:|:----------|
@@ -199,7 +155,7 @@ a.data(0).dev("geo"); /* return 1.711060379917402 */
 
 The `dev` method has a mandatory argument (`String`) that must inform the parameter to calculate the standard deviation. This parameter is the attribute name. For example, to obtain the standard deviation of the arithmetic mean, the name of the respective attribute (`"avg"`) must be used as an argument.
 
-#### Complex Statistical Data (x and y)
+### Complex Statistical Data (x and y)
 
 |Name|Returns|Type|Description|
 |:--:|:-----:|:--:|:----------|
@@ -288,7 +244,7 @@ Returns {
 */
 ```
 
-### del
+## del
 
 ```js
 wd(array).del(item, ...)
@@ -304,7 +260,7 @@ a.del(2);   /* returns [1,1,3] */
 a.del(2,1); /* returns [3] */
 ```
 
-### item
+## item
 
 ```js
 wd(array).item(index)
@@ -327,7 +283,7 @@ a.item();   /* returns 5 (length) */
 a.item(9);  /* returns default value (undefined) */
 ```
 
-### rpl
+## rpl
 
 ```js
 wd(array).rpl(item, value)
@@ -344,7 +300,7 @@ a.rpl(2,9);  /* returns [1,9,1,9,3] */
 a.rpl(7);    /* returns [1,2,1,2,3] */
 ```
 
-### search
+## search
 
 ```js
 wd(array).search(value)
@@ -361,8 +317,37 @@ let a = wd([1,2,1,2,3]);
 a.search(2);  /* returns [1,3] */
 a.search(-2); /* returns null */
 ```
+## sort
 
-### tgl
+```js
+wd(array).sort
+```
+
+The macro sorting occurs by groups separated by types in the following order: number, time, date, text, boolean, null, dom, array, object, function, regexp, undefined and unknown. Micro-ordering takes place within each group.
+
+```js
+let list = wd([2, 4, 1, 5, 4]);
+list.sort;   /* returns [1, 2, 4, 4, 5] */
+
+let data = [
+	"11:24 AM", "2020-03-10", 30, "John",
+	"10:24pm", "03/09/2020", "5!", "Mary",
+	"21:23:01", "11.03.2020", "40%", "Paul",
+	"00:01", "07.04.1999", -30, "Lisa",
+	"24:00", "07/04/1999", -30.1, "Alfred"
+];
+
+let list2 = wd(data);
+list2.sort;
+/* returns [
+	-30.1​, -30​, "40%"​, 30​, "5!"​,
+	"24:00"​, "00:01"​, "11:24 AM"​, "21:23:01"​, "10:24pm"​,
+	"07/04/1999"​, "07.04.1999"​, "2020-03-10"​, "03/09/2020"​, "11.03.2020"​,
+	"Alfred"​, "John"​, "Lisa"​, "Mary"​, "Paul"
+] */
+```
+
+## tgl
 
 ```js
 wd(array).tgl(item, ...)
@@ -381,4 +366,17 @@ let a = wd([1,2,1,2,3]);
 a.tgl(5,4); /* returns [1,2,1,2,3,5,4] */
 a.tgl(1);   /* returns [2,2,3] */
 a.tgl(1,5); /* returns [2,2,3,5] */
+```
+
+## unique
+
+```js
+wd(array).unique
+```
+
+The _unique_ tool compares identical elements only, that is, _1_ is different from _"1"_, keeping both.
+
+```js
+let list = wd([2, 4, 1, 5, 4, "4"]);
+list.unique; /* returns [2, 4, 1, 5, "4"] */
 ```
