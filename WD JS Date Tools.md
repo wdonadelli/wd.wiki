@@ -208,7 +208,7 @@ for (let i = 0; i < 8; i++) {
 	date.d++;
 }
 console.log(data);
-/* returns */
+/* returns
 {
 	Thursday:  5,
 	Friday:    6,
@@ -217,7 +217,7 @@ console.log(data);
 	Monday:    2,
 	Tuesday:   3,
 	Wednesday: 4
-}
+} */
 ```
 
 ## week
@@ -239,7 +239,7 @@ for (let i = 0; i < 32; i++) {
 	date.d++;
 }
 console.log(data);
-/* returns */
+/* returns
 {
 	week_0: {                                             Fri:  1, Sat:  2},
 	week_1: {Sun:  3, Mon:  4, Tue:  5, Wed:  6, Thu:  7, Fri:  8, Sat:  9},
@@ -247,7 +247,7 @@ console.log(data);
 	week_3: {Sun: 17, Mon: 18, Tue: 19, Wed: 20, Thu: 21, Fri: 22, Sat: 23},
 	week_4: {Sun: 24, Mon: 25, Tue: 26, Wed: 27, Thu: 28, Fri: 29, Sat: 30},
 	week_5: {Sun: 31, Mon:  1}
-}
+} */
 ```
 
 ## working
@@ -267,7 +267,7 @@ for (let i = 0; i < 12; i++) {
 	date.d++;
 }
 console.log(data);
-/* returns */
+/* returns
 {
 	2010_01_01: "1 (Fri)",
 	2010_01_02: "1 (Sat)",
@@ -281,7 +281,7 @@ console.log(data);
 	​2010_01_10: "6 (Sun)",
 	​2010_01_11: "7 (Mon)",
 	​2010_01_12: "8 (Tue)"
-}
+} */
 ```
 
 ## workingYear
@@ -298,8 +298,7 @@ for (let i = 0; i < 6; i++) {
 	date.y++;
 }
 console.log(data);
-/* returns */
-{2017: 260, 2018: 261, 2019: 261, 2020: 262, 2021: 261, 2022: 260}
+/* returns {2017: 260, 2018: 261, 2019: 261, 2020: 262, 2021: 261, 2022: 260} */
 ```
 ## year
 
