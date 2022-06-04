@@ -1,6 +1,6 @@
 # WD JS DOM Tools
 
-This object promotes interaction with the "Document Object Model" (DOM) in order to save or dispense with the construction of small scripts.
+This object promotes interaction with the _Document Object Model_ (DOM) in order to save or dispense with the construction of small scripts.
 
 The initial value cannot be modified by methods or attributes.
 
@@ -17,6 +17,8 @@ To find the description of the tools presented in this section, it is recommende
 
 - [Form](Form)
 - [Tools: DOM](Tools#dom)
+- [$](JS-JavaScript-Tools#query-selector)
+- [$$](JS-JavaScript-Tools#query-selector-all)
 
 ## addHandler
 
@@ -194,7 +196,7 @@ a.css({
 });
 ```
 
-In the example above, all `div` elements will have the identifiers `css1` and `css2` added, the identifier `css3` removed, the identifiers `css4` and `css5` added, if they do not exist, otherwise they will be removed, and replaced the identifier `css6` by `css7` in the HTML attribute `class`.
+In the example above, all _div_ elements will have the identifiers `css1` and `css2` added, the identifier `css3` removed, the identifiers `css4` and `css5` added, if they do not exist, otherwise they will be removed, and replaced the identifier `css6` by `css7` in the HTML attribute `class`.
 
 
 ## data
@@ -286,9 +288,8 @@ wd(html).form(get)
 
 |Argument|Type|Mandatory|Description|
 |:------:|:--:|:-------:|:----------|
-|`get`|Boolean|No|Indicates whether the method of getting data is of type `GET` (default value is false).|
+|`get`|Boolean|No|Indicates whether the method of getting data is of type _GET_ (default value is `false`).|
 
-See the [send](WD-JavaScript-Tools#send) section for details on forms and the (vform)[#vform] attribute for identifying the validity of the element set.
 
 ```html
 <form>
@@ -299,10 +300,12 @@ See the [send](WD-JavaScript-Tools#send) section for details on forms and the (v
 ```
 
 ```js
-let f  = wd.$$("form > input");
+let f  = wd.$$("form *");
 f.form(true); /* returns "search=My%20Value&number=100" */
 f.form();     /* returns a FormData object */
 ```
+
+See the [send](WD-JavaScript-Tools#send) method, [vform](#vform] and [Form](Form) section.
 
 ## full
 
@@ -312,7 +315,7 @@ wd(html).full(exit)
 
 |Argument|Type|Mandatory|Description|
 |:------:|:--:|:-------:|:----------|
-|`exit`|Boolean|No|Sets the output of full screen mode. (default value is false).|
+|`exit`|Boolean|No|Sets the output of full screen mode. (default value is `false`).|
 
 Depending on where the method is called, the browser may reject execution.
 
@@ -334,12 +337,12 @@ The following attributes are returned by the `info` attribute:
 |:--:|:-----:|:--:|:---------|
 |`className`|String|Getter|Returns the value of the `class` HTML attribute.|
 |`index`|Integer|Getter|Element position relative to its siblings (from zero).|
-|`name`|String/Null|Getter|Returns the name of the form element (see [send](WD-JavaScript-Tools#send)).|
+|`name`|String/Null|Getter|Returns the name of the form element (see [Form Section](Form)).|
 |`table`|Matrix/Null|Getter|In case of a table, returns its data matrix (default value `null`).|
 |`tag`|String|Getter|Tag name.|
 |`text`|String|Getter|Textual content of the element (`textContent` attribute).|
-|`type`|String/Null|Getter|Returns the type of the form element (see [send](WD-JavaScript-Tools#send)).|
-|`value`|Any/Null|Getter|Returns the value of the form field (see [send](WD-JavaScript-Tools#send)).|
+|`type`|String/Null|Getter|Returns the type of the form element (see [Form Section](Form)).|
+|`value`|Any/Null|Getter|Returns the value of the form field (see [Form Section](Form)).|
 
 ```js
 let e1 = wd.$("label");
@@ -365,7 +368,6 @@ f.vform; /* returns false (number type: 100 > 10) */
 document.querySelector("input[type=number]").value = 5;
 f.vform; /* returns true (number type: 0 <= 5 <= 10) */
 ```
-
 
 ### item
 
@@ -465,14 +467,14 @@ wd(html).page(page, size)
 |`page`|Integer/String|Yes|Defines the range to be displayed.|
 |`size`|Integer|Yes|Sets the size of the range.|
 
-- if `size` < `0`, get the whole sample;
-- if `size` < `1`, get a fraction of the sample;
-- if `size` >= `1`, get the sample.
-- if `size` = `0`, it will be considered as 1 (minimum value);
-- if `page` < `0`, display the last group (page);
-- if `size` &times; `page` >= number of children, display last group;
-- if `page`= `"+"`, display the next group; and
-- if `page` = `"-"`, display the previous group.
+- if size &lt; 0, get the whole sample;
+- if size &lt; 1, get a fraction of the sample;
+- if size &#8925; 1, get the sample.
+- if size &equals; 0, it will be considered as 1 (minimum value);
+- if page &lt; 0, display the last group (page);
+- if size &times; page &#8925; number of children, display last group;
+- if page &equals; &plus;, display the next group; and
+- if page &equals; &minus;, display the previous group.
 
 ```html
 <ul id="list">
