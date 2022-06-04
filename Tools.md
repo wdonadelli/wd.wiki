@@ -4,6 +4,15 @@ In this section, the structure of the entire library is presented, containing th
 
 For additional information, access the link related to each tool.
 
+- [CSS Styles](#css-styles)
+- [HTML Attributes](#html-attributes)
+- [JS Methods and Attributes](#js-methods-and-attributes)
+
+
+## CSS Styles
+
+## HTML Attributes
+
 ## JS Methods and Attributes
 
 ### Array
@@ -40,7 +49,7 @@ For additional information, access the link related to each tool.
 |[shortMonth](WD-JS-Date-Tools#shortmonth)|String|Getter|Returns the textual abbreviation of the month.|
 |[size](WD-JS-Date-Tools#size)|Integer|Getter|Returns the number of days in the month.|
 |[today](WD-JS-Date-Tools#today)|Integer|Getter|Returns the numeric value of the day of the week, from Sunday to Saturday (1-7).|
-|[week](WD-JS-Date-Tools#week)|Integer|Getter|Returns the week number of the given date.|
+|[week](WD-JS-Date-Tools#week)|Integer|Getter|Returns the week number of the given date (from zero).|
 |[working](WD-JS-Date-Tools#working)|Integer|Getter|Returns the number of working days until the date entered.|
 |[workingYear](WD-JS-Date-Tools#workingyear)|Integer|Getter|Returns the total number of working days in the year (without Saturdays and Sundays).|
 |[year](WD-JS-Date-Tools#year)|Integer|Setter/Getter|Get/Set the year value (1-9999).|

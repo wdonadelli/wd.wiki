@@ -50,6 +50,45 @@ b.days; /* returns 365 */
 c.days; /* returns 105 */
 ```
 
+## format
+
+```js
+wd(date).format(str)
+```
+
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`str`|String|Yes|String containing the encoding to be displayed.|
+
+
+The argument consists of a string where an encoding will be inserted to display the object's data, building personalized information. Encoding are shortcuts for object attributes as below:
+
+|Code|Attribute|
+|:--:|:-------:|
+|`%d`|`day`|
+|`%D`|`day` (two digits)|
+|`@d`|`today`|
+|`@D`|`days`|
+|`#d`|`shortDay`|
+|`#D`|`longDay`|
+|`$d`|`working`|
+|`%m`|`month`|
+|`%M`|`month` (two digits)|
+|`@m`|`size`|
+|`#m`|`shortMonth`|
+|`#M`|`longMonth`|
+|`%y`|`year`|
+|`%Y`|`year` (four-digit)|
+|`@y`|`week`|
+|`@Y`|`length`|
+|`$y`|`workingYear`|
+
+```js
+let a = wd("15/04/2010");
+a.format("@D days have passed out of a total of @Y days.");
+/* Returns "105 days have passed out of a total of 365 days." */
+```
+
 ## length
 
 ```js
@@ -70,7 +109,6 @@ wd(date).longDay
 ```
 
 The reference location for the tool's return is the [lang](WD-JavaScript-Tools#lang) static attribute and its value depends on the behavior of the browser.
-
 
 ```js
 /* if wd.lang == "en-US" */
@@ -98,6 +136,16 @@ a.longMonth; /* returns "April" */
 wd(date).month
 /* shortcut */
 wd(date).m
+```
+
+```js
+let a = wd("2010-04-15");
+a.month = 5;
+a.month;      /* return 5 */
+a.toString(); /* return "2010-05-15" */
+a.month = 13;
+a.month;      /* return 1 */
+a.toString(); /* return "2011-01-15" */
 ```
 
 ## shortDay
@@ -151,10 +199,55 @@ d.size; /* returns 29 */
 wd(date).today
 ```
 
+```js
+/* if wd.lang == "en-US" */
+let data = {};
+let date = wd("2010-04-15");
+for (let i = 0; i < 8; i++) {
+	data[date.longDay] = date.today;
+	date.d++;
+}
+console.log(data);
+/* returns */
+{
+	Thursday:  5,
+	Friday:    6,
+	Saturday:  7,
+	Sunday:    1,
+	Monday:    2,
+	Tuesday:   3,
+	Wednesday: 4
+}
+```
+
 ## week
 
 ```js
 wd(date).week
+```
+
+```js
+/* if wd.lang == "en-US" */
+let data = {};
+let date = wd("2010-01-01");
+for (let i = 0; i < 32; i++) {
+	let id = "week_"+date.week;
+	let pt = date.shortDay;
+	if (!(id in data))
+		data[id] = {};
+	data[id][pt] = date.d;
+	date.d++;
+}
+console.log(data);
+/* returns */
+{
+	week_0: {                                             Fri:  1, Sat:  2},
+	week_1: {Sun:  3, Mon:  4, Tue:  5, Wed:  6, Thu:  7, Fri:  8, Sat:  9},
+	week_2: {Sun: 10, Mon: 11, Tue: 12, Wed: 13, Thu: 14, Fri: 15, Sat: 16},
+	week_3: {Sun: 17, Mon: 18, Tue: 19, Wed: 20, Thu: 21, Fri: 22, Sat: 23},
+	week_4: {Sun: 24, Mon: 25, Tue: 26, Wed: 27, Thu: 28, Fri: 29, Sat: 30},
+	week_5: {Sun: 31, Mon:  1}
+}
 ```
 
 ## working
@@ -163,12 +256,51 @@ wd(date).week
 wd(date).working
 ```
 
+```js
+/* if wd.lang == "en-US" */
+let data = {};
+let date = wd("2010-01-01");
+for (let i = 0; i < 12; i++) {
+	let id = date.toString().replace(/\-/g, "_");
+	let pt = date.working+" ("+date.shortDay+")";
+	data[id] = pt;
+	date.d++;
+}
+console.log(data);
+/* returns */
+{
+	2010_01_01: "1 (Fri)",
+	2010_01_02: "1 (Sat)",
+	​2010_01_03: "1 (Sun)",
+	​2010_01_04: "2 (Mon)",
+	​2010_01_05: "3 (Tue)",
+	​2010_01_06: "4 (Wed)",
+	​2010_01_07: "5 (Thu)",
+	​2010_01_08: "6 (Fri)",
+	​2010_01_09: "6 (Sat)",
+	​2010_01_10: "6 (Sun)",
+	​2010_01_11: "7 (Mon)",
+	​2010_01_12: "8 (Tue)"
+}
+```
+
 ## workingYear
 
 ```js
 wd(date).workingYear
 ```
 
+```js
+let data = {};
+let date = wd("2017-01-01");
+for (let i = 0; i < 6; i++) {
+	data["_"+date.y] = date.workingYear;
+	date.y++;
+}
+console.log(data);
+/* returns */
+{2017: 260, 2018: 261, 2019: 261, 2020: 262, 2021: 261, 2022: 260}
+```
 ## year
 
 ```js
@@ -177,52 +309,9 @@ wd(date).year
 wd(date).y
 ```
 
-
-
-
-
-
-
-
-
-
-
-
-## format
-
 ```js
-wd(date).format(str)
-```
-
-|Argument|Type|Mandatory|Description|
-|:------:|:--:|:-------:|:----------|
-|`str`|String|Yes|String containing the encoding to be displayed.|
-
-
-The argument consists of a string where an encoding will be inserted to display the object's data, building personalized information. Encoding are shortcuts for object attributes as below:
-
-|Code|Attribute|
-|:--:|:-------:|
-|`%d`|`day`|
-|`%D`|`day` (two digits)|
-|`@d`|`today`|
-|`@D`|`days`|
-|`#d`|`shortDay`|
-|`#D`|`longDay`|
-|`$d`|`working`|
-|`%m`|`month`|
-|`%M`|`month` (two digits)|
-|`@m`|`size`|
-|`#m`|`shortMonth`|
-|`#M`|`longMonth`|
-|`%y`|`year`|
-|`%Y`|`year` (four-digit)|
-|`@y`|`week`|
-|`@Y`|`length`|
-|`$y`|`workingYear`|
-
-```js
-let a = wd("15/04/2010");
-a.format("@D days have passed out of a total of @Y days.");
-/* Returns "105 days have passed out of a total of 365 days." */
+let a = wd("2010-04-15");
+a.year = 2020;
+a.year;       /* return 2020 */
+a.toString(); /* return "2020-04-15" */
 ```
