@@ -80,6 +80,24 @@ For additional information, access the link related to each tool.
 |[vform](WD-JS-DOM-Tools#vform)|Boolean|Getter|Checks the validity of the form element set.|
 |[vstyle](WD-JS-DOM-Tools#vstyle)|String|Function|Returns the style value, for the first element in the set, of the given attribute, if any, or _null_.|
 
+### Number
+
+|Name|Returns|Type|Descrition|
+|:--:|:-----:|:--:|:---------|
+|[abs](WD-JS-Number-Tools#fixed)|Number|Getter|Returns the absolute value.|
+|[byte](WD-JS-Number-Tools#fixed)|String|Getter|Transforms the number (integer) into byte format.|
+|[dec](WD-JS-Number-Tools#fixed)|Float|Getter|Returns the decimal value.|
+|[fixed](WD-JS-Number-Tools#fixed)|String|Function|Defines the minimum number of integers and decimal places.|
+|[frac](WD-JS-Number-Tools#fixed)|String|Getter|Returns the number in fraction format (approximate value up to 3 digits).|
+|[int](WD-JS-Number-Tools#fixed)|Integer|Getter|Returns the integer value.|
+|[locale](WD-JS-Number-Tools#locale)|String|Function|Displays the value in local format (see [wd.lang](WD-JavaScript-Tools#wd-static-methods-and-properties)).|
+|[ntype](WD-JS-Number-Tools#fixed)|String|Getter|Returns the type of number.|
+|[pow10](WD-JS-Number-Tools#pow10)|String|Function|Displays in scientific notation format.|
+|[round](WD-JS-Number-Tools#round)|Number|Function|Rounds the value.|
+|[str](WD-JS-Number-Tools#fixed)|String|Getter|Returns the number in simplified format.|
+|[test](WD-JS-Number-Tools#test)|Boolean|Function|Check the number type.|
+
+
 ### Shared
 
 |Name|Returns|Type|Descrition|

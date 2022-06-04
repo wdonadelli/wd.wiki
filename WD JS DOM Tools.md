@@ -344,6 +344,14 @@ The following attributes are returned by the `info` attribute:
 |`type`|String/Null|Getter|Returns the type of the form element (see [Form Section](Form)).|
 |`value`|Any/Null|Getter|Returns the value of the form field (see [Form Section](Form)).|
 
+```html
+<form>
+	<label>Label</label>
+	<input type="search" class="my-class" value="My Value" name="search" />
+	<input type="number" min="0" max="10" value="100" id="number" />
+</form>
+```
+
 ```js
 let e1 = wd.$("label");
 e1.info;
@@ -362,11 +370,6 @@ e3.info;
 /* returns {
 	tag: "input", value: 100, name: "number", type: "number", text: "", className: "", index: , table: null
 } */
-
-let f = wd.$$("form > *");
-f.vform; /* returns false (number type: 100 > 10) */
-document.querySelector("input[type=number]").value = 5;
-f.vform; /* returns true (number type: 0 <= 5 <= 10) */
 ```
 
 ### item
@@ -663,13 +666,12 @@ h.style(null); /* The style attribute of all div elements will have the clean at
 h.style(stl)   /* All div elements will have the styles defined by the argument. */
 ```
 
-
 ## vform
 
 ```js
 wd(html).vform
 ```
-The _vform_ attribute will return false if there are, within the element set, form fields with an invalid value, otherwise it will return true. See the [send](WD-JavaScript-Tools#send) section for details on forms.
+The _vform_ attribute will return `false` if there are, within the element set, form fields with an invalid value, otherwise it will return true. See the [send](WD-JavaScript-Tools#send) and [Form](Form) sextion.
 
 ```html
 <form>
@@ -680,31 +682,11 @@ The _vform_ attribute will return false if there are, within the element set, fo
 ```
 
 ```js
-let e1 = wd.$("label");
-e1.info;
-/* returns {
-	tag: "label", value: null, name: null, type: null, text: "Label", className: "", index: 0, table: null
-} */
-
-let e2 = wd.$("input[type=search]");
-e2.info;
-/* returns {
-	tag: "input", value: "My Value", name: "search", type: "search", text: "", className: "my-class", index: 1, table: null
-} */
-
-let e3 = wd.$("input[type=number]");
-e3.info;
-/* returns {
-	tag: "input", value: 100, name: "number", type: "number", text: "", className: "", index: , table: null
-} */
-
-let f = wd.$$("form > *");
+let f = wd.$$("form *");
 f.vform; /* returns false (number type: 100 > 10) */
 document.querySelector("input[type=number]").value = 5;
 f.vform; /* returns true (number type: 0 <= 5 <= 10) */
 ```
-
-
 
 ## vstyle
 
