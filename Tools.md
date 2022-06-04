@@ -26,8 +26,8 @@ For additional information, access the link related to each tool.
 |[data](WD-JS-Array-Tools#data)|Object|Function|Displays statistical data about the values contained in the matrix.|
 |[del](WD-JS-Array-Tools#del)|Array|Function|Remove items from array.|
 |[item](WD-JS-Array-Tools#item)|Integer|Function|Returns the specified item or array length.|
-|[rpl](#WD-JS-Array-Toolsrpl)|Array|Function|Replaces items in the array.|
-|[search](#WD-JS-Array-Toolssearch)|Array|Function|Finds the indices of the entered value.|
+|[rpl](WD-JS-Array-Tools#rpl)|Array|Function|Replaces items in the array.|
+|[search](WD-JS-Array-Tools#search)|Array|Function|Finds the indices of the entered value.|
 |[sort](WD-JS-Array-Tools#sort)|Array|Getter|Returns the sorted array (ascending order).|
 |[tgl](WD-JS-Array-Tools#tgl)|Array|Function|Toggles the existence of items in the array.|
 |[unique](WD-JS-Array-Tools#unique)|Array|Getter|Returns the array with no repeated values.|
@@ -55,6 +55,30 @@ For additional information, access the link related to each tool.
 |[year](WD-JS-Date-Tools#year)|Integer|Setter/Getter|Get/Set the year value (1-9999).|
 |[y](WD-JS-Date-Tools#year)|Integer|Setter/Getter|Shortcut to _year_.|
 
+### DOM
+
+|Name|Returns|Type|Descrition|
+|:--:|:-----:|:--:|:---------|
+|[addHandler](WD-JS-DOM-Tools#addHandler)|AUTO|Function|Adds triggers to the element set.|
+|[chart](WD-JS-DOM-Tools#chart)|Boolean|Function|Create 2D line and column charts.|
+|[css](WD-JS-DOM-Tools#css)|AUTO|Function|Handles the `class` HTML attribute.|
+|[data](WD-JS-DOM-Tools#data)|AUTO|Function|Handles the `dataset` attribute (`data-`).|
+|[delHandler](WD-JS-DOM-Tools#delHandler)|AUTO|Function|Removes triggers from the element set.|
+|[filter](WD-JS-DOM-Tools#filter)|AUTO|Function|Filters the child elements and display only those whose textual content matches the specified value.|
+|[form](WD-JS-DOM-Tools#form)|String/Object|Function|Gets the data package of HTML forms, if valid.|
+|[full](WD-JS-DOM-Tools#full)|AUTO|Function|Makes the first element of the set fullscreen.|
+|[info](WD-JS-DOM-Tools#info)|Object|Getter|Returns information about the first, if more than one, HTML element.|
+|[item](WD-JS-DOM-Tools#item)|Integer|Function|Returns the specified element or the length of the element list.|
+|[load](WD-JS-DOM-Tools#load)|AUTO|Function|Transforms textual HTML content into an HTML object and adds it to the specified element (similar to _innerHTML_).|
+|[nav](WD-JS-DOM-Tools#nav)|AUTO|Function|Defines display, hide, and navigation actions for elements.|
+|[page](WD-JS-DOM-Tools#page)|AUTO|Function|Defines a sequential range of child elements to display.|
+|[repeat](WD-JS-DOM-Tools#repeat)|AUTO|Function|Clones child elements from a reference list.|
+|[run](WD-JS-DOM-Tools#run)|AUTO|Function|It loops through all specified elements and runs a defined script.
+|[set](WD-JS-DOM-Tools#set)|AUTO|Function|Sets attributes or performs methods to group elements.|
+|[sort](WD-JS-DOM-Tools#sort)|AUTO|Function|Orders the child elements according to their textual content.|
+|[style](WD-JS-DOM-Tools#style)|AUTO|Function|Sets styles to the specified elements (HTML style attribute).|
+|[vform](WD-JS-DOM-Tools#vform)|Boolean|Getter|Checks the validity of the form element set.|
+|[vstyle](WD-JS-DOM-Tools#vstyle)|String|Function|Returns the style value, for the first element in the set, of the given attribute, if any, or _null_.|
 
 ### Shared
 

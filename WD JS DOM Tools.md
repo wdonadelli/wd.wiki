@@ -13,86 +13,12 @@ let a = wd(html);
 a.method1().method1().method2();
 ```
 
-## Attributes
+To find the description of the tools presented in this section, it is recommended that you read the following topics:
 
-|Name|Returns|Type|Descrition|
-|:--:|:-----:|:--:|:---------|
-|`info`|Object|Getter|Returns information about the first, if more than one, HTML element.|
-|`vform`|Boolean|Getter|Checks the validity of the form element set.|
+- [Form](Form)
+- [Tools: DOM](Tools#dom)
 
-The following attributes are returned by the `info` attribute:
-
-|Name|Returns|Type|Descrition|
-|:--:|:-----:|:--:|:---------|
-|`className`|String|Getter|Returns the value of the `class` HTML attribute.|
-|`index`|Integer|Getter|Element position relative to its siblings (from zero).|
-|`name`|String/Null|Getter|Returns the name of the form element (see [send](WD-JavaScript-Tools#send)).|
-|`table`|Matrix/Null|Getter|In case of a table, returns its data matrix (default value `null`).|
-|`tag`|String|Getter|Tag name.|
-|`text`|String|Getter|Textual content of the element (`textContent` attribute).|
-|`type`|String/Null|Getter|Returns the type of the form element (see [send](WD-JavaScript-Tools#send)).|
-|`value`|Any/Null|Getter|Returns the value of the form field (see [send](WD-JavaScript-Tools#send)).|
-
-The `vform` attribute will return false if there are, within the element set, form fields with an invalid value, otherwise it will return true. See the [send](WD-JavaScript-Tools#send) section for details on forms.
-
-```html
-<form>
-	<label>Label</label>
-	<input type="search" class="my-class" value="My Value" name="search" />
-	<input type="number" min="0" max="10" value="100" id="number" />
-</form>
-```
-
-```js
-let e1 = wd.$("label");
-e1.info;
-/* returns {
-	tag: "label", value: null, name: null, type: null, text: "Label", className: "", index: 0, table: null
-} */
-
-let e2 = wd.$("input[type=search]");
-e2.info;
-/* returns {
-	tag: "input", value: "My Value", name: "search", type: "search", text: "", className: "my-class", index: 1, table: null
-} */
-
-let e3 = wd.$("input[type=number]");
-e3.info;
-/* returns {
-	tag: "input", value: 100, name: "number", type: "number", text: "", className: "", index: , table: null
-} */
-
-let f = wd.$$("form > *");
-f.vform; /* returns false (number type: 100 > 10) */
-document.querySelector("input[type=number]").value = 5;
-f.vform; /* returns true (number type: 0 <= 5 <= 10) */
-```
-
-## Methods
-
-|Name|Returns|Type|Descrition|
-|:--:|:-----:|:--:|:---------|
-|[addHandler](#addHandler)|AUTO|Function|Adds triggers to the element set.|
-|[chart](#chart)|Boolean|Function|Create 2D line and column charts.|
-|[css](#css)|AUTO|Function|Handles the `class` HTML attribute.|
-|[data](#data)|AUTO|Function|Handles the `dataset` attribute (`data-`).|
-|[delHandler](#delHandler)|AUTO|Function|Removes triggers from the element set.|
-|[filter](#filter)|AUTO|Function|Filters the child elements and display only those whose textual content matches the specified value.|
-|[form](#form)|String/Object|Function|Gets the data package of HTML forms, if valid.|
-|[full](#full)|AUTO|Function|Makes the first element of the set fullscreen.|
-|[item](#item)|Integer|Function|Returns the specified element or the length of the element list.|
-|[load](#load)|AUTO|Function|Transforms textual HTML content into an HTML object and adds it to the specified element (similar to `innerHTML`).|
-|[nav](#nav)|AUTO|Function|Defines display, hide, and navigation actions for elements.|
-|[page](#page)|AUTO|Function|Defines a sequential range of child elements to display.|
-|[repeat](#repeat)|AUTO|Function|Clones child elements from a reference list.|
-|[run](#run)|AUTO|Function|It loops through all specified elements and runs a defined script.
-|[set](#set)|AUTO|Function|Sets attributes or performs methods to group elements.|
-|[sort](#sort)|AUTO|Function|Orders the child elements according to their textual content.|
-|[style](#style)|AUTO|Function|Sets styles to the specified elements (HTML style attribute).|
-|[vstyle](#vstyle)|String|Function|Returns the style value, for the first element in the set, of the given attribute, if any, or `null`.|
-
-
-### addHandler
+## addHandler
 
 ```js
 wd(html).addHandler(events);
@@ -120,7 +46,7 @@ h.addHandler({
 });
 ```
 
-### chart
+## chart
 
 ```js
 wd(html).chart(data, title, xlabel, ylabel)
@@ -234,7 +160,7 @@ h.chart(data, "TITLE", "XXXX", "YYYY");
 
 ![Example 1 (plotting on the x-y plane): comparative](images/chart7.png)
 
-### css
+## css
 
 ```js
 wd(html).css(obj)
@@ -271,7 +197,7 @@ a.css({
 In the example above, all `div` elements will have the identifiers `css1` and `css2` added, the identifier `css3` removed, the identifiers `css4` and `css5` added, if they do not exist, otherwise they will be removed, and replaced the identifier `css6` by `css7` in the HTML attribute `class`.
 
 
-### data
+## data
 
 ```js
 wd(html).data(obj)
@@ -297,7 +223,7 @@ h.data({
 h.data(null); /* removes all "data-" attributes */
 ```
 
-### delHandler
+## delHandler
 
 ```js
 wd(html).delHandler(events)
@@ -316,7 +242,7 @@ h.delHandler({
 	dblclick: alert2
 });
 ```
-### filter
+## filter
 
 ```js
 wd(html).filter(search, chars)
@@ -352,7 +278,7 @@ h.filter("MAR", 4);  /* all child elements are displayed. */
 h.filter("MAR", -4); /* no child elements are displayed. */
 ```
 
-### form
+## form
 
 ```js
 wd(html).form(get)
@@ -378,7 +304,7 @@ f.form(true); /* returns "search=My%20Value&number=100" */
 f.form();     /* returns a FormData object */
 ```
 
-### full
+## full
 
 ```js
 wd(html).full(exit)
@@ -396,6 +322,51 @@ f.full();     /* Makes the first element full screen. */
 f.full(true); /* Takes the first element out of fullscreen mode. */
 ```
 
+## info
+
+```js
+wd(html).info
+```
+
+The following attributes are returned by the `info` attribute:
+
+|Name|Returns|Type|Descrition|
+|:--:|:-----:|:--:|:---------|
+|`className`|String|Getter|Returns the value of the `class` HTML attribute.|
+|`index`|Integer|Getter|Element position relative to its siblings (from zero).|
+|`name`|String/Null|Getter|Returns the name of the form element (see [send](WD-JavaScript-Tools#send)).|
+|`table`|Matrix/Null|Getter|In case of a table, returns its data matrix (default value `null`).|
+|`tag`|String|Getter|Tag name.|
+|`text`|String|Getter|Textual content of the element (`textContent` attribute).|
+|`type`|String/Null|Getter|Returns the type of the form element (see [send](WD-JavaScript-Tools#send)).|
+|`value`|Any/Null|Getter|Returns the value of the form field (see [send](WD-JavaScript-Tools#send)).|
+
+```js
+let e1 = wd.$("label");
+e1.info;
+/* returns {
+	tag: "label", value: null, name: null, type: null, text: "Label", className: "", index: 0, table: null
+} */
+
+let e2 = wd.$("input[type=search]");
+e2.info;
+/* returns {
+	tag: "input", value: "My Value", name: "search", type: "search", text: "", className: "my-class", index: 1, table: null
+} */
+
+let e3 = wd.$("input[type=number]");
+e3.info;
+/* returns {
+	tag: "input", value: 100, name: "number", type: "number", text: "", className: "", index: , table: null
+} */
+
+let f = wd.$$("form > *");
+f.vform; /* returns false (number type: 100 > 10) */
+document.querySelector("input[type=number]").value = 5;
+f.vform; /* returns true (number type: 0 <= 5 <= 10) */
+```
+
+
 ### item
 
 ```js
@@ -404,7 +375,7 @@ wd(html).item(index)
 
 It works similarly to the method of the same name for objects of type array (see [item](WD-JS-Array-Tools#item)).
 
-### load
+## load
 
 ```js
 wd(html).load(text)
@@ -431,7 +402,7 @@ h.load("<section>My Section!</section>");
 <article id="parent"><section>My Section!</section></article>
 ```
 
-### nav
+## nav
 
 ```js
 wd(html).nav(action)
@@ -483,7 +454,7 @@ list.nav("3:1");      /* Hide only items 1 to 3. */
 wd.$("#item2").nav(); /* Displays only item 2. */
 ```
 
-### page
+## page
 
 ```js
 wd(html).page(page, size)
@@ -528,7 +499,7 @@ list.page(1, -1);  /* Displays items from 0 to 7 (all) */
 list.page(1, 1/4); /* Displays items from 2 to 3 (size = 1/4*8 => 2) */
 ```
 
-### repeat
+## repeat
 
 ```js
 wd(html).repeat(json)
@@ -569,7 +540,7 @@ list.repeat(obj);
 </ul>
 ```
 
-### run
+## run
 
 ```js
 wd(html).run(method)
@@ -613,7 +584,7 @@ h.set("checked", "?");  /* All checked checkboxes will be unchecked with valid r
 h.set("click");         /* Promotes a click() on elements. */
 ```
 
-### sort
+## sort
 
 ```js
 wd(html).sort(order, col)
@@ -663,7 +634,7 @@ h.sort(1, 1);  /* Sorting the table (tbody) in ascending order with reference to
 h.sort(-1, 0); /* Sorting the table (tbody) in descending order with reference to column 0. */
 ```
 
-### style
+## style
 
 ```js
 wd(html).style(styles)
@@ -690,7 +661,50 @@ h.style(null); /* The style attribute of all div elements will have the clean at
 h.style(stl)   /* All div elements will have the styles defined by the argument. */
 ```
 
-### vstyle
+
+## vform
+
+```js
+wd(html).vform
+```
+The _vform_ attribute will return false if there are, within the element set, form fields with an invalid value, otherwise it will return true. See the [send](WD-JavaScript-Tools#send) section for details on forms.
+
+```html
+<form>
+	<label>Label</label>
+	<input type="search" class="my-class" value="My Value" name="search" />
+	<input type="number" min="0" max="10" value="100" id="number" />
+</form>
+```
+
+```js
+let e1 = wd.$("label");
+e1.info;
+/* returns {
+	tag: "label", value: null, name: null, type: null, text: "Label", className: "", index: 0, table: null
+} */
+
+let e2 = wd.$("input[type=search]");
+e2.info;
+/* returns {
+	tag: "input", value: "My Value", name: "search", type: "search", text: "", className: "my-class", index: 1, table: null
+} */
+
+let e3 = wd.$("input[type=number]");
+e3.info;
+/* returns {
+	tag: "input", value: 100, name: "number", type: "number", text: "", className: "", index: , table: null
+} */
+
+let f = wd.$$("form > *");
+f.vform; /* returns false (number type: 100 > 10) */
+document.querySelector("input[type=number]").value = 5;
+f.vform; /* returns true (number type: 0 <= 5 <= 10) */
+```
+
+
+
+## vstyle
 
 ```js
 wd(html).vstyle(css)
