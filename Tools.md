@@ -37,7 +37,7 @@ For additional information, access the link related to each tool.
 |[data-wd-sort](WD-ATTR-Sort-Tool)|Orders elements by textual content.|
 |[data-wd-tsort](WD-ATTR-Tsort-Tool)|Sort columns in a table.|
 |[data-wd-url](WD-ATTR-URL-Tool)|Retrieves URL information for element content.|
-|[data-wd-vform](WD-ATTR-Vform-Column-Tool)|Checks the validity of form fields.|
+|[data-wd-vform](WD-ATTR-Vform-Tool)|Checks the validity of form fields.|
 
 
 ## [JS Methods and Attributes](WD-JavaScript-Tools)

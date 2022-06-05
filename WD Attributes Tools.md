@@ -6,8 +6,8 @@ The tools of the module [WD JS DOM Tools](WD-JS-DOM-Tools) are represented by th
 
 To find the description of the tools presented in this section, it is recommended that you read the following topics:
 
-- [Definitions](Definitions)
 - [Form](Form)
+- [Glossary](Glossary)
 - [JS DOM Tools](WD-JS-DOM-Tools)
 - [Tools: DOM](Tools#dom)
 - [Tools: HTML Attributes](Tools#html-attributes)

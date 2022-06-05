@@ -2,7 +2,7 @@
 
 ## Type
 
-The table below indicates the types (String) of values worked by the library (see [type](WD-JavaScript-Tools#type) attribute and [Definitions](Definitions)):
+The table below indicates the types (String) of values worked by the library (see [type](WD-JavaScript-Tools#type) attribute and [Glossary](Glossary)):
 
 |Description|Type|
 |:----------|:--:|

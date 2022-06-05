@@ -13,7 +13,7 @@ The initial value can be modified by attributes.
 
 To find the description of the tools presented in this section, it is recommended that you read the following topics:
 
-- [Definitions: Date and Time](Definitions#date-and-time)
+- [Glossary: Date and Time](Glossary#date-and-time)
 - [Static: lang](WD-JavaScript-Tools#lang)
 - [Tools: Date](Tools#date)
 - [Types](Types)

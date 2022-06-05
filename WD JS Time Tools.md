@@ -12,7 +12,7 @@ The initial value can be modified by attributes.
 
 To find the description of the tools presented in this section, it is recommended that you read the following topics:
 
-- [Definitions: Date and Time](Definitions#date-and-time)
+- [Glossary: Date and Time](Glossary#date-and-time)
 - [Tools: Time](Tools#time)
 - [Types](Types)
 

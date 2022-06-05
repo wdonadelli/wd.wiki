@@ -1,7 +1,7 @@
 ## [WD Web Libraries](Home)
 
-- [Definitions](Definitions)
 - [Form Elements](Form)
+- [Glossary](Glossary)
 - [Tools](Tools)
 - [Types](Types)
 

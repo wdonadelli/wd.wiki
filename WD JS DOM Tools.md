@@ -373,7 +373,7 @@ e3.info;
 } */
 ```
 
-### item
+## item
 
 ```js
 wd(html).item(index)
@@ -569,7 +569,7 @@ let h = wd.$$("div");
 h.run(red); /* all div elements will have red color and white background */
 ```
 
-### set
+## set
 
 ```js
 wd(html).set(attr, val)
