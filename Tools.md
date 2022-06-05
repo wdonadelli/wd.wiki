@@ -35,7 +35,7 @@ For additional information, access the link related to each tool.
 |[data-wd-shared](WD-ATTR-Shared-Tool)|Sets link for sharing on other pages.|
 |[data-wd-slide](WD-ATTR-Slide-Tool)|Creates a carousel-like mechanism for HTML elements.|
 |[data-wd-sort](WD-ATTR-Sort-Tool)|Orders elements by textual content.|
-|[data-wd-tsort](WD-ATTR-Tsort-Column-Tool)|Sort columns in a table.|
+|[data-wd-tsort](WD-ATTR-Tsort-Tool)|Sort columns in a table.|
 |[data-wd-url](WD-ATTR-URL-Tool)|Retrieves URL information for element content.|
 |[data-wd-vform](WD-ATTR-Vform-Column-Tool)|Checks the validity of form fields.|
 

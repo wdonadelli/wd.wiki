@@ -87,7 +87,7 @@ Typing events have a delay to trigger.
 
 Below is the list of available tools and their settings and sensitivities:
 
-|Tool|[Configuration](#configuration)|[Sensitivity](#sensitivity)|
+|[Tool](Tools)|[Configuration](#configuration)|[Sensitivity](#sensitivity)|
 |:--:|:-----------------------------:|:-------------------------:|
 |[data-wd-chart](WD-ATTR-Chart-Tool)|multiple|boot load data|
 |[data-wd-click](WD-ATTR-Click-Tool)|none|boot load data|
@@ -109,6 +109,6 @@ Below is the list of available tools and their settings and sensitivities:
 |[data-wd-shared](WD-ATTR-Shared-Tool)|literal|click|
 |[data-wd-slide](WD-ATTR-Slide-Tool)|literal|boot load data|
 |[data-wd-sort](WD-ATTR-Sort-Tool)|multiple|boot load data|
-|[data-wd-tsort](WD-ATTR-Tsort-Column-Tool)|none|click|
+|[data-wd-tsort](WD-ATTR-Tsort-Tool)|none|click|
 |[data-wd-url](WD-ATTR-URL-Tool)|literal|boot load data|
 |[data-wd-vform](WD-ATTR-Vform-Column-Tool)|literal|focus|
