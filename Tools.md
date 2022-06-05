@@ -26,7 +26,7 @@ For additional information, access the link related to each tool.
 |[data-wd-load](WD-ATTR-Load-Tool)|Load external documents.|
 |[data-wd-mask](WD-ATTR-Mask-Tool)|Defines a mask to apply to the element's content.|
 |[data-wd-nav](WD-ATTR-Nav-Tool)|Defines navigation and display of elements.|
-|[data-wd-noBubbles](WD-ATTR-NoBubbles-Tool)|Secondary tool that prevents click events from spreading to parent elements.|
+|[data-wd-no-bubbles](WD-ATTR-NoBubbles-Tool)|Secondary tool that prevents click events from spreading to parent elements.|
 |[data-wd-output](WD-ATTR-Output-Tool)|Defines, through a function, the value of the element by changing other fields.|
 |[data-wd-page](WD-ATTR-Page-Tool)|Defines a set of child elements to display.|
 |[data-wd-repeat](WD-ATTR-Repeat-Tool)|Creates child elements from a template and a CSV or JSON file.|

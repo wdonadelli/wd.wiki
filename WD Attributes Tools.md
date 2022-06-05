@@ -100,7 +100,7 @@ Below is the list of available tools and their settings and sensitivities:
 |[data-wd-load](WD-ATTR-Load-Tool)|multiple|boot load data|
 |[data-wd-ask](WD-ATTR-Mask-Tool)|multiple|boot load data focus|
 |[data-wd-nav](WD-ATTR-Nav-Tool)|miscellaneous|click|
-|[data-wd-noBubbles](WD-ATTR-NoBubbles-Tool)|none|click|
+|[data-wd-no-nubbles](WD-ATTR-NoBubbles-Tool)|none|click|
 |[data-wd-output](WD-ATTR-Output-Tool)|multiple|boot load data input|
 |[data-wd-page](WD-ATTR-Page-Tool)|multiple|boot load data|
 |[data-wd-repeat](WD-ATTR-Repeat-Tool)|multiple|boot load data|
