@@ -2,9 +2,9 @@
 
 The time zone effects are disregarded and the value of the argument take the following forms:
     
-- `"YYYY-MM-DD"`
-- `"MM.DD.YYYY"`
-- `"DD/MM/YYYY"`
+- YYYY-MM-DD
+- MM.DD.YYYY
+- DD/MM/YYYY
 - JavaScript Date Object
 
 The textual representation of the date must be a valid date, otherwise it will not be treated as a date and a different object will be returned.
@@ -16,6 +16,7 @@ To find the description of the tools presented in this section, it is recommende
 - [Definitions: Date and Time](Definitions#date-and-time)
 - [Static: lang](WD-JavaScript-Tools#lang)
 - [Tools: Date](Tools#date)
+- [Types](Types)
 
 ## day
 

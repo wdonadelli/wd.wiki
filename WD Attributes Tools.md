@@ -73,32 +73,32 @@ Each attribute is sensitive to one or more events and can affect the element its
 
 Typing events have a delay to trigger.
 
-## Tools
+## Features
 
 Below is the list of available tools and their settings and sensitivities:
 
-|Tool|[Configuration](#configuration)|[Sensitivity](#sensitivity)|Description|
-|:--:|:-----------------------------:|:-------------------------:|:----------|
-|[chart](WD-ATTR-Chart-Tool)|multiple|boot load data|Graph plotting from a table or CSV file.|
-|[click](WD-ATTR-Click-Tool)|none|boot load data|Triggers a click event.|
-|[css](WD-ATTR-CSS-Tool)|miscellaneous|click|Handles the `class` attribute of the HTML element.|
-|[data](WD-ATTR-Data-Tool)|miscellaneous|click|Handles the `data` attribute of the HTML element.|
-|[device](WD-ATTR-Device-Tool)|multiple|boot load data size|Handles the `class` attribute of the HTML element according to the screen size.|
-|[edit](WD-ATTR-Edit-Tool)|multiple|click|Handles the textual content of editable fields.|
-|[filter](WD-ATTR-Filter-Tool)|miscellaneous|boot load data input|Creates a mechanism to filter elements that match the textual content.|
-|[full](WD-ATTR-Full-Tool)|multiple|click|Displays the specified element in full screen.|
-|[load](WD-ATTR-Load-Tool)|multiple|boot load data|Load external documents.|
-|[mask](WD-ATTR-Mask-Tool)|multiple|boot load data focus|Defines a mask to apply to the element's content.|
-|[nav](WD-ATTR-Nav-Tool)|miscellaneous|click|Defines navigation and display of elements.|
-|[noBubbles](WD-ATTR-NoBubbles-Tool)|none|click|Secondary tool that prevents click events from spreading to parent elements.|
-|[output](WD-ATTR-Output-Tool)|multiple|boot load data input|Defines, through a function, the value of the element by changing other fields.|
-|[page](WD-ATTR-Page-Tool)|multiple|boot load data|Defines a set of child elements to display.|
-|[repeat](WD-ATTR-Repeat-Tool)|multiple|boot load data|Creates child elements from a template and a CSV or JSON file.|
-|[send](WD-ATTR-Send-Tool)|miscellaneous|click|Sends data through a request and performs a defined action.|
-|[set](WD-ATTR-Set-Tool)|miscellaneous|click|Sets values of specified HTML attributes.|
-|[shared](WD-ATTR-Shared-Tool)|literal|click|Sets link for sharing on other pages.|
-|[slide](WD-ATTR-Slide-Tool)|literal|boot load data|Creates a carousel-like mechanism for HTML elements.|
-|[sort](WD-ATTR-Sort-Tool)|multiple|boot load data|Orders elements by textual content.|
-|[tsort](WD-ATTR-Tsort-Column-Tool)|none|click|Sort columns in a table.|
-|[url](WD-ATTR-URL-Tool)|literal|boot load data|Retrieves URL information for element content.|
-|[vform](WD-ATTR-Vform-Column-Tool)|literal|focus|Checks the validity of form fields.|
+|Tool|[Configuration](#configuration)|[Sensitivity](#sensitivity)|
+|:--:|:-----------------------------:|:-------------------------:|
+|[chart](WD-ATTR-Chart-Tool)|multiple|boot load data|
+|[click](WD-ATTR-Click-Tool)|none|boot load data|
+|[css](WD-ATTR-CSS-Tool)|miscellaneous|click|
+|[data](WD-ATTR-Data-Tool)|miscellaneous|click|
+|[device](WD-ATTR-Device-Tool)|multiple|boot load data size|
+|[edit](WD-ATTR-Edit-Tool)|multiple|click|
+|[filter](WD-ATTR-Filter-Tool)|miscellaneous|boot load data input|
+|[full](WD-ATTR-Full-Tool)|multiple|click|
+|[load](WD-ATTR-Load-Tool)|multiple|boot load data|
+|[mask](WD-ATTR-Mask-Tool)|multiple|boot load data focus|
+|[nav](WD-ATTR-Nav-Tool)|miscellaneous|click|
+|[noBubbles](WD-ATTR-NoBubbles-Tool)|none|click|
+|[output](WD-ATTR-Output-Tool)|multiple|boot load data input|
+|[page](WD-ATTR-Page-Tool)|multiple|boot load data|
+|[repeat](WD-ATTR-Repeat-Tool)|multiple|boot load data|
+|[send](WD-ATTR-Send-Tool)|miscellaneous|click|
+|[set](WD-ATTR-Set-Tool)|miscellaneous|click|
+|[shared](WD-ATTR-Shared-Tool)|literal|click|
+|[slide](WD-ATTR-Slide-Tool)|literal|boot load data|
+|[sort](WD-ATTR-Sort-Tool)|multiple|boot load data|
+|[tsort](WD-ATTR-Tsort-Column-Tool)|none|click|
+|[url](WD-ATTR-URL-Tool)|literal|boot load data|
+|[vform](WD-ATTR-Vform-Column-Tool)|literal|focus|

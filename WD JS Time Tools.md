@@ -2,58 +2,21 @@
 
 The time zone effects are disregarded and the value of the argument take the following forms:
 
-- `"HH:MM:SS"`
-- `"H:MM AMPM"`
-
-The values have the following definitions:
-
-|Code|Description|
-|:--:|:----------|
-|`"HH"`|Hour with one or two digits (integer from 0 to 24).|
-|`"H"`|12h clock with one or two digits (integer from 1 to 12).|
-|`"MM"`|Minutes with two digits (integer from 00 to 59).|
-|`"SS"`|Seconds with two digits (integer from 00 to 59) (Optional).|
-|`"AMPM"`|_Ante Meridiem_ or _Post Meridiem_ (case insensitive and with optional white space)|
+- HH:MM
+- HH:MM:SS
+- H:MM AMPM
 
 The textual representation of time must be a valid value, otherwise it will not be treated as a date and a different object will be returned.
 
 The initial value can be modified by attributes.
 
-## Attributes
+To find the description of the tools presented in this section, it is recommended that you read the following topics:
 
-|Name|Returns|Type|Descrition|
-|:--:|:-----:|:--:|:---------|
-|`hour`|Integer|Setter/Getter|Get/Set the hour value (0-23).|
-|`h`|Integer|Setter/Getter|Shortcut to `hour`.|
-|`minute`|Integer|Setter/Getter|Get/set minutes value (0-59).|
-|`m`|Integer|Setter/Getter|Shortcut to `minute`.|
-|`second`|Integer|Setter/Getter|Get/set seconds value (0-59).|
-|`s`|Integer|Setter/Getter|Shortcut to `second`.|
-|`h12`|String|Getter|Returns the time in 12-hour format.|
+- [Definitions: Date and Time](Definitions#date-and-time)
+- [Tools: Time](Tools#time)
+- [Types](Types)
 
-
-```js
-let a = wd("22:10");
-a.valueOf();   /* returns 79800 */
-a.minute = 59;
-a.minute;      /* returns 59 */
-a.h12;         /* returns 10:59 PM */
-a.minute = 60;
-a.minute;      /* returns 0 */
-a.h12;         /* returns 11:00 PM */
-a.hour = 24;
-a.hour;        /* returns 0 */
-a.toString();  /* returns 00:00:00 */
-a.valueOf();   /* returns 0 */
-```
-
-## Methods
-
-|Name|Returns|Type|Descrition|
-|:--:|:-----:|:--:|:---------|
-|[format](#format)|String|Function|Returns custom information.|
-
-### format
+## format
 
 ```js
 wd(time).format(str)
@@ -80,4 +43,97 @@ The argument consists of a string where an encoding will be inserted to display 
 let a = wd("9:04:45");
 a.format("%Hh%M");
 /* Returns "09h04" */
+```
+
+## h12
+
+
+```js
+wd(time).h12
+```
+
+```js
+let a = wd("22:10");
+a.h12;         /* returns "10:10 PM" */
+```
+
+## hour
+
+```js
+wd(time).dour
+/* shortcut */
+wd(time).h
+```
+
+```js
+let a = wd("22:10");
+a.hour = 10;
+a.hour;       /* returns 10 */
+a.toString(); /* returns "10:10:00" */
+a.hour = 24;
+a.hour;       /* returns 0 */
+a.toString(); /* returns "00:10:00" */
+a.hour = 25;
+a.hour;       /* returns 1 */
+a.toString(); /* returns "01:10:00" */
+
+let b = wd("12:00:00");
+b.hour = -1;
+b.hour;       /* returns 59 */
+b.toString(); /* returns "23:00:00" */
+```
+
+## minute
+
+```js
+wd(time).minute
+/* shortcut */
+wd(time).m
+```
+
+```js
+let a = wd("22:10");
+a.minute = 20;
+a.minute;     /* returns 20 */
+a.toString(); /* returns "22:20:00" */
+a.minute = 60;
+a.minute;     /* returns 0 */
+a.toString(); /* returns "23:00:00" */
+a.minute = 61;
+a.minute;     /* returns 1 */
+a.toString(); /* returns "00:01:00" */
+
+let b = wd("12:00:00");
+b.minute = -1;
+b.minute;     /* returns 59 */
+b.toString(); /* returns "11:59:00" */
+```
+
+## second
+
+```js
+wd(time).second
+/* shortcut */
+wd(time).s
+```
+
+```js
+let a = wd("22:10");
+a.second = 20;
+a.second;     /* returns 20 */
+a.toString(); /* returns "22:10:20" */
+a.second = 60;
+a.second;     /* returns 0 */
+a.toString(); /* returns "22:11:00" */
+a.second = 61;
+a.second;     /* returns 1 */
+a.toString(); /* returns "22:12:01" */
+a.second = -119;
+a.second;     /* returns 1 */
+a.toString(); /* returns "22:12:01" */
+
+let b = wd("12:00:00");
+b.second = -1;
+b.second;     /* returns 59 */
+b.toString(); /* returns "11:59:59" */
 ```

@@ -42,7 +42,3 @@ The definitions below will be used to specify the date and time elements:
 |Time|HH|Hour with one or two digits (integer from 0 to 24)|
 |Time|MM|Minutes with two digits (integer from 00 to 59)|
 |Time|SS|Seconds with two digits (integer from 00 to 59)|
-
-
-
-

@@ -1,23 +1,53 @@
 # WD JS Text Tools
 
-To be considered as `text` type, the value argument must be a String that does not meet the criteria for defining `date`, `time`, `number` or `null` (A String without a printable character is considered a null value).
+To be considered as _text_ type, the value argument must be a String that does not meet the criteria for defining _date_, _time_, _number_ or _null_ (A String without a printable character is considered a null value).
 
 The initial value cannot be modified by methods or attributes.
 
-## Attributes
+To find the description of the tools presented in this section, it is recommended that you read the following topics:
 
-|Name|Returns|Type|Descrition|
-|:--:|:-----:|:--:|:---------|
-|`upper`|String|Getter|Returns uppercase text.|
-|`lower`|String|Getter|Returns lowercase text.|
-|`caps`|String|Getter|Returns text with the first letter of each word capitalized.|
-|`tgl`|String|Getter|Returns text by switching characters between uppercase and lowercase.|
-|`clear`|String|Getter|Returns the unaccented text of the alphabet.|
-|`camel`|String|Getter|Returns text in "camelCase" format.|
-|`dash`|String|Getter|Returns text separated by dashes.|
-|`csv`|Array|Getter|Returns text in **CSV** format in a matrix.|
-|`trim`|String|Getter|Returns text without unnecessary whitespace.|
-|`json`|Object|Getter|Returns text in JSON format in an object.|
+- [Tools: Text](Tools#text)
+- [Types](Types)
+
+## camel
+
+```js
+wd(text).camel
+```
+
+```js
+let a = wd("Stella maris");
+a.camel; /* returns "stellaMaris" */
+let b = wd("stella-maris");
+b.camel; /* returns "Stella Maris" */
+```
+
+## caps
+
+```js
+wd(text).caps
+```
+
+```js
+let a = wd("Stella maris");
+a.caps; /* returns "Stella Maris" */
+```
+
+## clear
+
+```js
+wd(text).clear
+```
+
+```js
+let a = wd("Acentuación prosódica y acentuación ortográfica");
+a.clear; /* returns "Acentuacion prosodica y acentuacion ortografica" */
+```
+## csv
+
+```js
+wd(text).csv
+```
 
 The columns of the **CSV** file must be separated by the character `\t` and the lines by the character `\n`:
 
@@ -27,30 +57,25 @@ Cell10	Cell11	Cell12	Cell13
 Cell20	Cell21	Cell22	Cell23
 Cell30	Cell31	Cell32	Cell33
 ```
+```js
+let a = wd("00\t01\t02\n10\t11\t12");
+a.csv; /* returns [["00", "01", "02"], ["10", "11", "12"]] */
+```
+
+## dash
+
+```js
+wd(text).dash
+```
 
 ```js
 let a = wd("Stella maris");
-a.upper; /* returns "STELLA MARIS" */
-a.lower; /* returns "stella maris" */
-a.caps;  /* returns "Stella Maris" */
-a.tgl;   /* returns "sTELLA MARIS" */
-a.camel; /* returns "stellaMaris" */
-a.dash;  /* returns "stella-maris" */
-let b = wd("00\t01\t02\n10\t11\t12");
-b.csv;   /* returns [["00", "01", "02"], ["10", "11", "12"]] */
-let c = wd("{\"a\": 1, \"b\": \"unus\"}");
-c.json;  /* returns {a: 1, b: "unus"} */
+a.dash; /* returns "stella-maris" */
+let b = wd("stellaMaris");
+b.dash; /* returns "stella-maris" */
 ```
 
-## Methods
-
-|Name|Returns|Type|Descrition|
-|:--:|:-----:|:--:|:---------|
-|[format](#format)|String|Function|Applies the object's attributes in sequence to form a new string.|
-|[mask](#mask)|String|Function|Checks the validity and applies a mask to the entered values.|
-|[rpl](#rpl)|String|Function|Replaces text fragments.|
-
-### format
+## format
 
 ```js
 wd(text).format(attr...)
@@ -69,7 +94,29 @@ a.format("upper", "dash"); /* returns "s-t-e-l-l-a-m-a-r-i-s" */
 
 If no attribute is given, returns null.
 
-### mask
+## json
+
+```js
+wd(text).json
+```
+
+```js
+let j = wd("{\"a\": 1, \"b\": \"unus\"}");
+j.json; /* returns {a: 1, b: "unus"} */
+```
+
+## lower
+
+```js
+wd(text).lower
+```
+
+```js
+let a = wd("Stella maris");
+a.lower; /* returns "stella maris" */
+```
+
+## mask
 
 ```js
 wd(text).mask(check, callback)
@@ -133,7 +180,7 @@ let a = wd("#\\# *@@@\\*");
 a.mask("1$ABC"); /* returns "1# $ABC*" */
 ```
 
-### rpl
+## rpl
 
 ```js
 wd(text).rpl(search, change)
@@ -149,4 +196,38 @@ wd(text).rpl(search, change)
 let a = wd("Stella maris");
 a.rpl("MARIS", "Maris"); /* returns "Stella maris" */
 a.rpl("maris", "Maris"); /* returns "Stella Maris" */
+```
+
+## tgl
+
+```js
+wd(text).tgl
+```
+
+```js
+let a = wd("Stella maris");
+a.tgl; /* returns "sTELLA MARIS" */
+```
+
+
+## trim
+
+```js
+wd(text).trim
+```
+
+```js
+let a = wd("  \t Stella   \t \n   maris \t ");
+a.trim; /* returns "Stella maris" */
+```
+
+## upper
+
+```js
+wd(text).upper
+```
+
+```js
+let a = wd("Stella maris");
+a.upper; /* returns "STELLA MARIS" */
 ```

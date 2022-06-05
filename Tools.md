@@ -11,9 +11,46 @@ For additional information, access the link related to each tool.
 
 ## CSS Styles
 
-## HTML Attributes
+## [HTML Attributes](WD-Attributes-Tools)
+
+|Tool|Description|
+|:--:|:----------|
+|[chart](WD-ATTR-Chart-Tool)|Graph plotting from a table or CSV file.|
+|[click](WD-ATTR-Click-Tool)|Triggers a click event.|
+|[css](WD-ATTR-CSS-Tool)|Handles the `class` attribute of the HTML element.|
+|[data](WD-ATTR-Data-Tool)|Handles the `data` attribute of the HTML element.|
+|[device](WD-ATTR-Device-Tool)|Handles the `class` attribute of the HTML element according to the screen size.|
+|[edit](WD-ATTR-Edit-Tool)|Handles the textual content of editable fields.|
+|[filter](WD-ATTR-Filter-Tool)|Creates a mechanism to filter elements that match the textual content.|
+|[full](WD-ATTR-Full-Tool)|Displays the specified element in full screen.|
+|[load](WD-ATTR-Load-Tool)|Load external documents.|
+|[mask](WD-ATTR-Mask-Tool)|Defines a mask to apply to the element's content.|
+|[nav](WD-ATTR-Nav-Tool)|Defines navigation and display of elements.|
+|[noBubbles](WD-ATTR-NoBubbles-Tool)|Secondary tool that prevents click events from spreading to parent elements.|
+|[output](WD-ATTR-Output-Tool)|Defines, through a function, the value of the element by changing other fields.|
+|[page](WD-ATTR-Page-Tool)|Defines a set of child elements to display.|
+|[repeat](WD-ATTR-Repeat-Tool)|Creates child elements from a template and a CSV or JSON file.|
+|[send](WD-ATTR-Send-Tool)|Sends data through a request and performs a defined action.|
+|[set](WD-ATTR-Set-Tool)|Sets values of specified HTML attributes.|
+|[shared](WD-ATTR-Shared-Tool)|Sets link for sharing on other pages.|
+|[slide](WD-ATTR-Slide-Tool)|Creates a carousel-like mechanism for HTML elements.|
+|[sort](WD-ATTR-Sort-Tool)|Orders elements by textual content.|
+|[tsort](WD-ATTR-Tsort-Column-Tool)|Sort columns in a table.|
+|[url](WD-ATTR-URL-Tool)|Retrieves URL information for element content.|
+|[vform](WD-ATTR-Vform-Column-Tool)|Checks the validity of form fields.|
+
 
 ## JS Methods and Attributes
+
+- [Array](#array)
+- [Date](#date)
+- [DOM](#dom)
+- [Number](#number)
+- [Shared](#shared)
+- [Static](#static)
+- [Text](#text)
+- [Time](#time)
+
 
 ### Array
 
@@ -123,4 +160,34 @@ For additional information, access the link related to each tool.
 |[$](WD-JavaScript-Tools#query-selector)|Object|Function|Returns an object of type [DOM](WD-JS-DOM-Tools) referencing an HTML element identified by a CSS selector.|
 |[$$](WD-JavaScript-Tools#query-selector-all)|Object|Function|Returns an object of type [DOM](WD-JS-DOM-Tools) referencing a set of HTML elements identified by a CSS selector.|
 
+### Text
+
+|Name|Returns|Type|Descrition|
+|:--:|:-----:|:--:|:---------|
+|[camel](wd-JS-Text-Tools#camel)|String|Getter|Returns text in "camelCase" format.|
+|[caps](wd-JS-Text-Tools#caps)|String|Getter|Returns text with the first letter of each word capitalized.|
+|[clear](wd-JS-Text-Tools#clear)|String|Getter|Returns the unaccented text of the alphabet.|
+|[csv](wd-JS-Text-Tools#csv)|Array|Getter|Returns text in **CSV** format in a matrix.|
+|[dash](wd-JS-Text-Tools#dash)|String|Getter|Returns text separated by dashes.|
+|[format](wd-JS-Text-Tools#format)|String|Function|Applies the object's attributes in sequence to form a new string.|
+|[json](wd-JS-Text-Tools#json)|Object|Getter|Returns text in JSON format in an object.|
+|[lower](wd-JS-Text-Tools#lower)|String|Getter|Returns lowercase text.|
+|[mask](wd-JS-Text-Tools#mask)|String|Function|Checks the validity and applies a mask to the entered values.|
+|[rpl](wd-JS-Text-Tools#rpl)|String|Function|Replaces text fragments.|
+|[tgl](wd-JS-Text-Tools#tgl)|String|Getter|Returns text by switching characters between uppercase and lowercase.|
+|[trim](wd-JS-Text-Tools#trim)|String|Getter|Returns text without unnecessary whitespace.|
+|[upper](wd-JS-Text-Tools#upper)|String|Getter|Returns uppercase text.|
+
+### Time
+
+|Name|Returns|Type|Descrition|
+|:--:|:-----:|:--:|:---------|
+|[format](WD-JS-Time-Tools#format)|String|Function|Returns custom information.|
+|[h12](WD-JS-Time-Tools#h12)|String|Getter|Returns the time in 12-hour format.|
+|[hour](WD-JS-Time-Tools#hour)|Integer|Setter/Getter|Get/Set the hour value (0-23).|
+|[h](WD-JS-Time-Tools#hour)|Integer|Setter/Getter|Shortcut to _hour_.|
+|[minute](WD-JS-Time-Tools#minute)|Integer|Setter/Getter|Get/set minutes value (0-59).|
+|[m](WD-JS-Time-Tools#minute)|Integer|Setter/Getter|Shortcut to _minute_.|
+|[second](WD-JS-Time-Tools#second)|Integer|Setter/Getter|Get/set seconds value (0-59).|
+|[s](WD-JS-Time-Tools#second)|Integer|Setter/Getter|Shortcut to _second_.|
 

@@ -17,6 +17,7 @@ To find the description of the tools presented in this section, it is recommende
 
 - [Form](Form)
 - [Tools: DOM](Tools#dom)
+- [Types](Types)
 - [$](JS-JavaScript-Tools#query-selector)
 - [$$](JS-JavaScript-Tools#query-selector-all)
 
