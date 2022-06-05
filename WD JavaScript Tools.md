@@ -27,144 +27,6 @@ To find the description of the tools presented in this section, it is recommende
 - [Types](Types)
 - [Versioning Rules](WD-Release-Notes#project-versioning-rule)
 
-## Static Methods and Attributes
-
-### device
-
-```js
-wd.device
-```
-
-The values returned from _device_ attribute are:
-
-|Value|Description|
-|:---:|:----------|
-|desktop|For screen sizes starting at 768px (`>= 768`).|
-|tablet|For screen sizes from 600 to 767px (`>= 600 && < 768`).|
-|phone|For screen sizes smaller than 600px (`< 600`).|
-
-### lang
-
-```js
-wd.lang
-```
-
-Returns, for example, pt-BR, en-US...
-
-### now
-
-```js
-wd.now
-```
-
-```js
-wd.now;
-
-/* It is similar to */
-let current = new Date();
-wd(current.toTimeString().split(" ")[0]));
-/* only if the toTimeString method returns a String that starts with the format "HH:MM:SS " */
-```
-
-### Query Selector
-
-```js
-wd.$(css, root)
-```
-
-The _$_ method is a shortcut for specifying HTML elements via CSS selectors similar to the standard _querySelector_ method.
-
-|Argument|Type|Mandatory|Description|
-|:------:|:--:|:-------:|:----------|
-|`css`|CSS|Yes|CSS selector that identifies the HTML element.|
-|`root`|DOM|No|Reference HTML element to search for child elements (default `document`).|
-
-```js
-wd.$("div");
-/* It is similar to */
-wd(document.querySelector("div"));
-```
-
-### Query Selector All
-
-```js
-wd.$$(css, root)
-```
-
-The _$$_ method is a shortcut for specifying HTML elements via CSS selectors similar to the standard _querySelectorAll_ method.
-
-|Argument|Type|Mandatory|Description|
-|:------:|:--:|:-------:|:----------|
-|`css`|CSS|Yes|CSS selector that identifies a set of HTML elements.|
-|`root`|DOM|No|Reference HTML element to search for child elements (default `document`).|
-
-```js
-wd.$$("div");
-/* It is similar to */
-wd(document.querySelectorAll("div"));
-```
-
-### today
-
-```js
-wd.today
-```
-
-```js
-wd.today;
-
-/* It is similar to */
-let current = new Date();
-wd(current);
-```
-
-### url
-
-```js
-wd.url(name)
-```
-
-|Argument|Type|Mandatory|Description|
-|:------:|:--:|:-------:|:----------|
-|`name`|String|Yes|Defines the type of url information to be captured.|
-
-The parameterized values of the `name` argument are:
-
-|Value|Description|
-|:---:|:----------|
-|*|Returns the URL.|
-|:|Returns the protocol of the URL (without the `:` character).|
-|@|Returns the URL host.|
-|$|Returns the URL hostname.|
-|/|Returns the path within the URL (without the `/` character).|
-|?|Returns the URL data (without the `?` character).|
-|#|Returns the URL anchor (without the `#` character).|
-
-The argument can also return the value of a specific URL data.
-
-As an example, if the URL were _http://www.space.com:4097/page/a?date=2009-01-04&time=10:45:25#target_, we would get the following values when passing the indicated arguments:
-
-```js
-wd.url("*"); /* returns "http://space.com:4097/page/a/?date=2009-01-04&time=10:45:25#target" */
-wd.url(":"); /* returns "http" */
-wd.url("@"); /* returns "space.com:4097" */
-wd.url("$"); /* returns "space.com" */
-wd.url("/"); /* returns "page/a/" */
-wd.url("?"); /* returns "date=2009-01-04&time=10:45:25" */
-wd.url("#"); /* returns "target" */
-wd.url("date"); /* returns "2009-01-04" */
-wd.url("time"); /* returns "10:45:25" */
-```
-Any other value returns `null`.
-
-### version
-
-```js
-wd.version
-```
-
-Returns the library version according to [versioning rules](WD-Release-Notes#project-versioning-rule).
-
 ## Shared Methods and Attributes
 
 ### finite
@@ -364,3 +226,141 @@ See [Types: Values and Strings](Types#values-and-strings).
 let a = wd("10:40");
 a.valueOf();  /* returns 38400 */
 ```
+
+## Static Methods and Attributes
+
+### device
+
+```js
+wd.device
+```
+
+The values returned from _device_ attribute are:
+
+|Value|Description|
+|:---:|:----------|
+|desktop|For screen sizes starting at 768px (`>= 768`).|
+|tablet|For screen sizes from 600 to 767px (`>= 600 && < 768`).|
+|phone|For screen sizes smaller than 600px (`< 600`).|
+
+### lang
+
+```js
+wd.lang
+```
+
+Returns, for example, pt-BR, en-US...
+
+### now
+
+```js
+wd.now
+```
+
+```js
+wd.now;
+
+/* It is similar to */
+let current = new Date();
+wd(current.toTimeString().split(" ")[0]));
+/* only if the toTimeString method returns a String that starts with the format "HH:MM:SS " */
+```
+
+### Query Selector
+
+```js
+wd.$(css, root)
+```
+
+The _$_ method is a shortcut for specifying HTML elements via CSS selectors similar to the standard _querySelector_ method.
+
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`css`|CSS|Yes|CSS selector that identifies the HTML element.|
+|`root`|DOM|No|Reference HTML element to search for child elements (default `document`).|
+
+```js
+wd.$("div");
+/* It is similar to */
+wd(document.querySelector("div"));
+```
+
+### Query Selector All
+
+```js
+wd.$$(css, root)
+```
+
+The _$$_ method is a shortcut for specifying HTML elements via CSS selectors similar to the standard _querySelectorAll_ method.
+
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`css`|CSS|Yes|CSS selector that identifies a set of HTML elements.|
+|`root`|DOM|No|Reference HTML element to search for child elements (default `document`).|
+
+```js
+wd.$$("div");
+/* It is similar to */
+wd(document.querySelectorAll("div"));
+```
+
+### today
+
+```js
+wd.today
+```
+
+```js
+wd.today;
+
+/* It is similar to */
+let current = new Date();
+wd(current);
+```
+
+### url
+
+```js
+wd.url(name)
+```
+
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`name`|String|Yes|Defines the type of url information to be captured.|
+
+The parameterized values of the `name` argument are:
+
+|Value|Description|
+|:---:|:----------|
+|*|Returns the URL.|
+|:|Returns the protocol of the URL (without the `:` character).|
+|@|Returns the URL host.|
+|$|Returns the URL hostname.|
+|/|Returns the path within the URL (without the `/` character).|
+|?|Returns the URL data (without the `?` character).|
+|#|Returns the URL anchor (without the `#` character).|
+
+The argument can also return the value of a specific URL data.
+
+As an example, if the URL were _http://www.space.com:4097/page/a?date=2009-01-04&time=10:45:25#target_, we would get the following values when passing the indicated arguments:
+
+```js
+wd.url("*"); /* returns "http://space.com:4097/page/a/?date=2009-01-04&time=10:45:25#target" */
+wd.url(":"); /* returns "http" */
+wd.url("@"); /* returns "space.com:4097" */
+wd.url("$"); /* returns "space.com" */
+wd.url("/"); /* returns "page/a/" */
+wd.url("?"); /* returns "date=2009-01-04&time=10:45:25" */
+wd.url("#"); /* returns "target" */
+wd.url("date"); /* returns "2009-01-04" */
+wd.url("time"); /* returns "10:45:25" */
+```
+Any other value returns `null`.
+
+### version
+
+```js
+wd.version
+```
+
+Returns the library version according to [versioning rules](WD-Release-Notes#project-versioning-rule).

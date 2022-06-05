@@ -4,6 +4,16 @@ This library module consists of a set of HTML attributes that make the document 
 
 The tools of the module [WD JS DOM Tools](WD-JS-DOM-Tools) are represented by the attributes defined in this module and embedded directly in the body of the HTML elements.
 
+To find the description of the tools presented in this section, it is recommended that you read the following topics:
+
+- [Definitions](Definitions)
+- [Form](Form)
+- [JS DOM Tools](WD-JS-DOM-Tools)
+- [Tools: DOM](Tools#dom)
+- [Tools: HTML Attributes](Tools#html-attributes)
+- [Types](Types)
+
+
 ## Attribute
 
 To embed tools in the code, the generic `data` attribute is used. The attribute structure has the prefix `data-wd-` followed by the name of the tool, as shown below:
@@ -79,26 +89,26 @@ Below is the list of available tools and their settings and sensitivities:
 
 |Tool|[Configuration](#configuration)|[Sensitivity](#sensitivity)|
 |:--:|:-----------------------------:|:-------------------------:|
-|[chart](WD-ATTR-Chart-Tool)|multiple|boot load data|
-|[click](WD-ATTR-Click-Tool)|none|boot load data|
-|[css](WD-ATTR-CSS-Tool)|miscellaneous|click|
-|[data](WD-ATTR-Data-Tool)|miscellaneous|click|
-|[device](WD-ATTR-Device-Tool)|multiple|boot load data size|
-|[edit](WD-ATTR-Edit-Tool)|multiple|click|
-|[filter](WD-ATTR-Filter-Tool)|miscellaneous|boot load data input|
-|[full](WD-ATTR-Full-Tool)|multiple|click|
-|[load](WD-ATTR-Load-Tool)|multiple|boot load data|
-|[mask](WD-ATTR-Mask-Tool)|multiple|boot load data focus|
-|[nav](WD-ATTR-Nav-Tool)|miscellaneous|click|
-|[noBubbles](WD-ATTR-NoBubbles-Tool)|none|click|
-|[output](WD-ATTR-Output-Tool)|multiple|boot load data input|
-|[page](WD-ATTR-Page-Tool)|multiple|boot load data|
-|[repeat](WD-ATTR-Repeat-Tool)|multiple|boot load data|
-|[send](WD-ATTR-Send-Tool)|miscellaneous|click|
-|[set](WD-ATTR-Set-Tool)|miscellaneous|click|
-|[shared](WD-ATTR-Shared-Tool)|literal|click|
-|[slide](WD-ATTR-Slide-Tool)|literal|boot load data|
-|[sort](WD-ATTR-Sort-Tool)|multiple|boot load data|
-|[tsort](WD-ATTR-Tsort-Column-Tool)|none|click|
-|[url](WD-ATTR-URL-Tool)|literal|boot load data|
-|[vform](WD-ATTR-Vform-Column-Tool)|literal|focus|
+|[data-wd-chart](WD-ATTR-Chart-Tool)|multiple|boot load data|
+|[data-wd-click](WD-ATTR-Click-Tool)|none|boot load data|
+|[data-wd-css](WD-ATTR-CSS-Tool)|miscellaneous|click|
+|[data-wd-data](WD-ATTR-Data-Tool)|miscellaneous|click|
+|[data-wd-device](WD-ATTR-Device-Tool)|multiple|boot load data size|
+|[data-wd-edit](WD-ATTR-Edit-Tool)|multiple|click|
+|[data-wd-filter](WD-ATTR-Filter-Tool)|miscellaneous|boot load data input|
+|[data-wd-full](WD-ATTR-Full-Tool)|multiple|click|
+|[data-wd-load](WD-ATTR-Load-Tool)|multiple|boot load data|
+|[data-wd-ask](WD-ATTR-Mask-Tool)|multiple|boot load data focus|
+|[data-wd-nav](WD-ATTR-Nav-Tool)|miscellaneous|click|
+|[data-wd-noBubbles](WD-ATTR-NoBubbles-Tool)|none|click|
+|[data-wd-output](WD-ATTR-Output-Tool)|multiple|boot load data input|
+|[data-wd-page](WD-ATTR-Page-Tool)|multiple|boot load data|
+|[data-wd-repeat](WD-ATTR-Repeat-Tool)|multiple|boot load data|
+|[data-wd-send](WD-ATTR-Send-Tool)|miscellaneous|click|
+|[data-wd-set](WD-ATTR-Set-Tool)|miscellaneous|click|
+|[data-wd-shared](WD-ATTR-Shared-Tool)|literal|click|
+|[data-wd-slide](WD-ATTR-Slide-Tool)|literal|boot load data|
+|[data-wd-sort](WD-ATTR-Sort-Tool)|multiple|boot load data|
+|[data-wd-tsort](WD-ATTR-Tsort-Column-Tool)|none|click|
+|[data-wd-url](WD-ATTR-URL-Tool)|literal|boot load data|
+|[data-wd-vform](WD-ATTR-Vform-Column-Tool)|literal|focus|

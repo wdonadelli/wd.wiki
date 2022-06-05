@@ -9,38 +9,38 @@ For additional information, access the link related to each tool.
 - [JS Methods and Attributes](#js-methods-and-attributes)
 
 
-## CSS Styles
+## [CSS Styles](WD-Style-Sheet)
 
 ## [HTML Attributes](WD-Attributes-Tools)
 
 |Tool|Description|
 |:--:|:----------|
-|[chart](WD-ATTR-Chart-Tool)|Graph plotting from a table or CSV file.|
-|[click](WD-ATTR-Click-Tool)|Triggers a click event.|
-|[css](WD-ATTR-CSS-Tool)|Handles the `class` attribute of the HTML element.|
-|[data](WD-ATTR-Data-Tool)|Handles the `data` attribute of the HTML element.|
-|[device](WD-ATTR-Device-Tool)|Handles the `class` attribute of the HTML element according to the screen size.|
-|[edit](WD-ATTR-Edit-Tool)|Handles the textual content of editable fields.|
-|[filter](WD-ATTR-Filter-Tool)|Creates a mechanism to filter elements that match the textual content.|
-|[full](WD-ATTR-Full-Tool)|Displays the specified element in full screen.|
-|[load](WD-ATTR-Load-Tool)|Load external documents.|
-|[mask](WD-ATTR-Mask-Tool)|Defines a mask to apply to the element's content.|
-|[nav](WD-ATTR-Nav-Tool)|Defines navigation and display of elements.|
-|[noBubbles](WD-ATTR-NoBubbles-Tool)|Secondary tool that prevents click events from spreading to parent elements.|
-|[output](WD-ATTR-Output-Tool)|Defines, through a function, the value of the element by changing other fields.|
-|[page](WD-ATTR-Page-Tool)|Defines a set of child elements to display.|
-|[repeat](WD-ATTR-Repeat-Tool)|Creates child elements from a template and a CSV or JSON file.|
-|[send](WD-ATTR-Send-Tool)|Sends data through a request and performs a defined action.|
-|[set](WD-ATTR-Set-Tool)|Sets values of specified HTML attributes.|
-|[shared](WD-ATTR-Shared-Tool)|Sets link for sharing on other pages.|
-|[slide](WD-ATTR-Slide-Tool)|Creates a carousel-like mechanism for HTML elements.|
-|[sort](WD-ATTR-Sort-Tool)|Orders elements by textual content.|
-|[tsort](WD-ATTR-Tsort-Column-Tool)|Sort columns in a table.|
-|[url](WD-ATTR-URL-Tool)|Retrieves URL information for element content.|
-|[vform](WD-ATTR-Vform-Column-Tool)|Checks the validity of form fields.|
+|[data-wd-chart](WD-ATTR-Chart-Tool)|Graph plotting from a table or CSV file.|
+|[data-wd-click](WD-ATTR-Click-Tool)|Triggers a click event.|
+|[data-wd-css](WD-ATTR-CSS-Tool)|Handles the `class` attribute of the HTML element.|
+|[data-wd-data](WD-ATTR-Data-Tool)|Handles the `data` attribute of the HTML element.|
+|[data-wd-device](WD-ATTR-Device-Tool)|Handles the `class` attribute of the HTML element according to the screen size.|
+|[data-wd-edit](WD-ATTR-Edit-Tool)|Handles the textual content of editable fields.|
+|[data-wd-filter](WD-ATTR-Filter-Tool)|Creates a mechanism to filter elements that match the textual content.|
+|[data-wd-full](WD-ATTR-Full-Tool)|Displays the specified element in full screen.|
+|[data-wd-load](WD-ATTR-Load-Tool)|Load external documents.|
+|[data-wd-mask](WD-ATTR-Mask-Tool)|Defines a mask to apply to the element's content.|
+|[data-wd-nav](WD-ATTR-Nav-Tool)|Defines navigation and display of elements.|
+|[data-wd-noBubbles](WD-ATTR-NoBubbles-Tool)|Secondary tool that prevents click events from spreading to parent elements.|
+|[data-wd-output](WD-ATTR-Output-Tool)|Defines, through a function, the value of the element by changing other fields.|
+|[data-wd-page](WD-ATTR-Page-Tool)|Defines a set of child elements to display.|
+|[data-wd-repeat](WD-ATTR-Repeat-Tool)|Creates child elements from a template and a CSV or JSON file.|
+|[data-wd-send](WD-ATTR-Send-Tool)|Sends data through a request and performs a defined action.|
+|[data-wd-set](WD-ATTR-Set-Tool)|Sets values of specified HTML attributes.|
+|[data-wd-shared](WD-ATTR-Shared-Tool)|Sets link for sharing on other pages.|
+|[data-wd-slide](WD-ATTR-Slide-Tool)|Creates a carousel-like mechanism for HTML elements.|
+|[data-wd-sort](WD-ATTR-Sort-Tool)|Orders elements by textual content.|
+|[data-wd-tsort](WD-ATTR-Tsort-Column-Tool)|Sort columns in a table.|
+|[data-wd-url](WD-ATTR-URL-Tool)|Retrieves URL information for element content.|
+|[data-wd-vform](WD-ATTR-Vform-Column-Tool)|Checks the validity of form fields.|
 
 
-## JS Methods and Attributes
+## [JS Methods and Attributes](WD-JavaScript-Tools)
 
 - [Array](#array)
 - [Date](#date)
@@ -52,7 +52,7 @@ For additional information, access the link related to each tool.
 - [Time](#time)
 
 
-### Array
+### [Array](WD-JS-Array-Tools)
 
 |Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:---------|
@@ -69,7 +69,7 @@ For additional information, access the link related to each tool.
 |[tgl](WD-JS-Array-Tools#tgl)|Array|Function|Toggles the existence of items in the array.|
 |[unique](WD-JS-Array-Tools#unique)|Array|Getter|Returns the array with no repeated values.|
 
-### Date
+### [Date](WD-JS-Date-Tools)
 
 |Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:---------|
@@ -92,7 +92,7 @@ For additional information, access the link related to each tool.
 |[year](WD-JS-Date-Tools#year)|Integer|Setter/Getter|Get/Set the year value (1-9999).|
 |[y](WD-JS-Date-Tools#year)|Integer|Setter/Getter|Shortcut to _year_.|
 
-### DOM
+### [DOM](WD-JS-DOM-Tools)
 
 |Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:---------|
@@ -117,7 +117,7 @@ For additional information, access the link related to each tool.
 |[vform](WD-JS-DOM-Tools#vform)|Boolean|Getter|Checks the validity of the form element set.|
 |[vstyle](WD-JS-DOM-Tools#vstyle)|String|Function|Returns the style value, for the first element in the set, of the given attribute, if any, or _null_.|
 
-### Number
+### [Number](WD-JS-Number-Tools)
 
 |Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:---------|
@@ -135,7 +135,7 @@ For additional information, access the link related to each tool.
 |[test](WD-JS-Number-Tools#test)|Boolean|Function|Check the number type.|
 
 
-### Shared
+### [Shared](WD-JavaScript-Tools#shared-methods-and-attributes)
 
 |Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:----------|
@@ -147,7 +147,7 @@ For additional information, access the link related to each tool.
 |[type](WD-JavaScript-Tools#type)|String|Getter|Returns the nature of the value (see [Types](Types#type)).|
 |[valueOf](WD-JavaScript-Tools#valueof)|Number|Function|Returns the numeric representation of the element.|
 
-### Static
+### [Static](WD-JavaScript-Tools#static-methods-and-attributes)
 
 |Name|Returns|Type|Description|
 |:--:|:-----:|:--:|:----------|
@@ -160,7 +160,7 @@ For additional information, access the link related to each tool.
 |[$](WD-JavaScript-Tools#query-selector)|Object|Function|Returns an object of type [DOM](WD-JS-DOM-Tools) referencing an HTML element identified by a CSS selector.|
 |[$$](WD-JavaScript-Tools#query-selector-all)|Object|Function|Returns an object of type [DOM](WD-JS-DOM-Tools) referencing a set of HTML elements identified by a CSS selector.|
 
-### Text
+### [Text](WD-JS-Text-Tools)
 
 |Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:---------|
@@ -178,7 +178,7 @@ For additional information, access the link related to each tool.
 |[trim](wd-JS-Text-Tools#trim)|String|Getter|Returns text without unnecessary whitespace.|
 |[upper](wd-JS-Text-Tools#upper)|String|Getter|Returns uppercase text.|
 
-### Time
+### [Time](WD-JS-Time-Tools)
 
 |Name|Returns|Type|Descrition|
 |:--:|:-----:|:--:|:---------|
