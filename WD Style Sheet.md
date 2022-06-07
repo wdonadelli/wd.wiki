@@ -1,12 +1,22 @@
 # WD Style Sheet
 
-The __WD Style Sheet__ consists of a library written in CSS whose purpose is to provide the styling of the developing application by means of basic class attributes.
+_WD Style Sheet_ is a library written in CSS whose purpose is to provide basic style standards for web application development.
 
-The tool relates **slightly** to the JavaScript tools resulting in integration between the two libraries.
+## Main Attribute
 
-## Structure
+To enable the style provided by the library, an ancestor element must be considered with the value of the `wd` class. Otherwise, save elements styled through standardization, the browser's default style will be applied.
 
-For the style to be enabled, an ancestral element must contain the value of the `wd` class. If not, the standard style or the one defined in the normalization will be applied. To apply the style effects to any HTML document, just insert it in the `html` tag.
+```html
+<div>
+	<div class="wd-example">The style will not be applied.</div>
+</div>
+
+<div class="wd">
+	<div class="wd-example">The style will be applied.</div>
+</div>
+```
+
+To enable the library tools for any element of the HTML document, you can insert the `wd` attribute in the `html` tag.
 
 ```html
 <!DOCTYPE html>
@@ -14,46 +24,86 @@ For the style to be enabled, an ancestral element must contain the value of the 
 ...
 ```
 
-### Attributes
+## Structure of Attributes
 
-The class attribute begins with the prefix `wd` followed by the style name separated by a dash:
+Styles are defined in lowercase alphanumeric characters and dashes.
+
+The name of style tools starts with the prefix `wd` followed by the name of the style, which identifies its behavior, separated by a dash:
 
 ```html
-<div class="wd-name">...</div>
+<div class="wd-name">content</div>
 ```
 
-### Parameters
+### Additional Parameters
 
-Some styles can contain parameters that specify a certain behavior. The parameter is specified after the style name separated by a dash:
+Some attributes may contain parameters that modify their default behavior to give the tool a variety of styling options. The parameter is specified after the style name separated by a dash, and can be simple or compound:
 
 ```html
-<div class="wd-name-parmeter">...</div>
+<div class="wd-name-parameter">Simple</div>
+
+<div class="wd-name-parameter1-parameter2">Compound</div>
+```
+
+## Intensity Indicator
+
+Some styles have intensity indicators that enhance the tool's effect. The intensity is indicated by adding the characters `x` before the name of the tool, the greater the amount, the more intense the effect.
+
+```html
+<div class="wd-name">style</div>
+<div class="wd-xname">enlarged style</div>
+<div class="wd-xxname">larger style</div>
 ```
 
 ### Inheritances
 
-Some styles have the suffix `child` aimed at applying the characteristics of the style to the children of the element indicated with the class. The suffix is added to the end of the attribute separated by a dash::
+Some styles accept the additional `child` parameter whose purpose is to transfer the effects of the style to the children of the containing element, without affecting the element holding the attribute. The suffix `child` must be added to the end of the attribute separated by a dash:
 
 ```html
-<div class="wd-name-child">...</div>
+<div class="wd-name-child wd-name-parameter-child">
+	<div>The style effect will be displayed on this element</style>
+	<div>The style effect will be displayed on this element</style>
+	<div>The style effect will be displayed on this element</style>
+</div>
 
-<div class="wd-name-parmeter-child">...</div>
+<!-- The example above has the same effect as the example below for attributes that accept the suffix "child" -->
 
+<div>
+	<div class="wd-name wd-name-parameter">The style effect will be displayed on this element</style>
+	<div class="wd-name wd-name-parameter">The style effect will be displayed on this element</style>
+	<div class="wd-name wd-name-parameter">The style effect will be displayed on this element</style>
+</div>
 ```
 
-### Containers
+### Ancestor and Descendants
 
-Some styles require that their ancestor be contemplated with some specific configuration to function. In these cases, both the parent container and the child elements will need class attributes to achieve proper behavior.
+Some styles require your ancestor to be provided with some specific configuration to make the tool work. In such cases, both the parent container and the child elements will need class attributes to achieve the expected behavior.
 
-### HTML Elements
+```html
+<div class="wd-top-style">
+	<div class="wd-bottom-style">Content</style>
+</div>
+```
 
-Some styles, usually specified in the ancestral element, are applied directly from the use of natural HTML elements, it is not necessary to specify class attributes in the child elements to achieve the defined behavior.
+### Styling Naturally
 
-Therefore, when preparing the HTML document it is important to use the elements (_tags_) for the purposes for which they were intended (preferential behavior) to achieve the expected result. For generic elements, use the `div` (block) and `span` (inline) tags.
+Some styles, normally specified in the ancestor element, are applied directly from the use of natural HTML elements, it is not necessary to specify class attributes in the child elements to achieve the defined behavior.
+
+Therefore, when preparing the HTML document, it is important to use the elements (_tags_) for their intended purpose (preferred behavior) to achieve the expected result. For generic elements, use the _div_ (block) and _span_ (inline) tags.
+
+```html
+<div class="wd-example">
+	<article>I will have a certain style.</article>
+	<section>I will have different style.</section>
+</div>
+```
 
 ### Complementary Attributes
 
 Some class attributes have complementary attributes to change the default behavior.
+
+```html
+<div class="wd-main wd-complementary"></div>
+```
 
 ## Normalize
 
@@ -65,12 +115,6 @@ Some elements are styled by the library using the `wd` class attribute.
 
 These stylizations act on the appearance of the elements (colors, font, alignment), their dimensions (padding, margin), display (display, position) and effects (shadow, opacity, border).
 
-Among the elements that receive such stylizations, we highlight the browser (`nav`), headers/footers (`h1-6`, `header`, `footer`), blocks of text (`p`, `pre`, `blockquote`), image (`figure`, `figcaption`, `img`), lists (`ul`, `ol`, `dl`), table (`table`) and form elements (`input`, `textarea`, `select`, `fieldset`, `button`).
+Among the elements that receive such stylizations, we highlight the browser (_nav_), headers/footers (_h1-6_, _header_, _footer_), blocks of text (_p_, _pre_, _blockquote_), image (_figure_, _figcaption_, _img_), lists (_ul_, _ol_, _dl_), table (_table_) and form elements (_input_, _textarea_, _select_, _fieldset_, _button_).
 
-## Categories
 
-The attributes that define the CSS classes have been divided into the following characteristics:
-
-- [WD CSS Components Style](WD-CSS-Components-Style)
-- [WD CSS Utilities Style](WD-CSS-Utilities-Style)
-- [WD CSS Structural Style](WD-CSS-Structural-Style)
