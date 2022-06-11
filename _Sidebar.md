@@ -1,9 +1,9 @@
 ## [WD Web Libraries](Home)
 
-- [Form Elements](Form)
 - [Glossary](Glossary)
-- [Tools](Tools)
 - [Types](Types)
+- [Form Elements](Form)
+- [Tools](Tools)
 
 ### [WD JavaScript Tools](WD-JavaScript-Tools)
 

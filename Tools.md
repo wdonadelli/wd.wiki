@@ -11,6 +11,58 @@ For additional information, access the link related to each tool.
 
 ## [CSS Styles](WD-Style-Sheet)
 
+|Attribute|Description|
+|:-------:|:----------|
+|[wd-align](WD-CSS-Properties#align)||
+|[wd-b](WD-CSS-Properties#b)||
+|[wd-bg](WD-CSS-Properties#bg)||
+|[wd-block](WD-CSS-Properties#block)||
+|[wd-border](WD-CSS-Properties#border)||
+|[wd-case](WD-CSS-Properties#case)||
+|[wd-cloud](WD-CSS-Properties#cloud)||
+|[wd-code](WD-CSS-Properties#code)||
+|[wd-col](WD-CSS-Properties#col)||
+|[wd-collection](WD-CSS-Properties#collection)||
+|[wd-ctext](WD-CSS-Properties#ctext)||
+|[wd-fg](WD-CSS-Properties#fg)||
+|[wd-flyer](WD-CSS-Properties#flyer)||
+|[wd-footer](WD-CSS-Properties#footer)||
+|[wd-grid](WD-CSS-Properties#grid)||
+|[wd-header](WD-CSS-Properties#header)||
+|[wd-hide](WD-CSS-Properties#hide)||
+|[wd-i](WD-CSS-Properties#i)||
+|[wd-icon](WD-CSS-Properties#icon)||
+|[wd-itemize](WD-CSS-Properties#itemize)||
+|[wd-margin](WD-CSS-Properties#margin)||
+|[wd-mark](WD-CSS-Properties#mark)||
+|[wd-math](WD-CSS-Properties#math)||
+|[wd-modal](WD-CSS-Properties#modal)||
+|[wd-nav](WD-CSS-Properties#nav)||
+|[wd-opaque](WD-CSS-Properties#opaque)||
+|[wd-open](WD-CSS-Properties#open)||
+|[wd-overlook](WD-CSS-Properties#overlook)||
+|[wd-padding](WD-CSS-Properties#padding)||
+|[wd-place](WD-CSS-Properties#place)||
+|[wd-plain](WD-CSS-Properties#plain)||
+|[wd-radius](WD-CSS-Properties#radius)||
+|[wd-ratio](WD-CSS-Properties#ratio)||
+|[wd-read](WD-CSS-Properties#read)||
+|[wd-row](WD-CSS-Properties#row)||
+|[wd-s](WD-CSS-Properties#s)||
+|[wd-setcol](WD-CSS-Properties#setcol)||
+|[wd-shadow](WD-CSS-Properties#shadow)||
+|[wd-show](WD-CSS-Properties#show)||
+|[wd-size](WD-CSS-Properties#size)||
+|[wd-table](WD-CSS-Properties#table)||
+|[wd-text](WD-CSS-Properties#text)||
+|[wd-tip](WD-CSS-Properties#tip)||
+|[wd-u](WD-CSS-Properties#u)||
+|[wd-upon](WD-CSS-Properties#upon)||
+|[wd-wallpaper](WD-CSS-Properties#wallpaper)||
+|[wd-window](WD-CSS-Properties#window)||
+|[wd-zebra](WD-CSS-Properties#zebra)||
+
+
 ## [HTML Attributes](WD-Attributes-Tools)
 
 |Tool|Description|
@@ -67,6 +119,7 @@ For additional information, access the link related to each tool.
 |[search](WD-JS-Array-Tools#search)|Array|Function|Finds the indices of the entered value.|
 |[sort](WD-JS-Array-Tools#sort)|Array|Getter|Returns the sorted array (ascending order).|
 |[tgl](WD-JS-Array-Tools#tgl)|Array|Function|Toggles the existence of items in the array.|
+|[tidy](WD-JS-Array-Tools#tidy)|Array|Getter|Returns the sorted array with no repeated items (_unique_ &plus; _sort_).|
 |[unique](WD-JS-Array-Tools#unique)|Array|Getter|Returns the array with no repeated values.|
 
 ### [Date](WD-JS-Date-Tools)

@@ -368,6 +368,19 @@ a.tgl(1);   /* returns [2,2,3] */
 a.tgl(1,5); /* returns [2,2,3,5] */
 ```
 
+## tidy
+
+```js
+wd(array).tidy
+```
+
+See [unique](#unique) and [sort](#sort).
+
+```js
+let list = wd([2, 4, 1, 5, 4, "4"]);
+list.tidy; /* returns [1, 2, 4, "4", 5] */
+```
+
 ## unique
 
 ```js
