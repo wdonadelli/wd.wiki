@@ -13,54 +13,54 @@ For additional information, access the link related to each tool.
 
 |Attribute|Description|
 |:-------:|:----------|
-|[wd-align](WD-CSS-Properties#align)||
-|[wd-b](WD-CSS-Properties#b)||
-|[wd-bg](WD-CSS-Properties#bg)||
-|[wd-block](WD-CSS-Properties#block)||
-|[wd-border](WD-CSS-Properties#border)||
-|[wd-case](WD-CSS-Properties#case)||
-|[wd-cloud](WD-CSS-Properties#cloud)||
-|[wd-code](WD-CSS-Properties#code)||
-|[wd-col](WD-CSS-Properties#col)||
-|[wd-collection](WD-CSS-Properties#collection)||
-|[wd-ctext](WD-CSS-Properties#ctext)||
-|[wd-fg](WD-CSS-Properties#fg)||
-|[wd-flyer](WD-CSS-Properties#flyer)||
-|[wd-footer](WD-CSS-Properties#footer)||
-|[wd-grid](WD-CSS-Properties#grid)||
-|[wd-header](WD-CSS-Properties#header)||
-|[wd-hide](WD-CSS-Properties#hide)||
-|[wd-i](WD-CSS-Properties#i)||
-|[wd-icon](WD-CSS-Properties#icon)||
-|[wd-itemize](WD-CSS-Properties#itemize)||
-|[wd-margin](WD-CSS-Properties#margin)||
-|[wd-mark](WD-CSS-Properties#mark)||
-|[wd-math](WD-CSS-Properties#math)||
-|[wd-modal](WD-CSS-Properties#modal)||
-|[wd-nav](WD-CSS-Properties#nav)||
-|[wd-opaque](WD-CSS-Properties#opaque)||
-|[wd-open](WD-CSS-Properties#open)||
-|[wd-overlook](WD-CSS-Properties#overlook)||
-|[wd-padding](WD-CSS-Properties#padding)||
-|[wd-place](WD-CSS-Properties#place)||
-|[wd-plain](WD-CSS-Properties#plain)||
-|[wd-radius](WD-CSS-Properties#radius)||
-|[wd-ratio](WD-CSS-Properties#ratio)||
-|[wd-read](WD-CSS-Properties#read)||
-|[wd-row](WD-CSS-Properties#row)||
-|[wd-s](WD-CSS-Properties#s)||
-|[wd-setcol](WD-CSS-Properties#setcol)||
-|[wd-shadow](WD-CSS-Properties#shadow)||
-|[wd-show](WD-CSS-Properties#show)||
-|[wd-size](WD-CSS-Properties#size)||
-|[wd-table](WD-CSS-Properties#table)||
-|[wd-text](WD-CSS-Properties#text)||
-|[wd-tip](WD-CSS-Properties#tip)||
-|[wd-u](WD-CSS-Properties#u)||
-|[wd-upon](WD-CSS-Properties#upon)||
-|[wd-wallpaper](WD-CSS-Properties#wallpaper)||
-|[wd-window](WD-CSS-Properties#window)||
-|[wd-zebra](WD-CSS-Properties#zebra)||
+|[wd-align](WD-CSS-Style-Properties#align)|Sets the text alignment.|
+|[wd-b](WD-CSS-Style-Properties#b)|Sets the font to bold.|
+|[wd-bg](WD-CSS-Style-Properties#bg)|Sets the background color.|
+|[wd-block](WD-CSS-Style-Properties#block)|Defines an element as a block.|
+|[wd-border](WD-CSS-Style-Properties#border)|Defines edges to the element.|
+|[wd-case](WD-CSS-Style-Properties#case)|Sets font (upper, lower...) case.|
+|[wd-cloud](WD-CSS-Style-Properties#cloud)|Sets a light shadow to the element.|
+|[wd-code](WD-CSS-Style-Properties#code)|Defines an area for entering computer code.|
+|[wd-col](WD-CSS-Style-Properties#col)|Defines a column element. (see `wd-row`)|
+|[wd-collection](WD-CSS-Style-Properties#collection)|Defines a collection of inline elements.|
+|[wd-ctext](WD-CSS-Style-Properties#ctext)|Defines columns for textual content.|
+|[wd-fg](WD-CSS-Style-Properties#fg)|Sets the font color.|
+|[wd-flyer](WD-CSS-Style-Properties#flyer)|Defines an informational container.|
+|[wd-footer](WD-CSS-Style-Properties#footer)|Defines an accompanying footer element.|
+|[wd-grid](WD-CSS-Style-Properties#grid)|Arrange elements in the form of a grid.|
+|[wd-header](WD-CSS-Style-Properties#header)|Defines an accompanying header element.|
+|[wd-hide](WD-CSS-Style-Properties#hide)|Defines hidden elements. (see `wd-show`)|
+|[wd-i](WD-CSS-Style-Properties#i)|Sets the italic font.|
+|[wd-icon](WD-CSS-Style-Properties#icon)|Embeds an icon in the element.|
+|[wd-itemize](WD-CSS-Style-Properties#itemize)|Itemizes a text and its elements. (see `wd-read`)|
+|[wd-margin](WD-CSS-Style-Properties#margin)|Sets the element's margin.|
+|[wd-mark](WD-CSS-Style-Properties#mark)|Highlights the font text.|
+|[wd-math](WD-CSS-Style-Properties#math)|Defines an area for math notation.|
+|[wd-modal](WD-CSS-Style-Properties#modal)|Sets a semi-transparent protective background.|
+|[wd-nav](WD-CSS-Style-Properties#nav)|Configures the display of the _nav_ element.|
+|[wd-opaque](WD-CSS-Style-Properties#opaque)|Sets opacity to the element.|
+|[wd-open](WD-CSS-Style-Properties#open)|Triggers an action when combined with other attributes.|
+|[wd-overlook](WD-CSS-Style-Properties#overlook)|Sets the element not to be displayed.|
+|[wd-padding](WD-CSS-Style-Properties#padding)|Defines the internal space of the element.|
+|[wd-place](WD-CSS-Style-Properties#place)|Defines element placement.|
+|[wd-plain](WD-CSS-Style-Properties#plain)|Try to clean basic font characteristics (bold, italics...).|
+|[wd-radius](WD-CSS-Style-Properties#radius)|Defines rounded corners.|
+|[wd-ratio](WD-CSS-Style-Properties#ratio)|Sets the height to length ratio of the element in your view.|
+|[wd-read](WD-CSS-Style-Properties#read)|Defines an area for writing preformatted textual content.|
+|[wd-row](WD-CSS-Style-Properties#row)|Defines an element that groups a column. (see `wd-col`)|
+|[wd-s](WD-CSS-Style-Properties#s)|Defines a clipped line in the font.|
+|[wd-setcol](WD-CSS-Style-Properties#setcol)|Sets highlight tags to a group of elements arranged as columns.|
+|[wd-shadow](WD-CSS-Style-Properties#shadow)|Sets a shadow to the element.|
+|[wd-show](WD-CSS-Style-Properties#show)|Defines visible elements. (see `wd-hide`)|
+|[wd-size](WD-CSS-Style-Properties#size)|Sets the font size.|
+|[wd-table](WD-CSS-Style-Properties#table)|Defines predefined characteristics to a table.|
+|[wd-text](WD-CSS-Style-Properties#text)|Defines positioning of textual content inside the container.|
+|[wd-tip](WD-CSS-Style-Properties#tip)|Defines quick tips display element.|
+|[wd-u](WD-CSS-Style-Properties#u)|Sets underlined font.|
+|[wd-upon](WD-CSS-Style-Properties#upon)|Sets the highlight to the element when moving the mouse over it.|
+|[wd-wallpaper](WD-CSS-Style-Properties#wallpaper)|Sets wallpaper displays.|
+|[wd-window](WD-CSS-Style-Properties#window)|Define popup windows.|
+|[wd-zebra](WD-CSS-Style-Properties#zebra)|Defines row separation in a table.|
 
 
 ## [HTML Attributes](WD-Attributes-Tools)
