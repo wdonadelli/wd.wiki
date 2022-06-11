@@ -44,7 +44,7 @@ Some attributes may contain parameters that modify their default behavior to giv
 <div class="wd-name-parameter1-parameter2">Compound</div>
 ```
 
-## Intensity Indicator
+### Intensity Indicator
 
 Some styles have intensity indicators that enhance the tool's effect. The intensity is indicated by adding the characters `x` before the name of the tool, the greater the amount, the more intense the effect.
 
