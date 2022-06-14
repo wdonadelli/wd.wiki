@@ -23,7 +23,7 @@ For additional information, access the link related to each tool.
 |[wd-code](WD-CSS-Style-Properties#code)|Defines an area for entering computer code.|
 |[wd-col](WD-CSS-Style-Properties#col)|Defines a column element. (see `wd-row`)|
 |[wd-collection](WD-CSS-Style-Properties#collection)|Defines a collection of inline elements.|
-|[wd-ctext](WD-CSS-Style-Properties#ctext)|Defines columns for textual content.|
+|[wd-columns](WD-CSS-Style-Properties#columns)|Defines columns for textual content.|
 |[wd-fg](WD-CSS-Style-Properties#fg)|Sets the font color.|
 |[wd-flyer](WD-CSS-Style-Properties#flyer)|Defines an informational container.|
 |[wd-footer](WD-CSS-Style-Properties#footer)|Defines an accompanying footer element.|
@@ -41,7 +41,7 @@ For additional information, access the link related to each tool.
 |[wd-opaque](WD-CSS-Style-Properties#opaque)|Sets opacity to the element.|
 |[wd-open](WD-CSS-Style-Properties#open)|Triggers an action when combined with other attributes.|
 |[wd-overlook](WD-CSS-Style-Properties#overlook)|Sets the element not to be displayed.|
-|[wd-padding](WD-CSS-Style-Properties#padding)|Defines the internal space of the element.|
+|[wd-padd](WD-CSS-Style-Properties#padd)|Defines the internal space of the element.|
 |[wd-place](WD-CSS-Style-Properties#place)|Defines element placement.|
 |[wd-plain](WD-CSS-Style-Properties#plain)|Try to clean basic font characteristics (bold, italics...).|
 |[wd-radius](WD-CSS-Style-Properties#radius)|Defines rounded corners.|
@@ -49,12 +49,10 @@ For additional information, access the link related to each tool.
 |[wd-read](WD-CSS-Style-Properties#read)|Defines an area for writing preformatted textual content.|
 |[wd-row](WD-CSS-Style-Properties#row)|Defines an element that groups a column. (see `wd-col`)|
 |[wd-s](WD-CSS-Style-Properties#s)|Defines a clipped line in the font.|
-|[wd-setcol](WD-CSS-Style-Properties#setcol)|Sets highlight tags to a group of elements arranged as columns.|
 |[wd-shadow](WD-CSS-Style-Properties#shadow)|Sets a shadow to the element.|
 |[wd-show](WD-CSS-Style-Properties#show)|Defines visible elements. (see `wd-hide`)|
 |[wd-size](WD-CSS-Style-Properties#size)|Sets the font size.|
-|[wd-table](WD-CSS-Style-Properties#table)|Defines predefined characteristics to a table.|
-|[wd-text](WD-CSS-Style-Properties#text)|Defines positioning of textual content inside the container.|
+|[wd-table](WD-CSS-Style-Properties#table)|Sets highlight tags to a group of elements arranged as columns.|
 |[wd-tip](WD-CSS-Style-Properties#tip)|Defines quick tips display element.|
 |[wd-u](WD-CSS-Style-Properties#u)|Sets underlined font.|
 |[wd-upon](WD-CSS-Style-Properties#upon)|Sets the highlight to the element when moving the mouse over it.|

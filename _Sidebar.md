@@ -42,7 +42,7 @@
 
 ### [WD Style Sheet](WD-Style-Sheet)
 
-- [WD CSS Style Properties](WD-CSS-Properties)
+- [WD CSS Style Properties](WD-CSS-Style-Properties)
 
 
 - [WD CSS Components Style](WD-CSS-Components-Style)
