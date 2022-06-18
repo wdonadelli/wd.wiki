@@ -29,18 +29,18 @@ For additional information, access the link related to each tool.
 |[wd-footer](WD-CSS-Style-Properties#footer)|Defines an accompanying footer element.|
 |[wd-grid](WD-CSS-Style-Properties#grid)|Arrange elements in the form of a grid.|
 |[wd-header](WD-CSS-Style-Properties#header)|Defines an accompanying header element.|
-|[wd-hide](WD-CSS-Style-Properties#hide)|Defines hidden elements. (see `wd-show`)|
+|[wd-hgl](WD-CSS-Style-Properties#hgl)|Highlights the font text.|
+|[wd-hidden](WD-CSS-Style-Properties#hidden)|Sets the element not to be displayed.|
 |[wd-i](WD-CSS-Style-Properties#i)|Sets the italic font.|
 |[wd-icon](WD-CSS-Style-Properties#icon)|Embeds an icon in the element.|
-|[wd-itemize](WD-CSS-Style-Properties#itemize)|Itemizes a text and its elements. (see `wd-read`)|
+|[wd-invisible](WD-CSS-Style-Properties#invisible)|Defines hidden elements. (see `wd-visible`)|
+|[wd-itemize](WD-CSS-Style-Properties#itemize)|Itemizes a text and its elements.|
 |[wd-margin](WD-CSS-Style-Properties#margin)|Sets the element's margin.|
-|[wd-mark](WD-CSS-Style-Properties#mark)|Highlights the font text.|
 |[wd-math](WD-CSS-Style-Properties#math)|Defines an area for math notation.|
 |[wd-modal](WD-CSS-Style-Properties#modal)|Sets a semi-transparent protective background.|
 |[wd-nav](WD-CSS-Style-Properties#nav)|Configures the display of the _nav_ element.|
 |[wd-opaque](WD-CSS-Style-Properties#opaque)|Sets opacity to the element.|
 |[wd-open](WD-CSS-Style-Properties#open)|Triggers an action when combined with other attributes.|
-|[wd-overlook](WD-CSS-Style-Properties#overlook)|Sets the element not to be displayed.|
 |[wd-padd](WD-CSS-Style-Properties#padd)|Defines the internal space of the element.|
 |[wd-place](WD-CSS-Style-Properties#place)|Defines element placement.|
 |[wd-plain](WD-CSS-Style-Properties#plain)|Try to clean basic font characteristics (bold, italics...).|
@@ -50,12 +50,12 @@ For additional information, access the link related to each tool.
 |[wd-row](WD-CSS-Style-Properties#row)|Defines an element that groups a column. (see `wd-col`)|
 |[wd-s](WD-CSS-Style-Properties#s)|Defines a clipped line in the font.|
 |[wd-shadow](WD-CSS-Style-Properties#shadow)|Sets a shadow to the element.|
-|[wd-show](WD-CSS-Style-Properties#show)|Defines visible elements. (see `wd-hide`)|
 |[wd-size](WD-CSS-Style-Properties#size)|Sets the font size.|
 |[wd-table](WD-CSS-Style-Properties#table)|Sets highlight tags to a group of elements arranged as columns.|
 |[wd-tip](WD-CSS-Style-Properties#tip)|Defines quick tips display element.|
 |[wd-u](WD-CSS-Style-Properties#u)|Sets underlined font.|
 |[wd-upon](WD-CSS-Style-Properties#upon)|Sets the highlight to the element when moving the mouse over it.|
+|[wd-visible](WD-CSS-Style-Properties#visible)|Defines visible elements. (see `wd-invisible`)|
 |[wd-wallpaper](WD-CSS-Style-Properties#wallpaper)|Sets wallpaper displays.|
 |[wd-window](WD-CSS-Style-Properties#window)|Define popup windows.|
 |[wd-zebra](WD-CSS-Style-Properties#zebra)|Defines row separation in a table.|

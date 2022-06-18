@@ -44,15 +44,27 @@ Some attributes may contain parameters that modify their default behavior to giv
 <div class="wd-name-parameter1-parameter2">Compound</div>
 ```
 
-### Intensity Indicator
+Below is a list of the main parameters found in the library:
 
-Some styles have intensity indicators that enhance the tool's effect. The intensity is indicated by adding the characters `x` before the name of the tool, the greater the amount, the more intense the effect.
+|Parameter|Type|Description|
+|:-------:|:--:|:----------|
+|n|Position|north, top.|
+|ne|Position|northeast, top-right.|
+|e|Position|east, right.|
+|se|Position|southeast, bottom-right.|
+|s|Position|south, bottom.|
+|sw|Position|south-west, bottom-left.|
+|w|Position|west, left.|
+|nw|Position|northwest, top-left.|
+|c|Position|center, middle.|
+|enter|Mouse|Triggered when inside the element.|
+|leave|Mouse|Triggered when outside the element.|
+|in|Mouse|Triggered when inside the parent element.|
+|out|Mouse|Fired when outside the parent element.|
+|x|Intensity|Applies an extra value.|
+|xx|Intensity|Applies a double extra value.|
 
-```html
-<div class="wd-name">style</div>
-<div class="wd-xname">enlarged style</div>
-<div class="wd-xxname">larger style</div>
-```
+Other parameters try to speak for themselves when describing your specialty.
 
 ### Inheritances
 
@@ -79,8 +91,8 @@ Some styles accept the additional `child` parameter whose purpose is to transfer
 Some styles require your ancestor to be provided with some specific configuration to make the tool work. In such cases, both the parent container and the child elements will need class attributes to achieve the expected behavior.
 
 ```html
-<div class="wd-top-style">
-	<div class="wd-bottom-style">Content</style>
+<div class="wd-parent-style">
+	<div class="wd-child-style">Content</style>
 </div>
 ```
 
