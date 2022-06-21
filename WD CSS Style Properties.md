@@ -179,8 +179,8 @@ The styling inside the container that receives the attribute is represented by t
 |kbd|Defines a style for character (single quotes).|
 |mark|Defines a style for keywords.|
 |q|Defines a style for strings.|
-|samp|Defines a style for outputs.|
 |s|Defines a style for comments.|
+|samp|Defines a style for outputs.|
 |section|Defines a style for tabbed scopes.|
 |var|Defines a style for values.|
 
@@ -202,7 +202,9 @@ The styling inside the container that receives the attribute is represented by t
 	</section>
 	<div><q>quotes <q>inside</q> quotes</q></div>
 	<div><kbd>single (<kbd>inside</kbd>) quotes</kbd></div>
+</div>
 ```
+### JS Example
 
 ```html
 <div class="wd-code">
@@ -228,6 +230,8 @@ The styling inside the container that receives the attribute is represented by t
   </section>
 </div>
 ```
+
+### HTML Example
 
 ```html
 <div class="wd-code">
