@@ -48,21 +48,22 @@ Below is a list of the main parameters found in the library:
 
 |Parameter|Type|Description|
 |:-------:|:--:|:----------|
-|n|Position|north, top.|
-|ne|Position|northeast, top-right.|
-|e|Position|east, right.|
-|se|Position|southeast, bottom-right.|
-|s|Position|south, bottom.|
-|sw|Position|south-west, bottom-left.|
-|w|Position|west, left.|
-|nw|Position|northwest, top-left.|
-|c|Position|center, middle.|
+|n|Position|North, top.|
+|ne|Position|Northeast, top-right.|
+|e|Position|East, right.|
+|se|Position|Southeast, bottom-right.|
+|s|Position|South, bottom.|
+|sw|Position|South-west, bottom-left.|
+|w|Position|West, left.|
+|nw|Position|Northwest, top-left.|
+|c|Position|Center, middle.|
 |enter|Mouse|Triggered when inside the element.|
 |leave|Mouse|Triggered when outside the element.|
 |in|Mouse|Triggered when inside the parent element.|
-|out|Mouse|Fired when outside the parent element.|
+|out|Mouse|Triggered when outside the parent element.|
 |x|Intensity|Applies an extra value.|
 |xx|Intensity|Applies a double extra value.|
+|none|Heritage|Forces the effect to be disabled when inherited from the parent element.|
 
 Other parameters try to speak for themselves when describing your specialty.
 
@@ -76,9 +77,11 @@ Some styles accept the additional `child` parameter whose purpose is to transfer
 	<div>The style effect will be displayed on this element</style>
 	<div>The style effect will be displayed on this element</style>
 </div>
+```
 
-<!-- The example above has the same effect as the example below for attributes that accept the suffix "child" -->
+The example above has the same effect as the example below for attributes that accept the suffix `child`:
 
+```html
 <div>
 	<div class="wd-name wd-name-parameter">The style effect will be displayed on this element</style>
 	<div class="wd-name wd-name-parameter">The style effect will be displayed on this element</style>

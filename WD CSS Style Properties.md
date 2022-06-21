@@ -1,5 +1,11 @@
 # WD CSS Properties
 
+You are advised to refer to sections [WD Style Sheet](WD-Style-Sheet) and [Tools](Tools) for concepts and style descriptions. Only supplementary information and examples will be dealt with in this area.
+
+The styles follow the same rules of browser inheritance, except when there is a specific tool that counteracts such behavior.
+
+Styles generally apply to the element itself, except for the [child](WD-Style-Sheet#inheritances). Dependent or complementary style cases will be specified.
+
 ## align
 
 |Attribute|Child|Obs|
@@ -12,6 +18,10 @@
 |wd-align-right|Yes||
 |wd-align-top|Yes||
 
+```html
+<p class="wd-align-justify">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras quis quam at magna malesuada viverra sit amet vel arcu. Donec tincidunt arcu porta elit ultrices.</p>
+```
+
 ## b
 
 |Attribute|Child|Obs|
@@ -19,11 +29,15 @@
 |wd-b|Yes||
 |wd-b-none|Yes||
 
+```html
+<p class="wd-b">Style applies <span class="wd-b-none">Style does not apply</span> Style applies.</p>
+```
+
 ## bg
 
 |Attribute|Child|Obs|
 |:-------:|:---:|:-:|
-|wd-bg-base|Yes||
+|wd-bg-base|Yes|Basic black and white.|
 |wd-bg-black|Yes||
 |wd-bg-blue|Yes||
 |wd-bg-brown|Yes||
@@ -36,11 +50,39 @@
 |wd-bg-white|Yes||
 |wd-bg-yellow|Yes||
 
+The header element has different styling.
+
+```html
+	<header class="wd-bg-blue">Lorem Ipsum</header>
+
+	<p class="wd-bg-blue">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras quis quam at magna malesuada viverra sit amet vel arcu. Donec tincidunt arcu porta elit ultrices.</p>
+
+	<section class="wd-bg-green">
+		<header>Lorem Ipsum</header>
+		<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras quis quam at magna malesuada viverra sit amet vel arcu. Donec tincidunt arcu porta elit ultrices.</p>
+	</section>
+```
+
+
 ## block
 
 |Attribute|Child|Obs|
 |:-------:|:---:|:-:|
 |wd-block|Yes||
+
+```html
+<div class="wd-block-child">
+	<span>in line to block #1</span>
+	<span>in line to block #2</span>
+	<span>in line to block #3</span>
+</div>
+
+<input type="text" />
+<input type="text" />
+<input type="text" class="wd-block" />
+<input type="text" />
+<input type="text" />
+```
 
 ## border
 
@@ -52,7 +94,7 @@
 |wd-border-n|Yes||
 |wd-border-none|Yes||
 |wd-border-s|Yes||
-|wd-border-unseen|Yes||
+|wd-border-unseen|Yes|Applies a transparent border.|
 |wd-border-v|Yes||
 |wd-border-w|Yes||
 |wd-border-x|Yes||
@@ -70,15 +112,46 @@
 |wd-border-xx-v|Yes||
 |wd-border-xx-w|Yes||
 
+```html
+<div class="wd-border">Style</div><br>
+<div class="wd-border-x">Style-X</div><br>
+<div class="wd-border-xx">Style-XX</div>
+
+<hr>
+
+<div class="wd-border-n">Style-N</div><br>
+<div class="wd-border-e">Style-E</div><br>
+<div class="wd-border-s">Style-S</div><br>
+<div class="wd-border-w">Style-W</div><br>
+<div class="wd-border-h">Style-H</div><br>
+<div class="wd-border-v">Style-V</div>
+
+<hr>
+
+<div class="wd-border-child">
+	<div>Style applies</div><br>
+	<div class="wd-border-none">Style does not apply</div><br>
+	<div>Style applies</div>
+</div>
+```
+
+
 ## case
 
 |Attribute|Child|Obs|
 |:-------:|:---:|:-:|
 |wd-case-caps|Yes||
 |wd-case-lower|Yes||
-|wd-case-normal|Yes||
+|wd-case-none|Yes||
 |wd-case-title|Yes||
 |wd-case-upper|Yes||
+
+
+```html
+<p class="wd-case-title">lorem ipSum</p>
+<p class="wd-case-caps">Lorem Ipsum</p>
+<p class="wd-case-upper">lorem <span class="wd-case-none">ipsum</span></p>
+```
 
 ## cloud
 
@@ -96,6 +169,88 @@
 |Attribute|Child|Obs|
 |:-------:|:---:|:-:|
 |wd-code|No||
+
+The styling inside the container that receives the attribute is represented by the following HTML elements:
+
+|Element|Description|
+|:-----:|:----------|
+|code|Defines a style for html elements including opening and closing tags.|
+|div|Defines the line of code and numbers it.|
+|kbd|Defines a style for character (single quotes).|
+|mark|Defines a style for keywords.|
+|q|Defines a style for strings.|
+|samp|Defines a style for outputs.|
+|s|Defines a style for comments.|
+|section|Defines a style for tabbed scopes.|
+|var|Defines a style for values.|
+
+```html
+<div class="wd-code">
+	<div><code>code</code></div>
+	<div><kbd>kbd</kbd></div>
+	<div><mark>mark</mark></div>
+	<div><q>q</q></div>
+	<div><samp>samp</samp></div>
+	<div><s>s</s></div>
+	<div><var>var</var></div>
+	<section>
+		<div>...</div>
+		<section>
+			<div>...</div>
+		</section>
+		<div>...</div>
+	</section>
+	<div><q>quotes <q>inside</q> quotes</q></div>
+	<div><kbd>single (<kbd>inside</kbd>) quotes</kbd></div>
+```
+
+```html
+<div class="wd-code">
+	<div><s>//JavaScript function to calculate twice the value:</s></div>
+	<div><mark>function</mark> double(value) {</div>
+	<section>
+		<div><mark>var</mark> x = <var>2</var> * value;</div>
+		<div>console.log(</div>
+		<section>
+			<div><q>The double of </q> + value + <q> is </q> + x + <q>.</q></div>
+		</section>
+		<div>);</div>
+		<div><mark>return</mark> x;</div>
+	</section>
+	<div>}</div>
+	<div>double(<var>5</var>);</div>
+  <section>
+    <samp>Returns 10</samp>
+  </section>
+  <div>double(<var>-10</var>);</div>
+  <section>
+    <samp>Returns -20</samp>
+  </section>
+</div>
+```
+
+```html
+<div class="wd-code">
+	<div><s><code>!-- HTML Link and Table --</code></s></div>
+	<div class="wd-code-line"><code>a href=<q>http://www.something.com</q></code>My Link<code>/a</code></div>
+	<div></div>
+	<div><code>table border=<q>1</q></code></div>
+	<section>
+		<div><code>tbody</code></div>
+		<section>
+			<div><code>tr</code></div>
+			<section>
+				<div><code>td</code>#1<code>/td</code></div>
+				<div><code>td</code>#2<code>/td</code></div>
+				<div><code>td</code>#3<code>/td</code></div>
+			</section>
+			<div><code>/tr</code></div>
+		</section>
+		<div><code>/tbody</code></div>
+	</section>
+	<div><code>/table</code></div>
+</div>
+```
 
 ## col
 
