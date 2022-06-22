@@ -260,6 +260,7 @@ The styling inside the container that receives the attribute is represented by t
 
 |Attribute|Child|Obs|
 |:-------:|:---:|:-:|
+|wd-col|No|Applies to the parent container.|
 |wd-col-01|No||
 |wd-col-02|No||
 |wd-col-03|No||
@@ -273,11 +274,36 @@ The styling inside the container that receives the attribute is represented by t
 |wd-col-11|No||
 |wd-col-12|No||
 
+The `wd-col` attribute must be applied to the parent container while the others must be applied to the child elements and will define the column sizes.
+
+The parent container is divided into twelve parts, the number present as a parameter in the other attributes (01-12) informs how many parts will be occupied for each column. Columns will try to expand if over spaces to be occupied.
+
+```html
+<div class="wd-col" >
+	<div class="wd-col-01">1x</div>
+	<div class="wd-col-02">2x</div>
+	<div class="wd-col-03">3x</div>
+	<div class="wd-col-06">6x</div>
+</div>
+```
+
 ## collection
 
 |Attribute|Child|Obs|
 |:-------:|:---:|:-:|
 |wd-collection|No||
+
+To work it is necessary to define a length (CSS _width_) for the container.
+
+```html
+<div class="wd-collection" style="width: 500px;" >
+	<div>Box #1</div>
+	<div>Box #2</div>
+	<div>Box #3</div>
+	<div>Box #4</div>
+</div>
+```
+
 
 ## columns
 
@@ -622,12 +648,6 @@ The styling inside the container that receives the attribute is represented by t
 |Attribute|Child|Obs|
 |:-------:|:---:|:-:|
 |wd-read|No||
-
-## row
-
-|Attribute|Child|Obs|
-|:-------:|:---:|:-:|
-|wd-row|No||
 
 ## s
 

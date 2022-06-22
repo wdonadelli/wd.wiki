@@ -21,7 +21,7 @@ For additional information, access the link related to each tool.
 |[wd-case](WD-CSS-Style-Properties#case)|Sets font (upper, lower...) case.|
 |[wd-cloud](WD-CSS-Style-Properties#cloud)|Sets a light shadow to the element.|
 |[wd-code](WD-CSS-Style-Properties#code)|Defines an area for entering computer code.|
-|[wd-col](WD-CSS-Style-Properties#col)|Defines a column element. (see `wd-row`)|
+|[wd-col](WD-CSS-Style-Properties#col)|Defines an element that groups a column.|
 |[wd-collection](WD-CSS-Style-Properties#collection)|Defines a collection of inline elements.|
 |[wd-columns](WD-CSS-Style-Properties#columns)|Defines columns for textual content.|
 |[wd-fg](WD-CSS-Style-Properties#fg)|Sets the font color.|
@@ -47,7 +47,6 @@ For additional information, access the link related to each tool.
 |[wd-radius](WD-CSS-Style-Properties#radius)|Defines rounded corners.|
 |[wd-ratio](WD-CSS-Style-Properties#ratio)|Sets the height to length ratio of the element in your view.|
 |[wd-read](WD-CSS-Style-Properties#read)|Defines an area for writing preformatted textual content.|
-|[wd-row](WD-CSS-Style-Properties#row)|Defines an element that groups a column. (see `wd-col`)|
 |[wd-s](WD-CSS-Style-Properties#s)|Defines a clipped line in the font.|
 |[wd-shadow](WD-CSS-Style-Properties#shadow)|Sets a shadow to the element.|
 |[wd-size](WD-CSS-Style-Properties#size)|Sets the font size.|
