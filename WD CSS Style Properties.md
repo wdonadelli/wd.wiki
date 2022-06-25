@@ -304,12 +304,37 @@ To work it is necessary to define a length (CSS _width_) for the container.
 </div>
 ```
 
-
 ## columns
 
 |Attribute|Child|Obs|
 |:-------:|:---:|:-:|
 |wd-columns|No||
+|wd-columns-none|No|Overrides behavior when inherited from a parent container.|
+
+When applied to a parent container, inheriting the style will no longer apply the behavior to the following elements: `h1`, `h2`, `h3`, `h4`, `h5`, `h6`, `table` and `figure`
+
+```html
+<h4 class="wd-columns">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras quis quam at magna malesuada viverra sit amet vel arcu. Donec tincidunt arcu porta elit ultrices.</h4>
+
+<section class="wd-columns">
+	<h2>Lorem Ipsum</h2>
+
+	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras quis quam at magna malesuada viverra sit amet vel arcu. Donec tincidunt arcu porta elit ultrices.</p>
+
+	<table border="1">
+		<caption>Table</caption>
+		<thead><tr><th>Head</th><th>Head</th><th>Head</th></tr></thead>
+		<tbody><tr><td>Body</td><td>Body</td><td>Body</td></tr></tbody>
+	</table>
+
+	<h4>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras quis quam at magna malesuada viverra sit amet vel arcu. Donec tincidunt arcu porta elit ultrices.</h4>
+
+	<p class="wd-columns-none">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras quis quam at magna malesuada viverra sit amet vel arcu. Donec tincidunt arcu porta elit ultrices.</blockquote>
+
+	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras quis quam at magna malesuada viverra sit amet vel arcu. Donec tincidunt arcu porta elit ultrices.</p>
+
+</section>
+```
 
 ## fg
 
@@ -327,18 +352,60 @@ To work it is necessary to define a length (CSS _width_) for the container.
 |wd-fg-white|Yes||
 |wd-fg-yellow|Yes||
 
+```html
+<p class="wd-fg-blue"><span class="wd-fg-red">Lorem ipsum</span> dolor sit amet, consectetur adipiscing elit. Cras quis quam at magna malesuada viverra sit amet vel arcu. Donec tincidunt arcu porta elit ultrices.</p>
+```
+
 ## flyer
 
 |Attribute|Child|Obs|
 |:-------:|:---:|:-:|
 |wd-flyer|No||
 
+Suggested to organize information containing header, content and footer without much sophistication.
+
+```html
+<article class="wd-flyer wd-border">
+
+	<header class="wd-bg-blue">
+		<h3>Header</h3>
+	</header>
+
+	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
+
+	<p>Donec tempus sapien vitae dui iaculis, a elementum quam lacinia. Vivamus consectetur rutrum enim nec rutrum. Mauris placerat malesuada odio sed lobortis. Praesent tincidunt ante sed nulla pellentesque elementum.</p>
+
+	<footer class="wd-bg-blue">Footer</footer>
+
+</article>
+```
+
 ## footer
 
 |Attribute|Child|Obs|
 |:-------:|:---:|:-:|
-|wd-footer|No||
-|wd-footer-fixed|No||
+|wd-footer|No|Fixes the element at the base of the parent container (_sticky_ mode).|
+|wd-footer-fixed|No|Fixes the element at the base of the document body (_fixed_ mode).|
+
+- The effect becomes effective if the element is below the content.
+- For the `fixed` parameter, the container must be a child of the _body_ element.
+- It is recommended to apply a background color to the element.
+
+```html
+<article style="height: 150px; overflow: auto;">
+
+	<header>
+		<h3>Header</h3>
+	</header>
+
+	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
+
+	<p>Donec tempus sapien vitae dui iaculis, a elementum quam lacinia. Vivamus consectetur rutrum enim nec rutrum. Mauris placerat malesuada odio sed lobortis. Praesent tincidunt ante sed nulla pellentesque elementum.</p>
+
+	<footer class="wd-footer wd-bg-blue">Footer</footer>
+
+</article>
+```
 
 ## grid
 
@@ -353,8 +420,29 @@ To work it is necessary to define a length (CSS _width_) for the container.
 
 |Attribute|Child|Obs|
 |:-------:|:---:|:-:|
-|wd-header|No||
-|wd-header-fixed|No||
+|wd-header|No|Fixes the element on top of the parent container (_sticky_ mode).|
+|wd-header-fixed|No|Fixes the element at the top of the document body (_fixed_ mode).|
+
+- The effect becomes effective if the element is above the content.
+- For the `fixed` parameter, the container must be a child of the _body_ element.
+- It is recommended to apply a background color to the element.
+
+
+```html
+<article style="height: 150px; overflow: auto;">
+
+	<header class="wd-header wd-bg-blue">
+		<h3>Header</h3>
+	</header>
+
+	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
+
+	<p>Donec tempus sapien vitae dui iaculis, a elementum quam lacinia. Vivamus consectetur rutrum enim nec rutrum. Mauris placerat malesuada odio sed lobortis. Praesent tincidunt ante sed nulla pellentesque elementum.</p>
+
+	<footer>Footer</footer>
+
+</article>
+```
 
 ## hgl
 
@@ -363,12 +451,24 @@ To work it is necessary to define a length (CSS _width_) for the container.
 |wd-hgl|Yes||
 |wd-hgl-none|Yes||
 
+```html
+<p><span class="wd-hgl">Lorem ipsum</span> dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
+```
+
 ## hidden
 
 |Attribute|Child|Obs|
 |:-------:|:---:|:-:|
 |wd-hidden|No||
-|wd-hidden-print|No||
+|wd-hidden-print|No|The behavior at print time applies.|
+
+```html
+<ul>
+	<li>You see me and you can print me.</li>
+	<li class="wd-hidden">You don't see me and you can't print me.</li>
+	<li class="wd-hidden-print">You see me but you can't print me.</li>
+</ul>
+```
 
 ## i
 
@@ -376,6 +476,10 @@ To work it is necessary to define a length (CSS _width_) for the container.
 |:-------:|:---:|:-:|
 |wd-i|Yes||
 |wd-i-none|Yes||
+
+```html
+<p><span class="wd-i">Lorem ipsum</span> dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
+```
 
 ## icon
 
@@ -473,19 +577,134 @@ To work it is necessary to define a length (CSS _width_) for the container.
 |wd-icon-weather|No||
 |wd-icon-www|No||
 
+The parameter attempts to describe the type of icon to be displayed, if available by the browser.
+
+```html
+<button type="button" class="wd-icon-menu">Menu</button>
+<button type="button" class="wd-icon-email">e-mail</button>
+<button type="button" class="wd-icon-ok">OK</button>
+```
+
 ## invisible
 
 |Attribute|Child|Obs|
 |:-------:|:---:|:-:|
 |wd-invisible|No||
-|wd-invisible-box|No||
-|wd-invisible-print|No||
+|wd-invisible-box|No|The behavior is applied when the mouse rests on the parent container.|
+|wd-invisible-print|No|The behavior at print time applies.|
+
+```html
+<ul>
+	<li>You see me and you can print me.</li>
+	<li class="wd-invisible">You don't see me and you can't print me.</li>
+	<li class="wd-invisible-print">You see me but you can't print me.</li>
+	<li class="wd-invisible-box">You see me, but my father hides me from the mouse.</li>
+</ul>
+```
 
 ## itemize
 
 |Attribute|Child|Obs|
 |:-------:|:---:|:-:|
 |wd-itemize|No||
+
+Itemization occurs for the following child elements:
+
+|Element|Description|
+|:-----:|:----------|
+|p|It is numbered as paragraphs at the beginning of the content, differentiated by chapters (`h3`).|
+|h3|It is numbered as a chapter at the beginning of the content.|
+|caption|It is numbered as a table after the defined or default label (Table), distinguished by chapters.|
+|figcaption|It is numbered as a figure after the defined or default label (Figure), distinguished by chapters.|
+
+The itemization of tables and figures, respectively, presents the label followed by the numbering, the colon character (`:`) and the textual content of the element, _caption_ or _figcaption_.
+
+```html
+<section class="wd-itemize">
+	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
+
+	<table border="1">
+		<caption>My caption.</caption>
+		<thead><tr><th>Head</th><th>Head</th><th>Head</th></tr></thead>
+		<tbody><tr><td>Body</td><td>Body</td><td>Body</td></tr></tbody>
+	</table>
+
+	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
+
+	<figure>
+		<img src="xxxxx.png" alt="Exemplary figure." />
+		<figcaption>My figcaption.</figcaption>
+	</figure>
+
+	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
+
+	<table border="1">
+		<caption>My caption.</caption>
+		<thead><tr><th>Head</th><th>Head</th><th>Head</th></tr></thead>
+		<tbody><tr><td>Body</td><td>Body</td><td>Body</td></tr></tbody>
+	</table>
+
+	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
+
+	<figure>
+		<img src="xxxxx.png" alt="Exemplary figure." />
+		<figcaption>My figcaption.</figcaption>
+	</figure>
+
+	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
+
+</section>
+```
+
+You can change the default label value per custom style sheet by setting the `--var-itemize-table` and `--var-itemize-figure` variables as appropriate within the `root` scope:
+
+```html
+<style>
+:root {
+	--var-itemize-table:  "Table Label";
+	--var-itemize-figure: "Figure Label";
+}
+</style>
+
+<section class="wd-itemize">
+	<h3>My Chapter</h3>
+
+	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
+
+	<table border="1">
+		<caption>My caption.</caption>
+		<thead><tr><th>Head</th><th>Head</th><th>Head</th></tr></thead>
+		<tbody><tr><td>Body</td><td>Body</td><td>Body</td></tr></tbody>
+	</table>
+
+	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
+
+	<figure>
+		<img src="xxxxx.png" alt="Exemplary figure." />
+		<figcaption>My figcaption.</figcaption>
+	</figure>
+
+	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
+
+	<table border="1">
+		<caption>My caption.</caption>
+		<thead><tr><th>Head</th><th>Head</th><th>Head</th></tr></thead>
+		<tbody><tr><td>Body</td><td>Body</td><td>Body</td></tr></tbody>
+	</table>
+
+	<h3>My New Chapter</h3>
+
+	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
+
+	<figure>
+		<img src="xxxxx.png" alt="Exemplary figure." />
+		<figcaption>My figcaption.</figcaption>
+	</figure>
+
+	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
+
+</section>
+```
 
 ## margin
 
@@ -513,6 +732,10 @@ To work it is necessary to define a length (CSS _width_) for the container.
 |wd-margin-xx-s|Yes||
 |wd-margin-xx-v|Yes||
 |wd-margin-xx-w|Yes||
+
+```html
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
+
 
 ## math
 
@@ -827,8 +1050,21 @@ To work it is necessary to define a length (CSS _width_) for the container.
 |Attribute|Child|Obs|
 |:-------:|:---:|:-:|
 |wd-visible|No||
-|wd-visible-box|No||
-|wd-visible-print|No||
+|wd-visible-box|No|The behavior is applied when the mouse rests on the parent container.|
+|wd-visible-print|No|The behavior at print time applies.|
+
+```html
+<style>
+.my_hide > * {visibility: hidden;}
+</style>
+
+<ul class="my_hide">
+	<li>You don't see me and you can't print me.</li>
+	<li class="wd-visible">You shouldn't see me or print me, but you can.</li>
+	<li class="wd-visible-print">You don't see me and you shouldn't print me, but you can print me.</li>
+	<li class="wd-visible-box">You don't see me, but my father shows me to the mouse.</li>
+</ul>
+```
 
 ## wallpaper
 
