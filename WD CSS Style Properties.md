@@ -411,10 +411,34 @@ Suggested to organize information containing header, content and footer without 
 
 |Attribute|Child|Obs|
 |:-------:|:---:|:-:|
-|wd-grid|No||
-|wd-grid-main|No||
-|wd-grid-menu|No||
-|wd-grid-side|No||
+|wd-grid|No|Applies to the parent container.|
+|wd-grid-main|No|Applies to child container intended for main content.|
+|wd-grid-menu|No|Applies to child container intended for left side area.|
+|wd-grid-side|No|Applies to the child container intended for the right side area.|
+
+To have any meaningful effect, you should have at least the main content and left side area.
+
+Depending on the screen size, elements are coupled in different ways. Below is the location of the child elements on each device:
+
+|Area|desktop (`>= 768`)|tablet (`>= 600 && < 768`)|phone (`< 600`)|
+|:--:|:----------------:|:------------------------:|:-------------:|
+|menu|left|left|top|
+|main|center|top-right|middle|
+|side|right|bottom-right|bottom|
+
+```html
+<section class="wd-grid wd-border-child">
+	<aside class="wd-grid-side">
+		<h4>SIDE</h4>
+	</aside>
+	<aside class="wd-grid-menu">
+		<h4>MENU</h4>
+	</aside>
+	<article class="wd-grid-main">
+		<h4>MAIN</h4>
+	</article>
+</section>
+```
 
 ## header
 
@@ -451,8 +475,9 @@ Suggested to organize information containing header, content and footer without 
 |wd-hgl|Yes||
 |wd-hgl-none|Yes||
 
+
 ```html
-<p><span class="wd-hgl">Lorem ipsum</span> dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
+<p class="wd-hgl">Style applies <span class="wd-hgl-none">Style does not apply</span> Style applies.</p>
 ```
 
 ## hidden
@@ -478,8 +503,9 @@ Suggested to organize information containing header, content and footer without 
 |wd-i-none|Yes||
 
 ```html
-<p><span class="wd-i">Lorem ipsum</span> dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
+<p class="wd-i">Style applies <span class="wd-i-none">Style does not apply</span> Style applies.</p>
 ```
+
 
 ## icon
 
@@ -879,6 +905,10 @@ You can change the default label value per custom style sheet by setting the `--
 |wd-s|Yes||
 |wd-s-none|Yes||
 
+```html
+<p class="wd-s">Style applies <span class="wd-s-none">Style does not apply</span> Style applies.</p>
+```
+
 ## shadow
 
 |Attribute|Child|Obs|
@@ -1037,6 +1067,10 @@ You can change the default label value per custom style sheet by setting the `--
 |:-------:|:---:|:-:|
 |wd-u|Yes||
 |wd-u-none|Yes||
+
+```html
+<p class="wd-u">Style applies <span class="wd-u-none">Style does not apply</span> Style applies.</p>
+```
 
 ## upon
 
