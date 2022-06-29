@@ -475,7 +475,6 @@ Depending on the screen size, elements are coupled in different ways. Below is t
 |wd-hgl|Yes||
 |wd-hgl-none|Yes||
 
-
 ```html
 <p class="wd-hgl">Style applies <span class="wd-hgl-none">Style does not apply</span> Style applies.</p>
 ```
