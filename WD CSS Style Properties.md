@@ -27,10 +27,9 @@ Styles generally apply to the element itself, except for the [child](WD-Style-Sh
 |Attribute|Child|Obs|
 |:-------:|:---:|:-:|
 |wd-b|Yes||
-|wd-b-none|Yes||
 
 ```html
-<p class="wd-b">Style applies <span class="wd-b-none">Style does not apply</span> Style applies.</p>
+<p class="wd-b">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
 ```
 
 ## bg
@@ -113,28 +112,20 @@ The header element has different styling.
 |wd-border-xx-w|Yes||
 
 ```html
-<div class="wd-border">Style</div><br>
-<div class="wd-border-x">Style-X</div><br>
-<div class="wd-border-xx">Style-XX</div>
+<div class="wd-margin-x-child wd-bg-grey-child wd-align-center">
+	<div class="wd-border">Style</div>
+	<div class="wd-border-x">Style-X</div>
+	<div class="wd-border-xx">Style-XX</div>
 
-<hr>
+	<div class="wd-border-x-s">Style-S</div>
+	<div class="wd-border-x-v">Style-V</div>
+	<div class="wd-border-x-n">Style-N</div>
 
-<div class="wd-border-n">Style-N</div><br>
-<div class="wd-border-e">Style-E</div><br>
-<div class="wd-border-s">Style-S</div><br>
-<div class="wd-border-w">Style-W</div><br>
-<div class="wd-border-h">Style-H</div><br>
-<div class="wd-border-v">Style-V</div>
-
-<hr>
-
-<div class="wd-border-child">
-	<div>Style applies</div><br>
-	<div class="wd-border-none">Style does not apply</div><br>
-	<div>Style applies</div>
+	<div class="wd-border-x-e">Style-E</div>
+	<div class="wd-border-x-h">Style-H</div>
+	<div class="wd-border-x-w">Style-W</div>
 </div>
 ```
-
 
 ## case
 
@@ -473,10 +464,9 @@ Depending on the screen size, elements are coupled in different ways. Below is t
 |Attribute|Child|Obs|
 |:-------:|:---:|:-:|
 |wd-hgl|Yes||
-|wd-hgl-none|Yes||
 
 ```html
-<p class="wd-hgl">Style applies <span class="wd-hgl-none">Style does not apply</span> Style applies.</p>
+<p class="wd-hgl">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
 ```
 
 ## hidden
@@ -499,12 +489,10 @@ Depending on the screen size, elements are coupled in different ways. Below is t
 |Attribute|Child|Obs|
 |:-------:|:---:|:-:|
 |wd-i|Yes||
-|wd-i-none|Yes||
 
 ```html
-<p class="wd-i">Style applies <span class="wd-i-none">Style does not apply</span> Style applies.</p>
+<p class="wd-i">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
 ```
-
 
 ## icon
 
@@ -759,8 +747,36 @@ You can change the default label value per custom style sheet by setting the `--
 |wd-margin-xx-w|Yes||
 
 ```html
-<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
-
+<div class="wd-align-center">
+	<div class="wd-border wd-border-child wd-bg-blue">
+		<div class="wd-margin wd-bg-base">Border</div>
+	</div>
+	<div class="wd-border wd-border-child wd-bg-blue">
+		<div class="wd-margin-x wd-bg-base">Border extra</div>
+	</div>
+	<div class="wd-border wd-border-child wd-bg-blue">
+		<div class="wd-margin-xx wd-bg-base">Border extra extra</div>
+	</div>
+	<div class="wd-border wd-border-child wd-bg-blue">
+		<div class="wd-margin-x-s wd-bg-base">Border bottom</div>
+	</div>
+	<div class="wd-border wd-border-child wd-bg-blue">
+		<div class="wd-margin-x-v wd-bg-base">Border vertical</div>
+	</div>
+	<div class="wd-border wd-border-child wd-bg-blue">
+		<div class="wd-margin-x-n wd-bg-base">Border top</div>
+	</div>
+	<div class="wd-border wd-border-child wd-bg-blue">
+		<div class="wd-margin-x-e wd-bg-base">Border right</div>
+	</div>
+	<div class="wd-border wd-border-child wd-bg-blue">
+		<div class="wd-margin-x-h wd-bg-base">Border horizontal</div>
+	</div>
+	<div class="wd-border wd-border-child wd-bg-blue">
+		<div class="wd-margin-x-w wd-bg-base">Border left</div>
+	</div>
+</div>
+```
 
 ## math
 
@@ -781,13 +797,61 @@ You can change the default label value per custom style sheet by setting the `--
 |:-------:|:---:|:-:|
 |wd-modal|No||
 
+The background (modal) will be displayed when using the `wd-open` attribute together.
+
+```html
+<div class="wd-modal">
+	<p class="wd-bg-base wd-place-c">You do not see me.</p>
+</div>
+
+<div class="wd-modal wd-open">
+	<p class="wd-bg-base wd-place-c">You see me.</p>
+</div>
+```
+
 ## nav
 
 |Attribute|Child|Obs|
 |:-------:|:---:|:-:|
-|wd-nav-block|No||
-|wd-nav-right|No||
-|wd-nav-spread|No||
+|wd-nav-block|No|Vertical browser.|
+|wd-nav-right|No|Sets the first element of the group to be right-aligned.|
+|wd-nav-spread|No|Browser spread evenly.|
+
+The links or actions assigned to the _nav_ element must be simple child elements (_span_, _a_, _div_), it is not necessary to establish them in lists.
+
+The attributes `wd-nav-block` and `wd-nav-spread` are optional and must be used when the intention is to change their default behavior (inline).
+
+The `wd-nav-right` attribute must be applied to the child element and will define the first element of the group to be right-aligned.
+
+```html
+<h3>Default</h3>
+<nav>
+	<span>Item 1</span>
+	<a href="#">Item 2</a>
+	<div>Item 3</div>
+</nav>
+
+<h3>Block</h3>
+<nav class="wd-nav-block">
+	<span>Item 1</span>
+	<a href="#">Item 2</a>
+	<div>Item 3</div>
+</nav>
+
+<h3>Spread</h3>
+<nav class="wd-nav-spread">
+	<span>Item 1</span>
+	<a href="#">Item 2</a>
+	<div>Item 3</div>
+</nav>
+
+<h3>Right</h3>
+<nav>
+	<span>Item 1</span>
+	<a href="#" class="wd-nav-right">Item 2</a>
+	<div>Item 3</div>
+</nav>
+```
 
 ## opaque
 
@@ -804,7 +868,9 @@ You can change the default label value per custom style sheet by setting the `--
 
 |Attribute|Child|Obs|
 |:-------:|:---:|:-:|
-|wd-open|No||
+|wd-open|No|It only works in conjunction with other attributes.|
+
+See [modal](#modal) and [window](#window).
 
 ## padd
 
@@ -833,6 +899,28 @@ You can change the default label value per custom style sheet by setting the `--
 |wd-padd-xx-v|Yes||
 |wd-padd-xx-w|Yes||
 
+```html
+<div class="wd-align-justify">
+	<div class="wd-padd wd-border">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</div>
+
+	<div class="wd-padd-x wd-border">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</div>
+
+	<div class="wd-padd-xx wd-border">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</div>
+
+	<div class="wd-padd-x-s wd-border">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</div>
+
+	<div class="wd-padd-x-v wd-border">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</div>
+
+	<div class="wd-padd-x-n wd-border">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</div>
+
+	<div class="wd-padd-x-e wd-border">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</div>
+
+	<div class="wd-padd-x-h wd-border">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</div>
+
+	<div class="wd-padd-x-w wd-border">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</div>
+</div>
+```
+
 ## place
 
 |Attribute|Child|Obs|
@@ -847,12 +935,21 @@ You can change the default label value per custom style sheet by setting the `--
 |wd-place-sw|No||
 |wd-place-w|No||
 
-## plain
+The parent container cannot have static placement.
 
-|Attribute|Child|Obs|
-|:-------:|:---:|:-:|
-|wd-plain|Yes||
-
+```html
+<div style="height: 150px; position: relative;" class="wd-bg-grey-child wd-border">
+	<div class="wd-place-n">N</div>
+	<div class="wd-place-e">E</div>
+	<div class="wd-place-s">S</div>
+	<div class="wd-place-w">W</div>
+	<div class="wd-place-c">C</div>
+	<div class="wd-place-ne">NE</div>
+	<div class="wd-place-nw">NW</div>
+	<div class="wd-place-se">SE</div>
+	<div class="wd-place-sw">SW</div>
+</div>
+```
 ## radius
 
 |Attribute|Child|Obs|
@@ -867,6 +964,20 @@ You can change the default label value per custom style sheet by setting the `--
 |wd-radius-se|Yes||
 |wd-radius-sw|Yes||
 |wd-radius-w|Yes||
+
+```html
+<div class="wd-margin-x-child wd-bg-black-child wd-align-center wd-size-xxlarge">
+	<div class="wd-radius">Style</div>
+	<div class="wd-radius-s">Style-S</div>
+	<div class="wd-radius-se">Style-SE</div>
+	<div class="wd-radius-sw">Style-SW</div>
+	<div class="wd-radius-n">Style-N</div>
+	<div class="wd-radius-ne">Style-NE</div>
+	<div class="wd-radius-nw">Style-NW</div>
+	<div class="wd-radius-w">Style-W</div>
+	<div class="wd-radius-e">Style-S</div>
+</div>
+```
 
 ## ratio
 
@@ -902,10 +1013,9 @@ You can change the default label value per custom style sheet by setting the `--
 |Attribute|Child|Obs|
 |:-------:|:---:|:-:|
 |wd-s|Yes||
-|wd-s-none|Yes||
 
 ```html
-<p class="wd-s">Style applies <span class="wd-s-none">Style does not apply</span> Style applies.</p>
+<p class="wd-s">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
 ```
 
 ## shadow
@@ -932,6 +1042,21 @@ You can change the default label value per custom style sheet by setting the `--
 |wd-size-xsmall|Yes||
 |wd-size-xxlarge|Yes||
 |wd-size-xxsmall|Yes||
+
+
+```html
+<p>
+	<span class="wd-size-xxsmall">xxsmall</span>
+	<span class="wd-size-xsmall">xsmall</span>
+	<span class="wd-size-small">small</span>
+	<span class="wd-size-smaller">smaller</span>
+	<span class="wd-size-medium">medium</span>
+	<span class="wd-size-larger">larger</span>
+	<span class="wd-size-large">large</span>
+	<span class="wd-size-xlarge">xlarge</span>
+	<span class="wd-size-xxlarge">xxlarge</span>
+</p>
+```
 
 ## table
 
@@ -1065,10 +1190,9 @@ You can change the default label value per custom style sheet by setting the `--
 |Attribute|Child|Obs|
 |:-------:|:---:|:-:|
 |wd-u|Yes||
-|wd-u-none|Yes||
 
 ```html
-<p class="wd-u">Style applies <span class="wd-u-none">Style does not apply</span> Style applies.</p>
+<p class="wd-u">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
 ```
 
 ## upon

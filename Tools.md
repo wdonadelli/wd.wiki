@@ -43,7 +43,6 @@ For additional information, access the link related to each tool.
 |[wd-open](WD-CSS-Style-Properties#open)|Triggers an action when combined with other attributes.|
 |[wd-padd](WD-CSS-Style-Properties#padd)|Defines the internal space of the element.|
 |[wd-place](WD-CSS-Style-Properties#place)|Defines element placement.|
-|[wd-plain](WD-CSS-Style-Properties#plain)|Try to clean basic font characteristics (bold, italics...).|
 |[wd-radius](WD-CSS-Style-Properties#radius)|Defines rounded corners.|
 |[wd-ratio](WD-CSS-Style-Properties#ratio)|Sets the height to length ratio of the element in your view.|
 |[wd-read](WD-CSS-Style-Properties#read)|Defines an area for writing preformatted textual content.|
