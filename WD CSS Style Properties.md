@@ -9,7 +9,7 @@ Styles generally apply to the element itself, except for the [child](WD-Style-Sh
 ## align
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-align-bottom|Yes||
 |wd-align-center|Yes||
 |wd-align-justify|Yes||
@@ -25,7 +25,7 @@ Styles generally apply to the element itself, except for the [child](WD-Style-Sh
 ## b
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-b|Yes||
 
 ```html
@@ -35,7 +35,7 @@ Styles generally apply to the element itself, except for the [child](WD-Style-Sh
 ## bg
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-bg-base|Yes|Basic black and white.|
 |wd-bg-black|Yes||
 |wd-bg-blue|Yes||
@@ -66,7 +66,7 @@ The header element has different styling.
 ## block
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-block|Yes||
 
 ```html
@@ -86,7 +86,7 @@ The header element has different styling.
 ## border
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-border|Yes||
 |wd-border-e|Yes||
 |wd-border-h|Yes||
@@ -130,7 +130,7 @@ The header element has different styling.
 ## case
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-case-caps|Yes||
 |wd-case-lower|Yes||
 |wd-case-none|Yes||
@@ -147,7 +147,7 @@ The header element has different styling.
 ## cloud
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-cloud|Yes||
 |wd-cloud-enter|Yes||
 |wd-cloud-in|No||
@@ -158,7 +158,7 @@ The header element has different styling.
 ## code
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-code|No||
 
 The styling inside the container that receives the attribute is represented by the following HTML elements:
@@ -250,7 +250,7 @@ The styling inside the container that receives the attribute is represented by t
 ## col
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-col|No|Applies to the parent container.|
 |wd-col-01|No||
 |wd-col-02|No||
@@ -281,7 +281,7 @@ The parent container is divided into twelve parts, the number present as a param
 ## collection
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-collection|No||
 
 To work it is necessary to define a length (CSS _width_) for the container.
@@ -298,7 +298,7 @@ To work it is necessary to define a length (CSS _width_) for the container.
 ## columns
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-columns|No||
 |wd-columns-none|No|Overrides behavior when inherited from a parent container.|
 
@@ -330,7 +330,7 @@ When applied to a parent container, inheriting the style will no longer apply th
 ## fg
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-fg-black|Yes||
 |wd-fg-blue|Yes||
 |wd-fg-brown|Yes||
@@ -350,7 +350,7 @@ When applied to a parent container, inheriting the style will no longer apply th
 ## flyer
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-flyer|No||
 
 Suggested to organize information containing header, content and footer without much sophistication.
@@ -374,7 +374,7 @@ Suggested to organize information containing header, content and footer without 
 ## footer
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-footer|No|Fixes the element at the base of the parent container (_sticky_ mode).|
 |wd-footer-fixed|No|Fixes the element at the base of the document body (_fixed_ mode).|
 
@@ -401,7 +401,7 @@ Suggested to organize information containing header, content and footer without 
 ## grid
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-grid|No|Applies to the parent container.|
 |wd-grid-main|No|Applies to child container intended for main content.|
 |wd-grid-menu|No|Applies to child container intended for left side area.|
@@ -434,7 +434,7 @@ Depending on the screen size, elements are coupled in different ways. Below is t
 ## header
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-header|No|Fixes the element on top of the parent container (_sticky_ mode).|
 |wd-header-fixed|No|Fixes the element at the top of the document body (_fixed_ mode).|
 
@@ -462,7 +462,7 @@ Depending on the screen size, elements are coupled in different ways. Below is t
 ## hgl
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-hgl|Yes||
 
 ```html
@@ -472,7 +472,7 @@ Depending on the screen size, elements are coupled in different ways. Below is t
 ## hidden
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-hidden|No||
 |wd-hidden-print|No|The behavior at print time applies.|
 
@@ -487,7 +487,7 @@ Depending on the screen size, elements are coupled in different ways. Below is t
 ## i
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-i|Yes||
 
 ```html
@@ -497,7 +497,7 @@ Depending on the screen size, elements are coupled in different ways. Below is t
 ## icon
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-icon-amazing|No||
 |wd-icon-attach|No||
 |wd-icon-backward|No||
@@ -601,7 +601,7 @@ The parameter attempts to describe the type of icon to be displayed, if availabl
 ## invisible
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-invisible|No||
 |wd-invisible-box|No|The behavior is applied when the mouse rests on the parent container.|
 |wd-invisible-print|No|The behavior at print time applies.|
@@ -618,7 +618,7 @@ The parameter attempts to describe the type of icon to be displayed, if availabl
 ## itemize
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-itemize|No||
 
 Itemization occurs for the following child elements:
@@ -722,7 +722,7 @@ You can change the default label value per custom style sheet by setting the `--
 ## margin
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-margin|Yes||
 |wd-margin-e|Yes||
 |wd-margin-h|Yes||
@@ -781,7 +781,7 @@ You can change the default label value per custom style sheet by setting the `--
 ## math
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-math|No||
 |wd-math-counter|No||
 |wd-math-fraction|No||
@@ -794,7 +794,7 @@ You can change the default label value per custom style sheet by setting the `--
 ## modal
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-modal|No||
 
 The background (modal) will be displayed when using the `wd-open` attribute together.
@@ -812,7 +812,7 @@ The background (modal) will be displayed when using the `wd-open` attribute toge
 ## nav
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-nav-block|No|Vertical browser.|
 |wd-nav-right|No|Sets the first element of the group to be right-aligned.|
 |wd-nav-spread|No|Browser spread evenly.|
@@ -856,7 +856,7 @@ The `wd-nav-right` attribute must be applied to the child element and will defin
 ## opaque
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-opaque|Yes||
 |wd-opaque-enter|Yes||
 |wd-opaque-in|No||
@@ -867,15 +867,15 @@ The `wd-nav-right` attribute must be applied to the child element and will defin
 ## open
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-open|No|It only works in conjunction with other attributes.|
 
-See [modal](#modal) and [window](#window).
+See [modal](#modal), [tip](#tip) and [window](#window).
 
 ## padd
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-padd|Yes||
 |wd-padd-e|Yes||
 |wd-padd-h|Yes||
@@ -924,7 +924,7 @@ See [modal](#modal) and [window](#window).
 ## place
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-place-c|No||
 |wd-place-e|No||
 |wd-place-n|No||
@@ -953,7 +953,7 @@ The parent container cannot have static placement.
 ## radius
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-radius|Yes||
 |wd-radius-e|Yes||
 |wd-radius-n|Yes||
@@ -982,7 +982,7 @@ The parent container cannot have static placement.
 ## ratio
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-ratio|No||
 |wd-ratio-1-1|No||
 |wd-ratio-1-2|No||
@@ -1005,13 +1005,13 @@ The parent container cannot have static placement.
 ## read
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-read|No||
 
 ## s
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-s|Yes||
 
 ```html
@@ -1021,7 +1021,7 @@ The parent container cannot have static placement.
 ## shadow
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-shadow|Yes||
 |wd-shadow-enter|Yes||
 |wd-shadow-in|No||
@@ -1032,7 +1032,7 @@ The parent container cannot have static placement.
 ## size
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-size-large|Yes||
 |wd-size-larger|Yes||
 |wd-size-medium|Yes||
@@ -1061,7 +1061,7 @@ The parent container cannot have static placement.
 ## table
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-table-b-01|No||
 |wd-table-b-02|No||
 |wd-table-b-03|No||
@@ -1171,10 +1171,56 @@ The parent container cannot have static placement.
 |wd-table-right-11|No||
 |wd-table-right-12|No||
 
+The purpose of the attribute is to provide basic formatting to the columns of a table. Possible configurations are listed in the table below:
+
+|Parameter|Description|
+|:-------:|:----------|
+|left|Aligns the contents of the column to the left.|
+|right|Aligns the contents of the column to the right.|
+|center|Centers the column content.|
+|b|Applies bold to column content.|
+|i|Applies italics to column content.|
+|hgl|Highlights the column area.|
+|red|Applies the red color to column contents.|
+|green|Applies the green color to column contents.|
+|blue|Applies the blue color to column contents.|
+
+When used in HTML tables, the attribute must be inserted in the _thead_, _tbody_ and _tfoot_ elements. When using the `wd-col` attribute, you must insert them in the ancestor container to the one containing the main container. The effect is applied to the second descendant.
+
+The numbers present in the parameters indicate the column (from 01 to 12) where the formatting should be applied.
+
+```html
+<table border="1" width="100%">
+	<caption>Table</caption>
+	<thead>
+		<tr>
+			<th>Col 1</th><th>Col 2</th><th>Col 3</th><th>Col 4</th><th>Col 5</th>
+			<th>Col 6</th><th>Col 7</th><th>Col 8</th><th>Col 9</th><th>Col 10</th>
+			</tr>
+	</thead>
+	<tbody
+		class="wd-table-center-01 wd-table-right-02 wd-table-left-03 wd-table-blue-04 wd-table-red-05 wd-table-green-06 wd-table-hgl-07 wd-table-i-08 wd-table-b-09"
+	>
+		<tr>
+			<td>center</td><td>right</td><td>left</td><td>blue</td><td>red</td>
+			<td>green</td><td>hgl</td><td>italic</td><td>bold</td><td>default</td>
+		</tr>
+		<tr>
+			<td>center</td><td>right</td><td>left</td><td>blue</td><td>red</td>
+			<td>green</td><td>hgl</td><td>italic</td><td>bold</td><td>default</td>
+		</tr>
+		<tr>
+			<td>center</td><td>right</td><td>left</td><td>blue</td><td>red</td>
+			<td>green</td><td>hgl</td><td>italic</td><td>bold</td><td>default</td>
+		</tr>
+	</tbody>
+</table>
+```
+
 ## tip
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-tip|No||
 |wd-tip-click-e|No||
 |wd-tip-click-n|No||
@@ -1185,10 +1231,36 @@ The parent container cannot have static placement.
 |wd-tip-hover-s|No||
 |wd-tip-hover-w|No||
 
+The `wd-tip` attribute must be applied to the parent container.
+
+The attributes with the `hover` or `click` parameter must be applied to the child element that will hold the content of the tooltip.
+
+The hint content will be invisible to the user as long as the corresponding action is not provoked. The `hover` parameter will be executed when the mouse rests over the parent container, while the `click` parameter will take effect when the parent container receives the `wd-open` attribute.
+
+```html
+<p>
+	<span>Lorem ipsum dolor sit</span>
+	<span class="wd-tip">
+		<b>amet</b>
+		<span class="wd-tip-hover-n wd-bg-grey">AMARE</span>
+	</span>
+	<span>, consectetur adipiscing elit.</span>
+</p>
+
+<p>
+	<span>Lorem ipsum dolor sit</span>
+	<span class="wd-tip wd-open">
+		<b>amet</b>
+		<span class="wd-tip-click-s wd-bg-grey">AMARE</span>
+	</span>
+	<span>, consectetur adipiscing elit.</span>
+</p>
+```
+
 ## u
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-u|Yes||
 
 ```html
@@ -1198,14 +1270,14 @@ The parent container cannot have static placement.
 ## upon
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-upon|Yes||
 |wd-upon-enter|Yes||
 
 ## visible
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-visible|No||
 |wd-visible-box|No|The behavior is applied when the mouse rests on the parent container.|
 |wd-visible-print|No|The behavior at print time applies.|
@@ -1226,7 +1298,7 @@ The parent container cannot have static placement.
 ## wallpaper
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-wallpaper|No||
 |wd-wallpaper-fixed|No||
 |wd-wallpaper-photo|No||
@@ -1235,7 +1307,7 @@ The parent container cannot have static placement.
 ## window
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-window|No||
 |wd-window-bottom|No||
 |wd-window-full|No||
@@ -1246,7 +1318,7 @@ The parent container cannot have static placement.
 ## zebra
 
 |Attribute|Child|Obs|
-|:-------:|:---:|:-:|
+|:-------:|:---:|:--|
 |wd-zebra|No||
 
 
