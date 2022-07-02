@@ -902,7 +902,7 @@ The `wd-nav-right` attribute must be applied to the child element and will defin
 
 See [modal](#modal), [tip](#tip) and [window](#window).
 
-To manipulate the attribute dynamically, see [set](WD-JS-DOM-Tools#set) or [wd-set](WD-ATTR-Set-Tool).
+To manipulate the attribute dynamically, see [css](WD-JS-DOM-Tools#css) or [wd-css](WD-ATTR-CSS-Tool).
 
 ## padd
 
