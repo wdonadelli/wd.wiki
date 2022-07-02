@@ -62,7 +62,6 @@ The header element has different styling.
 	</section>
 ```
 
-
 ## block
 
 |Attribute|Child|Obs|
@@ -149,11 +148,23 @@ The header element has different styling.
 |Attribute|Child|Obs|
 |:-------:|:---:|:--|
 |wd-cloud|Yes||
-|wd-cloud-enter|Yes||
-|wd-cloud-in|No||
-|wd-cloud-leave|Yes||
-|wd-cloud-none|Yes||
-|wd-cloud-out|No||
+|wd-cloud-enter|Yes|Applies the style on mouse input.|
+|wd-cloud-in|No|Applies the style on mouseover to the parent container.|
+|wd-cloud-leave|Yes|Applies the style on mouse-out.|
+|wd-cloud-out|No|Applies the mouse-over style to the parent container.|
+
+
+```html
+<div class="wd-margin-xx-child wd-border-child wd-align-center">
+	<div class="wd-cloud">Main</div>
+	<div class="wd-cloud-enter">Enter</div>
+	<div class="wd-cloud-leave">Leave</div>
+	<div style="position: relative; height: 100px;" class="wd-border-child wd-padd-child">
+		<div class="wd-cloud-in wd-place-w">IN</div>
+		<div class="wd-cloud-out wd-place-e">OUT</div>
+	</div>
+</div>
+```
 
 ## code
 
@@ -778,6 +789,7 @@ You can change the default label value per custom style sheet by setting the `--
 </div>
 ```
 
+<!--
 ## math
 
 |Attribute|Child|Obs|
@@ -790,6 +802,13 @@ You can change the default label value per custom style sheet by setting the `--
 |wd-math-root|No||
 |wd-math-subfraction|No||
 |wd-math-text|No||
+
+The styling inside the container that receives the attribute is represented by the following HTML elements:
+
+|Element|Description|
+|:-----:|:----------|
+
+-->
 
 ## modal
 
@@ -858,11 +877,22 @@ The `wd-nav-right` attribute must be applied to the child element and will defin
 |Attribute|Child|Obs|
 |:-------:|:---:|:--|
 |wd-opaque|Yes||
-|wd-opaque-enter|Yes||
-|wd-opaque-in|No||
-|wd-opaque-leave|Yes||
-|wd-opaque-none|Yes||
-|wd-opaque-out|No||
+|wd-opaque-enter|Yes|Applies the style on mouse input.|
+|wd-opaque-in|No|Applies the style on mouseover to the parent container.|
+|wd-opaque-leave|Yes|Applies the style on mouse-out.|
+|wd-opaque-out|No|Applies the mouse-over style to the parent container.|
+
+```html
+<div class="wd-margin-xx-child wd-border-child wd-align-center">
+	<div class="wd-opaque">Main</div>
+	<div class="wd-opaque-enter">Enter</div>
+	<div class="wd-opaque-leave">Leave</div>
+	<div style="position: relative; height: 100px;" class="wd-border-child wd-padd-child">
+		<div class="wd-opaque-in wd-place-w">IN</div>
+		<div class="wd-opaque-out wd-place-e">OUT</div>
+	</div>
+</div>
+```
 
 ## open
 
@@ -871,6 +901,8 @@ The `wd-nav-right` attribute must be applied to the child element and will defin
 |wd-open|No|It only works in conjunction with other attributes.|
 
 See [modal](#modal), [tip](#tip) and [window](#window).
+
+To manipulate the attribute dynamically, see [set](WD-JS-DOM-Tools#set) or [wd-set](WD-ATTR-Set-Tool).
 
 ## padd
 
@@ -983,30 +1015,108 @@ The parent container cannot have static placement.
 
 |Attribute|Child|Obs|
 |:-------:|:---:|:--|
-|wd-ratio|No||
-|wd-ratio-1-1|No||
-|wd-ratio-1-2|No||
-|wd-ratio-13-6|No||
-|wd-ratio-16-9|No||
-|wd-ratio-19-9|No||
-|wd-ratio-2-1|No||
-|wd-ratio-20-9|No||
-|wd-ratio-3-4|No||
-|wd-ratio-4-3|No||
-|wd-ratio-5-8|No||
-|wd-ratio-6-13|No||
-|wd-ratio-8-5|No||
-|wd-ratio-9-16|No||
-|wd-ratio-9-19|No||
-|wd-ratio-9-20|No||
-|wd-ratio-h|No||
-|wd-ratio-v|No||
+|wd-ratio|No|Screen (suffers adaptation according to the screen)|
+|wd-ratio-1-1|No|Square (1:1)|
+|wd-ratio-1-2|No|height &gt; width (1:2)|
+|wd-ratio-13-6|No|height &lt; width (13:6)|
+|wd-ratio-16-9|No|height &lt; width (16:9)|
+|wd-ratio-19-9|No|height &lt; width (19:9)|
+|wd-ratio-2-1|No|height &lt; width (2:1)|
+|wd-ratio-20-9|No|height &lt; width (20:9)|
+|wd-ratio-3-4|No|height &gt; width (3:4)|
+|wd-ratio-4-3|No|height &lt; width (4:3)|
+|wd-ratio-5-8|No|height &gt; width (5:8)|
+|wd-ratio-6-13|No|height &gt; width (6:13:)|
+|wd-ratio-8-5|No|height &lt; width (8:5)|
+|wd-ratio-9-16|No|height &gt; width (9:16)|
+|wd-ratio-9-19|No|height &gt; width (9:19)|
+|wd-ratio-9-20|No|height &gt; width (9:20)|
+|wd-ratio-h|No|if height &lt; width, behaves like `wd-ratio`, otherwise inverts orientation when fitting to screen.|
+|wd-ratio-v|No|if height &gt; width, behaves like `wd-ratio`, otherwise inverts orientation when fitting to screen.|
+
+You must set the image size (`width`).
+
+```
+<img src="xxxx.png" style="width: 40%;" alt="example" class="wd-ratio"/>
+```
 
 ## read
 
 |Attribute|Child|Obs|
 |:-------:|:---:|:--|
 |wd-read|No||
+
+The styling inside the container that receives the attribute is represented by the following HTML elements:
+
+|Element|Description|
+|:-----:|:----------|
+|p|Defines a paragraph.|
+|h1|Defines a title for the document.|
+|h2|Defines a subtitle for the document.|
+|h3|Defines a chapter for the document.|
+|h4 h5 h6|Defines subdivisions for the document chapter.|
+|table/caption|Defines a table and its label.|
+|blockquote|Defines a long quote.|
+|figure/figcaption|Defines the container for the image and its label.|
+|ol ul|Defines ordered or itemized list.|
+
+```html
+<article class="wd-read">
+	<h1>My Title</h1>
+
+	<h2>My Subtitle</h2>
+
+	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
+
+	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
+
+	<h3>My Chapter</h3>
+
+	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
+
+	<table border="1">
+		<caption>My caption.</caption>
+		<thead><tr><th>Head</th><th>Head</th><th>Head</th></tr></thead>
+		<tbody><tr><td>Body</td><td>Body</td><td>Body</td></tr></tbody>
+	</table>
+
+	<h4>My Subdivision</h4>
+
+	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
+
+	<figure>
+		<img src="xxxxx.png" alt="Exemplary figure." />
+		<figcaption>My figcaption.</figcaption>
+	</figure>
+
+	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
+
+	<h3>My New Chapter</h3>
+
+	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
+
+	<blockquote>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</blockquote>
+
+	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
+
+	<ul>
+		<li>Item 1</li>
+		<li>Item 2</li>
+		<li>Item 3</li>
+	</ul>
+
+	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
+
+	<ol>
+		<li>Item 1</li>
+		<li>Item 2</li>
+		<li>Item 3</li>
+	</ol>
+
+	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
+
+</article>
+```
 
 ## s
 
@@ -1023,11 +1133,22 @@ The parent container cannot have static placement.
 |Attribute|Child|Obs|
 |:-------:|:---:|:--|
 |wd-shadow|Yes||
-|wd-shadow-enter|Yes||
-|wd-shadow-in|No||
-|wd-shadow-leave|Yes||
-|wd-shadow-none|Yes||
-|wd-shadow-out|No||
+|wd-shadow-enter|Yes|Applies the style on mouse input.|
+|wd-shadow-in|No|Applies the style on mouseover to the parent container.|
+|wd-shadow-leave|Yes|Applies the style on mouse-out.|
+|wd-shadow-out|No|Applies the mouse-over style to the parent container.|
+
+```html
+<div class="wd-margin-xx-child wd-border-child wd-align-center">
+	<div class="wd-shadow">Main</div>
+	<div class="wd-shadow-enter">Enter</div>
+	<div class="wd-shadow-leave">Leave</div>
+	<div style="position: relative; height: 100px;" class="wd-border-child wd-padd-child">
+		<div class="wd-shadow-in wd-place-w">IN</div>
+		<div class="wd-shadow-out wd-place-e">OUT</div>
+	</div>
+</div>
+```
 
 ## size
 
@@ -1272,7 +1393,27 @@ The hint content will be invisible to the user as long as the corresponding acti
 |Attribute|Child|Obs|
 |:-------:|:---:|:--|
 |wd-upon|Yes||
-|wd-upon-enter|Yes||
+|wd-upon-enter|Yes|Applies the style on mouse input.|
+
+```html
+<div class="wd-margin-xx-child wd-border-child wd-align-center">
+	<div class="wd-upon">Main</div>
+	<div class="wd-upon-enter">Enter</div>
+</div>
+
+<table border="1">
+	<thead>
+		<tr><th>Head</th><th>Head</th><th>Head</th></tr>
+	</thead>
+	<tbody class="wd-upon-enter-child">
+		<tr><td>Body</td><td>Body</td><td>Body</td></tr>
+		<tr><td>Body</td><td>Body</td><td>Body</td></tr>
+		<tr><td>Body</td><td>Body</td><td>Body</td></tr>
+		<tr><td>Body</td><td>Body</td><td>Body</td></tr>
+		<tr><td>Body</td><td>Body</td><td>Body</td></tr>
+	</tbody>
+</table>
+```
 
 ## visible
 
@@ -1299,10 +1440,21 @@ The hint content will be invisible to the user as long as the corresponding acti
 
 |Attribute|Child|Obs|
 |:-------:|:---:|:--|
-|wd-wallpaper|No||
-|wd-wallpaper-fixed|No||
-|wd-wallpaper-photo|No||
-|wd-wallpaper-repeat|No||
+|wd-wallpaper|No|The image will adapt to the container, following it.|
+|wd-wallpaper-fixed|No|The image is fixed to the container.|
+|wd-wallpaper-photo|No|The image will not adapt to the container, but will follow it.|
+|wd-wallpaper-repeat|No|The image will repeat itself across the container, following it.|
+
+To define the background image of the container, you must use the `background-image` style and also define its height.
+
+```html
+<section>
+	<article style="background-image: url(image.png); height: 200px;" class="wd-wallpaper"        >Main</article>
+	<article style="background-image: url(image.png); height: 200px;" class="wd-wallpaper-photo"  >Photo</article>
+	<article style="background-image: url(image.png); height: 200px;" class="wd-wallpaper-fixed"  >Fixed</article>
+	<article style="background-image: url(image.png); height: 200px;" class="wd-wallpaper-repeat" >Repeat</article>
+</section>
+```
 
 ## window
 
@@ -1315,10 +1467,41 @@ The hint content will be invisible to the user as long as the corresponding acti
 |wd-window-right|No||
 |wd-window-top|No||
 
+The parameter indicates where or how the content window will be displayed. The default is to display it in the center of the screen.
+
+By default, the window is hidden, to show it the `wd-open` attribute must complement the element. It is advisable to add background color to the element.
+
+```html
+<div class="wd-window-top wd-bg-red wd-padd">You do not see me.</div>
+
+<div class="wd-window wd-open wd-bg-blue wd-padd">You see me.</div>
+```
+
+To use a content window with a modal wall, the window must be a child of the modal wall. In this situation, the `wd-open` attribute should be added to the modal wall and not to the window.
+
+```html
+<div class="wd-modal wd-open">
+	<div class="wd-window wd-bg-base wd-padd">You see me (with modal).</div>
+</div>
+```
+
 ## zebra
 
 |Attribute|Child|Obs|
 |:-------:|:---:|:--|
-|wd-zebra|No||
+|wd-zebra|No|Applies the style to child elements.|
 
-
+```html
+<table border="1">
+	<thead>
+		<tr><th>Head</th><th>Head</th><th>Head</th></tr>
+	</thead>
+	<tbody class="wd-zebra">
+		<tr><td>Body</td><td>Body</td><td>Body</td></tr>
+		<tr><td>Body</td><td>Body</td><td>Body</td></tr>
+		<tr><td>Body</td><td>Body</td><td>Body</td></tr>
+		<tr><td>Body</td><td>Body</td><td>Body</td></tr>
+		<tr><td>Body</td><td>Body</td><td>Body</td></tr>
+	</tbody>
+</table>
+```
