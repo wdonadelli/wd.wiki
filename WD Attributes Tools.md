@@ -97,6 +97,7 @@ Below is the list of available tools and their settings and sensitivities:
 |[data-wd-edit](WD-ATTR-Edit-Tool)|multiple|click|
 |[data-wd-filter](WD-ATTR-Filter-Tool)|miscellaneous|boot load data input|
 |[data-wd-full](WD-ATTR-Full-Tool)|multiple|click|
+|[data-wd-lang](WD-ATTR-Lang-Tool)|multiple|boot load data|
 |[data-wd-load](WD-ATTR-Load-Tool)|multiple|boot load data|
 |[data-wd-ask](WD-ATTR-Mask-Tool)|multiple|boot load data focus|
 |[data-wd-nav](WD-ATTR-Nav-Tool)|miscellaneous|click|

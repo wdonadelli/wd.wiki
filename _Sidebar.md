@@ -24,6 +24,7 @@
 - [WD ATTR Edit Tool](WD-ATTR-Edit-Tool)
 - [WD ATTR Filter Tool](WD-ATTR-Filter-Tool)
 - [WD ATTR Full Tool](WD-ATTR-Full-Tool)
+- [WD ATTR Lang Tool](WD-ATTR-Lang-Tool)
 - [WD ATTR Load Tool](WD-ATTR-Load-Tool)
 - [WD ATTR Mask Tool](WD-ATTR-Mask-Tool)
 - [WD ATTR Nav Tool](WD-ATTR-Nav-Tool)
@@ -109,7 +110,7 @@
 - [#invisible](WD-CSS-Style-Properties#invisible)
 - [#itemize](WD-CSS-Style-Properties#itemize)
 - [#margin](WD-CSS-Style-Properties#margin)
-- [#math](WD-CSS-Style-Properties#math)
+<!-- - [#math](WD-CSS-Style-Properties#math) -->
 - [#modal](WD-CSS-Style-Properties#modal)
 - [#nav](WD-CSS-Style-Properties#nav)
 - [#opaque](WD-CSS-Style-Properties#opaque)

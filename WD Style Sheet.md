@@ -63,7 +63,7 @@ Below is a list of the main parameters found in the library:
 |out|Mouse|Triggered when outside the parent element.|
 |x|Intensity|Applies an extra value.|
 |xx|Intensity|Applies a double extra value.|
-|none|Heritage|Forces the effect to be disabled when inherited from the parent element.|
+|none|Annulment|Attempts to force deactivate a style.|
 
 Other parameters try to speak for themselves when describing your specialty.
 

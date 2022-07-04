@@ -36,7 +36,7 @@ For additional information, access the link related to each tool.
 |[wd-invisible](WD-CSS-Style-Properties#invisible)|Defines hidden elements. (see `wd-visible`)|
 |[wd-itemize](WD-CSS-Style-Properties#itemize)|Itemizes a text and its elements.|
 |[wd-margin](WD-CSS-Style-Properties#margin)|Sets the element's margin.|
-|[wd-math](WD-CSS-Style-Properties#math)|Defines an area for math notation.|
+<!-- FIXME |[wd-math](WD-CSS-Style-Properties#math)|Defines an area for math notation.|-->
 |[wd-modal](WD-CSS-Style-Properties#modal)|Sets a semi-transparent protective background.|
 |[wd-nav](WD-CSS-Style-Properties#nav)|Configures the display of the _nav_ element.|
 |[wd-opaque](WD-CSS-Style-Properties#opaque)|Sets opacity to the element.|
@@ -71,6 +71,7 @@ For additional information, access the link related to each tool.
 |[data-wd-edit](WD-ATTR-Edit-Tool)|Handles the textual content of editable fields.|
 |[data-wd-filter](WD-ATTR-Filter-Tool)|Creates a mechanism to filter elements that match the textual content.|
 |[data-wd-full](WD-ATTR-Full-Tool)|Displays the specified element in full screen.|
+|[data-wd-lang](WD-ATTR-Lang-Tool)|Load textual content from a JSON file according to the defined language.|
 |[data-wd-load](WD-ATTR-Load-Tool)|Load external documents.|
 |[data-wd-mask](WD-ATTR-Mask-Tool)|Defines a mask to apply to the element's content.|
 |[data-wd-nav](WD-ATTR-Nav-Tool)|Defines navigation and display of elements.|

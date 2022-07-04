@@ -27,6 +27,7 @@ Styles generally apply to the element itself, except for the [child](WD-Style-Sh
 |Attribute|Child|Obs|
 |:-------:|:---:|:--|
 |wd-b|Yes||
+|wd-b-none|No||
 
 ```html
 <p class="wd-b">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
@@ -90,7 +91,7 @@ The header element has different styling.
 |wd-border-e|Yes||
 |wd-border-h|Yes||
 |wd-border-n|Yes||
-|wd-border-none|Yes||
+|wd-border-none|No||
 |wd-border-s|Yes||
 |wd-border-unseen|Yes|Applies a transparent border.|
 |wd-border-v|Yes||
@@ -132,7 +133,7 @@ The header element has different styling.
 |:-------:|:---:|:--|
 |wd-case-caps|Yes||
 |wd-case-lower|Yes||
-|wd-case-none|Yes||
+|wd-case-none|No||
 |wd-case-title|Yes||
 |wd-case-upper|Yes||
 
@@ -140,7 +141,7 @@ The header element has different styling.
 ```html
 <p class="wd-case-title">lorem ipSum</p>
 <p class="wd-case-caps">Lorem Ipsum</p>
-<p class="wd-case-upper">lorem <span class="wd-case-none">ipsum</span></p>
+<p class="wd-case-upper">lorem ipsum</p>
 ```
 
 ## cloud
@@ -151,6 +152,7 @@ The header element has different styling.
 |wd-cloud-enter|Yes|Applies the style on mouse input.|
 |wd-cloud-in|No|Applies the style on mouseover to the parent container.|
 |wd-cloud-leave|Yes|Applies the style on mouse-out.|
+|wd-cloud-none|No||
 |wd-cloud-out|No|Applies the mouse-over style to the parent container.|
 
 
@@ -475,6 +477,7 @@ Depending on the screen size, elements are coupled in different ways. Below is t
 |Attribute|Child|Obs|
 |:-------:|:---:|:--|
 |wd-hgl|Yes||
+|wd-hgl-none|No||
 
 ```html
 <p class="wd-hgl">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
@@ -500,6 +503,7 @@ Depending on the screen size, elements are coupled in different ways. Below is t
 |Attribute|Child|Obs|
 |:-------:|:---:|:--|
 |wd-i|Yes||
+|wd-i-none|No||
 
 ```html
 <p class="wd-i">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
@@ -738,7 +742,7 @@ You can change the default label value per custom style sheet by setting the `--
 |wd-margin-e|Yes||
 |wd-margin-h|Yes||
 |wd-margin-n|Yes||
-|wd-margin-none|Yes||
+|wd-margin-none|No||
 |wd-margin-s|Yes||
 |wd-margin-v|Yes||
 |wd-margin-w|Yes||
@@ -789,7 +793,7 @@ You can change the default label value per custom style sheet by setting the `--
 </div>
 ```
 
-<!--
+<!--FIXME
 ## math
 
 |Attribute|Child|Obs|
@@ -880,6 +884,7 @@ The `wd-nav-right` attribute must be applied to the child element and will defin
 |wd-opaque-enter|Yes|Applies the style on mouse input.|
 |wd-opaque-in|No|Applies the style on mouseover to the parent container.|
 |wd-opaque-leave|Yes|Applies the style on mouse-out.|
+|wd-opaque-none|No||
 |wd-opaque-out|No|Applies the mouse-over style to the parent container.|
 
 ```html
@@ -902,7 +907,7 @@ The `wd-nav-right` attribute must be applied to the child element and will defin
 
 See [modal](#modal), [tip](#tip) and [window](#window).
 
-To manipulate the attribute dynamically, see [css](WD-JS-DOM-Tools#css) or [wd-css](WD-ATTR-CSS-Tool).
+To manipulate the attribute dynamically, see [css](WD-JS-DOM-Tools#css) or [data-wd-css](WD-ATTR-CSS-Tool).
 
 ## padd
 
@@ -912,7 +917,7 @@ To manipulate the attribute dynamically, see [css](WD-JS-DOM-Tools#css) or [wd-c
 |wd-padd-e|Yes||
 |wd-padd-h|Yes||
 |wd-padd-n|Yes||
-|wd-padd-none|Yes||
+|wd-padd-none|No||
 |wd-padd-s|Yes||
 |wd-padd-v|Yes||
 |wd-padd-w|Yes||
@@ -990,7 +995,7 @@ The parent container cannot have static placement.
 |wd-radius-e|Yes||
 |wd-radius-n|Yes||
 |wd-radius-ne|Yes||
-|wd-radius-none|Yes||
+|wd-radius-none|No||
 |wd-radius-nw|Yes||
 |wd-radius-s|Yes||
 |wd-radius-se|Yes||
@@ -1123,6 +1128,7 @@ The styling inside the container that receives the attribute is represented by t
 |Attribute|Child|Obs|
 |:-------:|:---:|:--|
 |wd-s|Yes||
+|wd-s-none|No||
 
 ```html
 <p class="wd-s">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
@@ -1136,6 +1142,7 @@ The styling inside the container that receives the attribute is represented by t
 |wd-shadow-enter|Yes|Applies the style on mouse input.|
 |wd-shadow-in|No|Applies the style on mouseover to the parent container.|
 |wd-shadow-leave|Yes|Applies the style on mouse-out.|
+|wd-shadow-none|No||
 |wd-shadow-out|No|Applies the mouse-over style to the parent container.|
 
 ```html
@@ -1383,6 +1390,7 @@ The hint content will be invisible to the user as long as the corresponding acti
 |Attribute|Child|Obs|
 |:-------:|:---:|:--|
 |wd-u|Yes||
+|wd-u-none|No||
 
 ```html
 <p class="wd-u">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
