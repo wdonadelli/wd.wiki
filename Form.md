@@ -29,7 +29,7 @@ The form elements that are able to be sent as data packets in requests are:
 |month|[Date-Time](#date-time)|Yes|YYYY-MM|Yes|
 |number|Number|Yes|Number (String)|Yes|
 |password|Any|Yes|Default|No|
-|radio|Any|No|Default|No|
+|radio|Any|No|DefaultNo|
 |range|Number|Yes|Number (String)|Yes|
 |search|Any|Yes|Default|No|
 |tel|Any|Yes|Default|No|
@@ -49,6 +49,8 @@ The form elements that are able to be sent as data packets in requests are:
 
 When the browser has a built-in field validator, the accepted values will be those defined by the browser.
 
+Spaces at the ends are ignored.
+
 ### Date-Time
 
 The following formats are supported for data verification purposes for date and time form elements:
@@ -63,7 +65,9 @@ See [WD ATTR Mask Tool](WD-ATTR-Mask-Tool).
 
 ### Multiple
 
-The information sent in the submission of fields that can have multiple possibilities (_select_, _email_) is stored in a list (array in JSON format) containing the reported values. If there is no information to be sent, the list will be empty.
+The information from multiple possibilities fields (_select_, _email_) is sent as a string whose items/options are **separated by commas**. If there is no information to send, the string will be empty.
+
+Commas are only used to separate multiple email addresses. In other cases, commas will be considered invalid (_email_) or ignored (_select_).
 
 ### File
 
@@ -71,8 +75,10 @@ File field submission occurs differently.
 
 The form identifier (see [Name and Value](#name-and-value)) will register the number of files informed in the respective field (an integer). The data packet containing the information of each file will be sent individually and its identifier in the submission will be the field identifier followed by an underscore and an integer (from zero) that will represent the selection sequence.
 
-For example, if the form field name is _myFiles_ and three files (_A_, _B_ and _C_) are selected for submission, the identifier **myFiles** will contain the value _3_ (number of files), **myFiles_0** will contain the data package from _file A_, **myFiles_1** the data package from _file B_, and **myFiles_** the data package from _file C_.
+For example, if the form field name is _myFiles_ and three files (_A_, _B_ and _C_) are selected for submission, the identifier **myFiles** will contain the value _3_ (number of files), **myFiles_0** will contain the data package from _file A_, **myFiles_1** the data package from _file B_, and **myFiles_2** the data package from _file C_.
 
 If no file is selected for submission, the identifier **myFiles** would have the value _0_ and no data packets (identifiers **myFile_#**) would be sent in the request.
 
-If the request is with the _GET_ method, the logic will be the same, however the data package of each file will contain a JSON object containing information about the files (name, type, size and lastModified), if available by the browser.
+If the request is with the _GET_ method, the logic will be the same, however the data package of each file will contain a **JSON object** containing information about the files (name, type, size and lastModified), if available by the browser. Example: `myFile_0={"name":"A","type":"text/plain","size":62,"lastModified":1589487780000}`.
+
+
