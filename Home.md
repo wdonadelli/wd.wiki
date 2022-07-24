@@ -10,7 +10,7 @@ The **Web Design** tool ([WD Style Sheet](https://github.com/wdonadelli/wd/wiki/
 
 - [Docs](https://wdonadelli.github.io/wd/docs/)
 - [Sources](https://wdonadelli.github.io/wd/v1/wd/source)
-- [Labs](https://wdonadelli.github.io/wd/lab/v3)
+- [Labs](https://wdonadelli.github.io/wd/lab/v4)
 
 ## Inspirational References
 
