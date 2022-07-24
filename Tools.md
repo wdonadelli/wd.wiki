@@ -36,7 +36,6 @@ For additional information, access the link related to each tool.
 |[wd-invisible](WD-CSS-Style-Properties#invisible)|Defines hidden elements. (see `wd-visible`)|
 |[wd-itemize](WD-CSS-Style-Properties#itemize)|Itemizes a text and its elements.|
 |[wd-margin](WD-CSS-Style-Properties#margin)|Sets the element's margin.|
-<!-- FIXME |[wd-math](WD-CSS-Style-Properties#math)|Defines an area for math notation.|-->
 |[wd-modal](WD-CSS-Style-Properties#modal)|Sets a semi-transparent protective background.|
 |[wd-nav](WD-CSS-Style-Properties#nav)|Configures the display of the _nav_ element.|
 |[wd-opaque](WD-CSS-Style-Properties#opaque)|Sets opacity to the element.|

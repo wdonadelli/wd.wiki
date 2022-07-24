@@ -12,11 +12,17 @@ Different browsers and versions may give slightly different results.
 
 ## Project Versioning Rule
 
-The global version of the library is obtained from the sum of the innovations and corrections of the individual libraries, sharing the main value.
+The global versioning of the project is identified from three evolutionary levels that are represented by integers separated by the dot character. From left to right, we have:
 
-For example, if the Javascript library version is 4.1.2 and the CSS library version is 4.0.1, the project version is 4.1.3.
+|Level|Definition|Description|
+|:---:|:--------:|:----------|
+|1|Compatibility|Is increased when the library loses compatibility with the previous version, regardless of which package is no longer incompatible.|
+|2|Innovation|Is increased when the library gains new tools|
+|3|Maintenance|Is increased when the library undergoes corrections or enhancements.|
 
-The versioning components, from left to right, are integers separated by the dot character that represent: _main identifier_._innovations_._corrections_.
+Each project library (css and js) has its own versioning, except for compatibility (level 1), which is shared by both, even if only one is no longer compatible with the previous version.
+
+The levels inherent to innovation and maintenance (2 and 3) are obtained from the sum of their individual counterparts. For example, if the Javascript library version is 4.1.2 and the CSS library version is 4.0.1, the project version is 4.1.3.
 
 ## Previous versions
 

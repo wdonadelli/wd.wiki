@@ -1,6 +1,3 @@
-# Under maintenance!
-<!--
-
 # WD Web Libraries
 
 This project consists of the distribution of two libraries for web application development.
@@ -11,7 +8,6 @@ The **Web Design** tool ([WD Style Sheet](https://github.com/wdonadelli/wd/wiki/
 
 ## Sources and Manuals
 
-- [Wiki (Current version)](https://github.com/wdonadelli/wd/wiki)
 - [Docs](https://wdonadelli.github.io/wd/docs/)
 - [Sources](https://wdonadelli.github.io/wd/v1/wd/source)
 - [Labs](https://wdonadelli.github.io/wd/lab/v3)
@@ -31,4 +27,3 @@ The **Web Design** tool ([WD Style Sheet](https://github.com/wdonadelli/wd/wiki/
 Among other inspiring and collaborative minds on the world wide web.
 
 _Willian Donadelli_ (<wdonadelli@gmail.com>)
--->

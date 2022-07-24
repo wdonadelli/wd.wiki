@@ -110,7 +110,6 @@
 	- [invisible](WD-CSS-Style-Properties#invisible)
 	- [itemize](WD-CSS-Style-Properties#itemize)
 	- [margin](WD-CSS-Style-Properties#margin)
-	<!-- - [math](WD-CSS-Style-Properties#math) -->
 	- [modal](WD-CSS-Style-Properties#modal)
 	- [nav](WD-CSS-Style-Properties#nav)
 	- [opaque](WD-CSS-Style-Properties#opaque)
@@ -131,6 +130,3 @@
 	- [wallpaper](WD-CSS-Style-Properties#wallpaper)
 	- [window](WD-CSS-Style-Properties#window)
 	- [zebra](WD-CSS-Style-Properties#zebra)
-
-
-### [Test Area](https://wdonadelli.github.io/wd/lab/v4)
