@@ -129,8 +129,6 @@ The header element has different styling.
 
 ## box
 
-## box
-
 |Attribute|Child|Obs|
 |:-------:|:---:|:-:|
 |wd-box|Yes|Small square box.|
@@ -355,6 +353,8 @@ To work it is necessary to define a length (CSS _width_) for the container.
 	<div>Box #4</div>
 </div>
 ```
+
+Veja [wd-box](#box) para variar o tamanho do container interno.
 
 ## columns
 
