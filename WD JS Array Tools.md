@@ -106,6 +106,22 @@ a.count(2); /* returns 2 */
 a.count(5); /* returns 0 */
 ```
 
+## csv
+
+```js
+wd(array).csv
+```
+
+```js
+let a = wd([
+	["A", "B", "C"],
+	[1, 2, 3],
+	[4, 5, 6]
+]);
+a.csv; /* returns "A\tB\tC\n1\t2\t3\n4\t5\t6" */
+```
+
+
 ## data
 
 ```js

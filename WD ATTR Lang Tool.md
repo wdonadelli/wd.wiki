@@ -24,13 +24,49 @@ For dynamic assignments, see:
 
 ## JSON File Structure
 
+The JSON file structure is composed of an object whose keys refer to the CSS selectors that identify the elements, except for the `*` selector. Each key of the main object is composed of objects whose keys indicate the language. The language will be obtained from the [lang](WD-JavaScript-Tools#wd-static-methods-and-properties) attribute library.
+
+Language identifiers in the JSON file (second layer) must be **lowercase** and must have replaced dashes with underscores. Initially, the search for the complete language identifier will be performed. If not found, it will be searched for by its initials. Next, the identifier `*` will be searched, which will be used as a generic identifier (default), when its most faithful counterpart is not found. If it is not possible to identify the language information in the JSON file according to the rules above, the content will remain the one originally informed in the HTML.
+
+For example, if the language identifier is `en-US`, initially the `en_us` key will be searched in the JSON file to define the content, then the `en` key and finally the `*` key
+
+
+### JSON File
+
+```json
+{
+	"#lang-id": {
+		"*": "The identifier default (*) was chosen.",
+		"pt": "Foi escolhida o identificador \"pt\".",
+		"pt_br": "Foi escolhida o identificador \"pt-BR\".",
+		"es": "Se eligió el identificador \"es\"."
+	},
+	".lang-css": {
+		"*": "Default value used.",
+		"pt": "Português (Brasil/Portugal)",
+		"pt_br": "Português do Brasil",
+		"es": "Español"
+	},
+	"label": {
+		"pt_br": "Só existe em portugês do Brasil."
+	}
+}
+```
+
+<s>
+
+## JSON File Structure (No effect as of v4.2.2)
+
 The structure of the JSON file is composed of an object whose keys refer to the identifiers of the elements. Each key of the main object is composed of objects whose keys indicate the language. The language will be obtained by the library from the [lang](WD-JavaScript-Tools#wd-static-methods-and-properties) attribute.
 
 Language identifiers in the JSON file (second layer) must be **lowercase** and have replaced dashes with underscores. Initially, the search for the complete language identifier will be performed. If it is not found, it will be searched for by its initials. Afterwards, the `default` identifier will be searched, which will be used as a generic identifier. If it is not possible to identify the language information in the JSON file, blank content will be added to the element.
 
 For example, if the language identifier is `en-US`, initially the key `en_us` will be searched in the JSON file to define the content, then the key `en` and finally the key `default`
 
-### JSON File
+
+
+### JSON File (No effect as of v4.2.2)
+
 
 ```json
 {
@@ -62,3 +98,5 @@ For example, if the language identifier is `en-US`, initially the key `en_us` wi
 	<dd id="id3"></dd>
 </dl>
 ```
+
+</s>

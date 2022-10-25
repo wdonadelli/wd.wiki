@@ -127,6 +127,54 @@ The header element has different styling.
 </div>
 ```
 
+## box
+
+## box
+
+|Attribute|Child|Obs|
+|:-------:|:---:|:-:|
+|wd-box|Yes|Small square box.|
+|wd-box-x|Yes|Medium square box.|
+|wd-box-xx|Yes|Large square box.|
+|wd-box-h|Yes|Small horizontal rectangular box.|
+|wd-box-h-x|Yes|Medium horizontal rectangular box.|
+|wd-box-h-xx|Yes|Large horizontal rectangular box.|
+|wd-box-v|Yes|Small vertical rectangular box.|
+|wd-box-v-x|Yes|Medium vertical rectangular box.|
+|wd-box-v-xx|Yes|Large vertical rectangular box.|
+
+```html
+<div class="wd-box-xx wd-bg-white">
+	<div class="wd-box-x wd-bg-blue">
+		<div class="wd-box wd-bg-green">
+			<span>wd-box</span>
+		</div>
+		<span>wd-box-x</span>
+	</div>
+	<span>wd-box-xx</span>
+</div>
+
+<div class="wd-box-h-xx wd-bg-white">
+	<div class="wd-box-h-x wd-bg-blue">
+		<div class="wd-box-h wd-bg-green">
+			<span>wd-box-h</span>
+		</div>
+		<span>wd-box-h-x</span>
+	</div>
+	<span>wd-box-h-xx</span>
+</div>
+
+<div class="wd-box-v-xx wd-bg-white">
+	<div class="wd-box-v-x wd-bg-blue">
+		<div class="wd-box-v wd-bg-green">
+			<span>wd-box-v</span>
+		</div>
+		<span>wd-box-v-x</span>
+	</div>
+	<span>wd-box-v-xx</span>
+</div>
+```
+
 ## case
 
 |Attribute|Child|Obs|
@@ -987,6 +1035,39 @@ The parent container cannot have static placement.
 	<div class="wd-place-sw">SW</div>
 </div>
 ```
+
+## post
+
+|Attribute|Child|Obs|
+|:-------:|:---:|:-:|
+|wd-post|No|Container to accommodate image and message.|
+|wd-post-input|No|Container to accommodate incoming message and image.|
+|wd-post-output|No|Container to accommodate outgoing message and image.|
+
+The styling inside the container that receives the attribute is represented by the following HTML elements:
+
+|Element|Description|
+|:-----:|:----------|
+|img|Defines the image that represents the source of the message.|
+|div|Defines the message content.|
+
+```html
+<article class="wd-post">
+	<div>My post today is just that.</div>
+	<img src="output.png" />
+</article>
+
+<article class="wd-post-input">
+	<div>Hi!</div>
+	<img src="input.png"/>
+</article>
+
+<article class="wd-post-output">
+	<div>Hi!</div>
+	<img src="output.png"/>
+</article>
+```
+
 ## radius
 
 |Attribute|Child|Obs|

@@ -42,4 +42,29 @@ If you want to follow the evolution of the project, you can consult the previous
 - [WD Web Libraries - building standard blocks by repetition](https://youtu.be/Up1B6ZwE89k)
 - [WD Web Libraries - Inserting masks](https://youtu.be/R7oTG-KK9yE)
 
+## Updates
+
+### wd v4.2.2 (Under maintenance)
+
+#### wd4.css v4.0.1
+
+- Adjustment of background colors of `header` elements;
+- Adjustment in the display of links inside `header` elements; and
+- Other adjustments that do not affect the objective of the attributes.
+
+#### wd4.css v4.1.0
+
+- Creation of [wd-box](WD-CSS-Style-Properties#box) and [wd-post](WD-CSS-Style-Properties#post) attributes.
+
+#### wd4.js v4.0.1
+
+- Internal adjustments to improve processes;
+- Changing visual elements;
+- Changing the reading of the information source of the [data-wd-lang](WD-ATTR-Lang-Tool) attribute
+
+#### wd4.js v4.1.0
+
+- Creation of the static method [copy](WD-JavaScript-Tools#copy) (experimental); and
+- Creation of the [csv](WD-JS-Array-Tools#csv) attribute for array-type information.
+
 _Willian Donadelli_ (<wdonadelli@gmail.com>)

@@ -18,6 +18,7 @@ For additional information, access the link related to each tool.
 |[wd-bg](WD-CSS-Style-Properties#bg)|Sets the background color.|
 |[wd-block](WD-CSS-Style-Properties#block)|Defines an element as a block.|
 |[wd-border](WD-CSS-Style-Properties#border)|Defines edges to the element.|
+|[wd-box](WD-CSS-Style-Properties#box)|Sets up boxes of varying sizes.|
 |[wd-case](WD-CSS-Style-Properties#case)|Sets font (upper, lower...) case.|
 |[wd-cloud](WD-CSS-Style-Properties#cloud)|Sets a light shadow to the element.|
 |[wd-code](WD-CSS-Style-Properties#code)|Defines an area for entering computer code.|
@@ -42,6 +43,7 @@ For additional information, access the link related to each tool.
 |[wd-open](WD-CSS-Style-Properties#open)|Triggers an action when combined with other attributes.|
 |[wd-padd](WD-CSS-Style-Properties#padd)|Defines the internal space of the element.|
 |[wd-place](WD-CSS-Style-Properties#place)|Defines element placement.|
+|[wd-post](WD-CSS-Style-Properties#post)|Links an image to a message.|
 |[wd-radius](WD-CSS-Style-Properties#radius)|Defines rounded corners.|
 |[wd-ratio](WD-CSS-Style-Properties#ratio)|Sets the height to length ratio of the element in your view.|
 |[wd-read](WD-CSS-Style-Properties#read)|Defines an area for writing preformatted textual content.|
@@ -108,6 +110,7 @@ For additional information, access the link related to each tool.
 |[cell](WD-JS-Array-Tools#cell)|Array|Function|Gets a list of values contained in a matrix from their addresses.|
 |[check](WD-JS-Array-Tools#check)|Boolean|Function|Checks if all values provided as an argument are present in the array.|
 |[count](WD-JS-Array-Tools#count)|Integer|Function|Indicates the number of times a value appears in the array.|
+|[csv](WD-JS-Array-Tools#csv)|String|Getter|Transforms an array of data to a CSV structure.|
 |[data](WD-JS-Array-Tools#data)|Object|Function|Displays statistical data about the values contained in the matrix.|
 |[del](WD-JS-Array-Tools#del)|Array|Function|Remove items from array.|
 |[item](WD-JS-Array-Tools#item)|Integer|Function|Returns the specified item or array length.|
@@ -200,6 +203,7 @@ For additional information, access the link related to each tool.
 
 |Name|Returns|Type|Description|
 |:--:|:-----:|:--:|:----------|
+|[copy](WD-JavaScript-Tools#copy)|String|Function|Copy data to the clipboard.|
 |[device](WD-JavaScript-Tools#device)|String|Getter|Returns the device type according to the screen size.|
 |[lang](WD-JavaScript-Tools#lang)|String|Getter|Returns the language defined on the page or by the browser ([ISO 3166](https://www.iso.org/iso-3166-country-codes.html) [ISO 639](https://www.iso.org/iso-639-language-codes.html)).|
 |[now](WD-JavaScript-Tools#now)|Object|Getter|Returns an object of type [time](WD-JS-Time-Tools) whose value is the current time.|

@@ -229,6 +229,18 @@ a.valueOf();  /* returns 38400 */
 
 ## Static Methods and Attributes
 
+### copy
+
+```js
+wd.copy(text)
+```
+
+The _copy_ method is intended to record information to the clipboard. Returns the copied value. It only works upon user interaction.
+
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`text`|Any|No|Information to be recorded in the clipboard.|
+
 ### device
 
 ```js
