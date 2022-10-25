@@ -1,1 +1,1 @@
-[WD Web Libraries | v4.1.1 | ?](WD-Release-Notes)
+[WD Web Libraries | v4.2.2 | ????-??-??](WD-Release-Notes)

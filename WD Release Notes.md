@@ -67,4 +67,4 @@ If you want to follow the evolution of the project, you can consult the previous
 - Creation of the static method [copy](WD-JavaScript-Tools#copy) (experimental); and
 - Creation of the [csv](WD-JS-Array-Tools#csv) attribute for array-type information.
 
-_Willian Donadelli_ (<wdonadelli@gmail.com>)
+
