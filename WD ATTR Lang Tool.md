@@ -24,11 +24,11 @@ For dynamic assignments, see:
 
 ## JSON File Structure
 
-The JSON file structure is composed of an object whose keys refer to the CSS selectors that identify the elements, except for the `*` selector. Each key of the main object is composed of objects whose keys indicate the language. The language will be obtained from the [lang](WD-JavaScript-Tools#wd-static-methods-and-properties) attribute library.
+The JSON file structure is composed of an object whose keys refer to the CSS selectors that identify the elements. Each key of the main object is composed of objects whose keys indicate the language. The language will be taken from the [lang](WD-JavaScript-Tools#wd-static-methods-and-properties) attribute library.
 
-Language identifiers in the JSON file (second layer) must be **lowercase** and must have replaced dashes with underscores. Initially, the search for the complete language identifier will be performed. If not found, it will be searched for by its initials. Next, the identifier `*` will be searched, which will be used as a generic identifier (default), when its most faithful counterpart is not found. If it is not possible to identify the language information in the JSON file according to the rules above, the content will remain the one originally informed in the HTML.
+Language identifiers in the JSON file (second layer) must be **lowercase** and must have replaced dashes with underscores. Initially, the search for the complete language identifier will be performed. If not found, it will be searched for by its initials. Then, the identifier `*` will be searched, which will be used as a generic identifier (default). If it is not possible to identify the language information in the JSON file according to the rules above, the content will remain the one originally informed in the HTML.
 
-For example, if the language identifier is `en-US`, initially the `en_us` key will be searched in the JSON file to define the content, then the `en` key and finally the `*` key
+For example, if the language identifier is `en-US`, initially the `en_us` key will be searched in the JSON file to define the content, then the `en` key and finally the `*` key.
 
 
 ### JSON File
