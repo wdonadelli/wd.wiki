@@ -60,11 +60,13 @@ If you want to follow the evolution of the project, you can consult the previous
 
 - Internal adjustments to improve processes;
 - Changing visual elements;
-- Changing the reading of the information source of the [data-wd-lang](WD-ATTR-Lang-Tool) attribute
+- Changing the reading of the information source of the [data-wd-lang](WD-ATTR-Lang-Tool) attribute; and
+- Change in the definition of non-integer natural numbers, from _real_ to _float_, in the [test](WD-JavaScript-Tools#test) and [ntype](WD-JS-Number-Tools#ntype) methods.
 
 #### wd4.js v4.1.0
 
-- Creation of the static method [copy](WD-JavaScript-Tools#copy) (experimental); and
-- Creation of the [csv](WD-JS-Array-Tools#csv) attribute for array-type information.
+- Creation of the static method [copy](WD-JavaScript-Tools#copy) (experimental);
+- Creation of the [csv](WD-JS-Array-Tools#csv) attribute for array-type information; and
+- Creation of shared [test](WD-JavaScript-Tools#test) method to be used with any type of data (previously it only worked with [numbers](WD-JS-Number-Tools#test)).
 
 

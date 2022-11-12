@@ -184,8 +184,6 @@ For additional information, access the link related to each tool.
 |[pow10](WD-JS-Number-Tools#pow10)|String|Function|Displays in scientific notation format.|
 |[round](WD-JS-Number-Tools#round)|Number|Function|Rounds the value.|
 |[str](WD-JS-Number-Tools#fixed)|String|Getter|Returns the number in simplified format.|
-|[test](WD-JS-Number-Tools#test)|Boolean|Function|Check the number type.|
-
 
 ### [Shared](WD-JavaScript-Tools#shared-methods-and-attributes)
 
@@ -195,6 +193,7 @@ For additional information, access the link related to each tool.
 |[notify](WD-JavaScript-Tools#notify)|null|Function|Issues a notification in the browser.|
 |[send](WD-JavaScript-Tools#send)|Boolean|Function|Tool to execute web requests.|
 |[signal](WD-JavaScript-Tools#signal)|null|Function|Emits a temporary message on the screen.|
+|[test](WD-JS-Number-Tools#test)|Boolean|Function|Checks for acceptable data types.|
 |[toString](WD-JavaScript-Tools#tostring)|String|Function|Returns the textual representation of the element.|
 |[type](WD-JavaScript-Tools#type)|String|Getter|Returns the nature of the value (see [Types](Types#type)).|
 |[valueOf](WD-JavaScript-Tools#valueof)|Number|Function|Returns the numeric representation of the element.|

@@ -184,6 +184,78 @@ a.signal("Message Title.");
 
 ![Image with the example of a message box using the method.](images/signal.png)
 
+
+### test
+
+```js
+wd(value).test(types, ...)
+```
+
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`types`|String|Yes|Types to check.|
+
+The possible values to check are:
+
+|Value|Description|
+|:----:|:---------|
+|number|Test if the value is of type number.|
+|+number|Tests whether the value is a positive number.|
+|-number|Tests whether the value is a negative number.|
+|zero|Tests if the value is zero.|
+|infinity|Tests whether the absolute value is infinite.|
+|+infinity|Tests whether the value is infinite and positive.|
+|-infinity|Tests whether the value is infinite and negative.|
+|integer|Tests whether the absolute value is an integer.|
+|+integer|Tests whether the value is integer and positive.|
+|-integer|Tests whether the value is integer and negative.|
+|float|Tests whether the value is a non-integer number.|
+|+float|Tests whether the value is a positive non-integer number.|
+|-float|Tests whether the value is a negative non-integer number.|
+|text|Test if the value is of type text.|
+|+text|Tests whether the value is uppercase-only text.|
+|-text|Tests if the value is lowercase text only.|
+|date|Test if the value is of type date.|
+|+date|Tests whether the value is a future date.|
+|-date|Tests if the value is a past date.|
+|time|Test if the value is of type time.|
+|+time|Tests whether the value is a future tense.|
+|-time|Tests whether the value is a past time.|
+|boolean|Test if the value is of type boolean.|
+|+boolean|Tests if the value is true.|
+|-boolean|Tests if the value is false.|
+|undefined|Test if the value is of type undefined.|
+|null|Test if the value is of type null.|
+|function|Test if the value is of type function.|
+|object|Test if the value is of type object.|
+|regexp|Test if the value is of type regular expression.|
+|array|Test if the value is of type array.|
+|dom|Test if the value is of type dom.|
+|unknown|Test if the value is of type unknown.|
+
+
+```js
+let a = wd(-4.5);
+a.test("-float"); /* returns true */
+a.test("float", "zero");  /* returns true */
+a.test("+float", "zero"); /* returns false */
+let b = wd("Wd");
+b.test("+text") /* returns false */
+b.test("-text", "+text") /* returns false */
+b.test("text", "-text", "+text") /* returns true */
+let c = wd("8 WD 44.=_");
+c.test("+text") /* returns true */
+
+function dueDate(input) {
+	let value = wd(input);
+	if (!value.test("+date")) {
+		console.log("Please provide a future date!")
+		return false;
+	}
+	/* ... */
+	return true;
+}
+```
 ### toString
 
 ```js

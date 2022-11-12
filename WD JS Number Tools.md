@@ -125,8 +125,8 @@ Possible values for `ntype` are (strings):
 |-infinity|`-Infinity`|
 |+integer|`3`|
 |-integer|`-3`|
-|+real|`0.3`|
-|-real|`-0.3`|
+|+float|`0.3`|
+|-float|`-0.3`|
 
 ```js
 let a = wd(2048.58);
@@ -180,32 +180,4 @@ b.str; /* returns "-0.10" */
 
 ## test
 
-```js
-wd(number).test(types, ...)
-```
-
-|Argument|Type|Mandatory|Description|
-|:------:|:--:|:-------:|:----------|
-|`types`|String|Yes|Types to check.|
-
-The possible values to check are:
-
-|Value|Description|
-|:----:|:---------|
-|zero|Tests if the value is zero.|
-|+infinity|Tests whether the value is infinite and positive.|
-|-infinity|Tests whether the value is infinite and negative.|
-|infinity|Tests whether the absolute value is infinite.|
-|+integer|Tests whether the value is integer and positive.|
-|-integer|Tests whether the value is integer and negative.|
-|integer|Tests whether the absolute value is an integer.|
-|+real|Tests if the value is real and positive.|
-|-real|Tests if the value is real and negative.|
-|real|Tests if the absolute value is real.|
-
-```js
-let a = wd(-4.5);
-a.test("-real"); /* returns true */
-a.test("real", "zero");  /* returns true */
-a.test("+real", "zero"); /* returns false */
-```
+See [test](WD-JavaScript-Tools#test) method.
