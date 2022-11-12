@@ -7,53 +7,57 @@ This documentation describes the functions, objects, variables, and internal con
 - [Functions](#functions)
 - [Objects](#objects)
 
-
-
-
 ## Constants
 
 ### wd_js_css
 
+Object containing the CSS styling used by the library.
+
 ### wd_key_time_range
+
+Integer representing the time interval (milliseconds) to perform an action after keyboard event (oninput, onkeyup...).
 
 ### wd_modal_window
 
+HTML element of the modal window.
+
 ### wd_request_progress
+
+HTML element of the progress bar.
 
 ### wd_signal_block
 
+HTML element of the message container (signal).
+
 ### wd_style_block
+
+HTML element to define styling (`<style>`).
 
 ### wd_version
 
+String that records the library version.
 
-
-
-
+<!----------------------------------------------------------------------------->
 
 ## Variables
 
 ### wd_device_controller
 
+String that registers the device type (desktop/mobile).
+
 ### wd_load_counter
+
+Integer that records the number of uploads in progress.
 
 ### wd_repeat_counter
 
+Integer that records the number of retries in progress.
+
 ### wd_request_counter
 
+Integer that records the number of requests in progress.
 
-
-
-
-
-
-
-
-
-
-
-
-
+<!----------------------------------------------------------------------------->
 
 ## Functions
 
@@ -65,9 +69,9 @@ changeProcedures(ev)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|ev||No||
+|ev|Event|No|Object type of the event that calls the trigger.|
 
-
+Trigger for form change events (no effect as of version 4).
 
 ### clickProcedures
 
@@ -77,8 +81,9 @@ clickProcedures(ev)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|ev||No||
+|ev|Event|No|Object type of the event that calls the trigger.|
 
+Trigger for click events.
 
 
 ### data_wdChart
@@ -89,9 +94,9 @@ data_wdChart(e)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|e||No||
+|e|HTML|No|HTML element that has the specific dataset attribute.|
 
-
+Controls the tool linked to the `data-wd-chart` attribute.
 
 ### data_wdClick
 
@@ -101,9 +106,9 @@ data_wdClick(e)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|e||No||
+|e|HTML|No|HTML element that has the specific dataset attribute.|
 
-
+Controls the tool linked to the `data-wd-click` attribute.
 
 ### data_wdCss
 
@@ -113,9 +118,9 @@ data_wdCss(e)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|e||No||
+|e|HTML|No|HTML element that has the specific dataset attribute.|
 
-
+Controls the tool linked to the `data-wd-css` attribute.
 
 ### data_wdData
 
@@ -125,9 +130,9 @@ data_wdData(e)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|e||No||
+|e|HTML|No|HTML element that has the specific dataset attribute.|
 
-
+Controls the tool linked to the `data-wd-data` attribute.
 
 ### data_wdDevice
 
@@ -137,9 +142,9 @@ data_wdDevice(e)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|e||No||
+|e|HTML|No|HTML element that has the specific dataset attribute.|
 
-
+Controls the tool linked to the `data-wd-device` attribute.
 
 ### data_wdEdit
 
@@ -149,9 +154,9 @@ data_wdEdit(e)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|e||No||
+|e|HTML|No|HTML element that has the specific dataset attribute.|
 
-
+Controls the tool linked to the `data-wd-edit` attribute.
 
 ### data_wdFilter
 
@@ -161,9 +166,9 @@ data_wdFilter(e)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|e||No||
+|e|HTML|No|HTML element that has the specific dataset attribute.|
 
-
+Controls the tool linked to the `data-wd-filter` attribute.
 
 ### data_wdFull
 
@@ -173,9 +178,9 @@ data_wdFull(e)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|e||No||
+|e|HTML|No|HTML element that has the specific dataset attribute.|
 
-
+Controls the tool linked to the `data-wd-full` attribute.
 
 ### data_wdLang
 
@@ -185,9 +190,9 @@ data_wdLang(e)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|e||No||
+|e|HTML|No|HTML element that has the specific dataset attribute.|
 
-
+Controls the tool linked to the `data-wd-lang` attribute.
 
 ### data_wdLoad
 
@@ -197,9 +202,9 @@ data_wdLoad(e)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|e||No||
+|e|HTML|No|HTML element that has the specific dataset attribute.|
 
-
+Controls the tool linked to the `data-wd-load` attribute.
 
 ### data_wdMask
 
@@ -209,9 +214,9 @@ data_wdMask(e)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|e||No||
+|e|HTML|No|HTML element that has the specific dataset attribute.|
 
-
+Controls the tool linked to the `data-wd-mask` attribute.
 
 ### data_wdNav
 
@@ -221,9 +226,9 @@ data_wdNav(e)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|e||No||
+|e|HTML|No|HTML element that has the specific dataset attribute.|
 
-
+Controls the tool linked to the `data-wd-nav` attribute.
 
 ### data_wdOutput
 
@@ -233,10 +238,10 @@ data_wdOutput(e, load)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|e||No||
+|e|HTML|No|HTML element that has the specific dataset attribute.|
 |load||No||
 
-
+Controls the tool linked to the `data-wd-output` attribute.
 
 ### data_wdPage
 
@@ -246,9 +251,9 @@ data_wdPage(e)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|e||No||
+|e|HTML|No|HTML element that has the specific dataset attribute.|
 
-
+Controls the tool linked to the `data-wd-page` attribute.
 
 ### data_wdRepeat
 
@@ -258,9 +263,9 @@ data_wdRepeat(e)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|e||No||
+|e|HTML|No|HTML element that has the specific dataset attribute.|
 
-
+Controls the tool linked to the `data-wd-repeat` attribute.
 
 ### data_wdSend
 
@@ -270,9 +275,9 @@ data_wdSend(e)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|e||No||
+|e|HTML|No|HTML element that has the specific dataset attribute.|
 
-
+Controls the tool linked to the `data-wd-send` attribute.
 
 ### data_wdSet
 
@@ -282,9 +287,9 @@ data_wdSet(e)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|e||No||
+|e|HTML|No|HTML element that has the specific dataset attribute.|
 
-
+Controls the tool linked to the `data-wd-set` attribute.
 
 ### data_wdShared
 
@@ -294,9 +299,9 @@ data_wdShared(e)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|e||No||
+|e|HTML|No|HTML element that has the specific dataset attribute.|
 
-
+Controls the tool linked to the `data-wd-shared` attribute.
 
 ### data_wdSlide
 
@@ -306,9 +311,9 @@ data_wdSlide(e)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|e||No||
+|e|HTML|No|HTML element that has the specific dataset attribute.|
 
-
+Controls the tool linked to the `data-wd-slide` attribute.
 
 ### data_wdSort
 
@@ -318,9 +323,9 @@ data_wdSort(e)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|e||No||
+|e|HTML|No|HTML element that has the specific dataset attribute.|
 
-
+Controls the tool linked to the `data-wd-sort` attribute.
 
 ### data_wdTsort
 
@@ -330,9 +335,9 @@ data_wdTsort(e)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|e||No||
+|e|HTML|No|HTML element that has the specific dataset attribute.|
 
-
+Controls the tool linked to the `data-wd-tsort` attribute.
 
 ### data_wdUrl
 
@@ -342,9 +347,9 @@ data_wdUrl(e)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|e||No||
+|e|HTML|No|HTML element that has the specific dataset attribute.|
 
-
+Controls the tool linked to the `data-wd-url` attribute.
 
 ### data_wdVform
 
@@ -354,9 +359,9 @@ data_wdVform(e)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|e||No||
+|e|HTML|No|HTML element that has the specific dataset attribute.|
 
-
+Controls the tool linked to the `data-wd-vform` attribute.
 
 ### focusoutProcedures
 
@@ -366,9 +371,9 @@ focusoutProcedures(ev)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|ev||No||
+|ev|Event|No|Object type of the event that calls the trigger.|
 
-
+Trigger for loss of focus events on forms.
 
 ### hashProcedures
 
@@ -378,9 +383,9 @@ hashProcedures(ev)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|ev||No||
+|ev|Event|No|Object type of the event that calls the trigger.|
 
-
+Trigger for change of anchor events (#).
 
 ### inputProcedures
 
@@ -390,10 +395,10 @@ inputProcedures(ev, relay)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|ev||No||
-|relay||No||
+|ev|Event|No|Object type of the event that calls the trigger.|
+|relay|Boolean|Yes|informs about the need to call itself after a time interval (see [wd_key_time_range](#wd_key_time_range)).|
 
-
+Trigger for events to change the value of editable forms and contents.
 
 ### keyboardProcedures
 
@@ -403,16 +408,21 @@ keyboardProcedures(ev, relay)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|ev||No||
-|relay||No||
+|ev|Event|No|Object type of the event that calls the trigger.|
+|relay|Boolean|Yes|informs about the need to call itself after a time interval (see [wd_key_time_range](#wd_key_time_range)).
 
-
+Trigger for keyboard events (no effect as of version 4).
 
 ### loadingProcedures
 
 ```js
 loadingProcedures()
 ```
+
+Trigger for events that require loading or retrying.
+
+They control the execution of these actions so that they occur in chronological order without harming the sequence of events and avoiding unnecessary repetition of checks and other procedures after this phase.
+
 
 ### loadProcedures
 
@@ -422,9 +432,9 @@ loadProcedures(ev)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|ev||No||
+|ev|Event|No|Object type of the event that calls the trigger.|
 
-
+Trigger for document loading events, preparing and starting the library.
 
 ### navLink
 
@@ -434,15 +444,17 @@ navLink(e)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|e||No||
+|e|HTML|No|HTML element that has the specific dataset attribute.|
 
-
+Function to control the HTML `<nav>` element.
 
 ### organizationProcedures
 
 ```js
 organizationProcedures()
 ```
+
+Trigger for events that occur after loading content into the document, including the document itself.
 
 ### scalingProcedures
 
@@ -452,9 +464,9 @@ scalingProcedures(ev)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|ev||No||
+|ev|Event|No|Object type of the event that calls the trigger.|
 
-
+Trigger for events where there is screen size resizing.
 
 ### settingProcedures
 
@@ -464,190 +476,10 @@ settingProcedures(e, attr)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|e||No||
-|attr||No||
+|e|HTML|No|HTML element that had the attribute changed.|
+|attr||No|Modified dataset attribute key.|
 
-
-
-### WD
-
-```js
-WD(input)
-```
-
-|Name|Type|Optional|Description|
-|:--:|:--:|:-------|:----------|
-|input||No||
-
-
-
-### WDarray
-
-```js
-WDarray(input)
-```
-
-|Name|Type|Optional|Description|
-|:--:|:--:|:-------|:----------|
-|input||No||
-
-
-
-### WDboolean
-
-```js
-WDboolean(input)
-```
-
-|Name|Type|Optional|Description|
-|:--:|:--:|:-------|:----------|
-|input||No||
-
-
-
-### WDchart
-
-```js
-WDchart(box, title)
-```
-
-|Name|Type|Optional|Description|
-|:--:|:--:|:-------|:----------|
-|box||No||
-|title||No||
-
-
-
-### WDdate
-
-```js
-WDdate(input)
-```
-
-|Name|Type|Optional|Description|
-|:--:|:--:|:-------|:----------|
-|input||No||
-
-
-
-### WDdom
-
-```js
-WDdom(input)
-```
-
-|Name|Type|Optional|Description|
-|:--:|:--:|:-------|:----------|
-|input||No||
-
-
-
-### WDfunction
-
-```js
-WDfunction(input)
-```
-
-|Name|Type|Optional|Description|
-|:--:|:--:|:-------|:----------|
-|input||No||
-
-
-
-### WDmain
-
-```js
-WDmain(input)
-```
-
-|Name|Type|Optional|Description|
-|:--:|:--:|:-------|:----------|
-|input||No||
-
-
-
-### WDnull
-
-```js
-WDnull(input)
-```
-
-|Name|Type|Optional|Description|
-|:--:|:--:|:-------|:----------|
-|input||No||
-
-
-
-### WDnumber
-
-```js
-WDnumber(input)
-```
-
-|Name|Type|Optional|Description|
-|:--:|:--:|:-------|:----------|
-|input||No||
-
-
-
-### WDobject
-
-```js
-WDobject(input)
-```
-
-|Name|Type|Optional|Description|
-|:--:|:--:|:-------|:----------|
-|input||No||
-
-
-
-### WDregexp
-
-```js
-WDregexp(input)
-```
-
-|Name|Type|Optional|Description|
-|:--:|:--:|:-------|:----------|
-|input||No||
-
-
-
-### WDtext
-
-```js
-WDtext(input)
-```
-
-|Name|Type|Optional|Description|
-|:--:|:--:|:-------|:----------|
-|input||No||
-
-
-
-### WDtime
-
-```js
-WDtime(input)
-```
-
-|Name|Type|Optional|Description|
-|:--:|:--:|:-------|:----------|
-|input||No||
-
-
-
-### WDundefined
-
-```js
-WDundefined(input)
-```
-
-|Name|Type|Optional|Description|
-|:--:|:--:|:-------|:----------|
-|input||No||
-
+Trigger for events where there is a change in the HTML dataset attribute when used by the library tools.
 
 
 ### wd_apply_getters
@@ -1018,7 +850,7 @@ wd_coord_rmath(e, a, b, d)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|e||No||
+|e|HTML|No|HTML element that has the specific dataset attribute.|
 |a||No||
 |b||No||
 |d||No||
@@ -2111,20 +1943,7 @@ wd_vtype(val)
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<!----------------------------------------------------------------------------->
 
 ## Objects
 
@@ -2136,9 +1955,11 @@ WD(input)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|input||No||
+|input|Any|No|Any valid value.|
 
+It is, in fact, a function that returns the object appropriate to the type of information passed to the function.
 
+This is the same function that the user accesses, but is for internal library use.
 
 ### WDarray
 
@@ -2148,9 +1969,11 @@ WDarray(input)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|input||No||
+|input|Object|No|See [wd_vtype](#wd_vtype).|
 
+Object for array manipulation.
 
+Inherits features from [WDmain](#wdmain).
 
 ### WDboolean
 
@@ -2160,9 +1983,11 @@ WDboolean(input)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|input||No||
+|input|Object|No|See [wd_vtype](#wd_vtype).|
 
+Object for handling booleans.
 
+Inherits resources from [WDmain](#wdmain).
 
 ### WDchart
 
@@ -2185,9 +2010,11 @@ WDdate(input)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|input||No||
+|input|Object|No|See [wd_vtype](#wd_vtype).|
 
+Object for manipulating dates.
 
+Inherits resources from [WDmain](#wdmain).
 
 ### WDdom
 
@@ -2197,9 +2024,11 @@ WDdom(input)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|input||No||
+|input|Object|No|See [wd_vtype](#wd_vtype).|
 
+Object for manipulating HTML elements.
 
+Inherits resources from [WDmain](#wdmain).
 
 ### WDfunction
 
@@ -2209,9 +2038,11 @@ WDfunction(input)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|input||No||
+|input|Object|No|See [wd_vtype](#wd_vtype).|
 
+Object for manipulating functions.
 
+Inherits resources from [WDmain](#wdmain).
 
 ### WDmain
 
@@ -2221,9 +2052,9 @@ WDmain(input)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|input||No||
+|input|Object|No|See [wd_vtype](#wd_vtype).|
 
-
+Object for handling generic values.
 
 ### WDnull
 
@@ -2233,9 +2064,11 @@ WDnull(input)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|input||No||
+|input|Object|No|See [wd_vtype](#wd_vtype).|
 
+Object for handling null values.
 
+Inherits resources from [WDmain](#wdmain).
 
 ### WDnumber
 
@@ -2245,9 +2078,11 @@ WDnumber(input)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|input||No||
+|input|Object|No|See [wd_vtype](#wd_vtype).|
 
+Object for manipulating numbers.
 
+Inherits resources from [WDmain](#wdmain).
 
 ### WDobject
 
@@ -2257,9 +2092,11 @@ WDobject(input)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|input||No||
+|input|Object|No|See [wd_vtype](#wd_vtype).|
 
+Object for manipulating objects.
 
+Inherits resources from [WDmain](#wdmain).
 
 ### WDregexp
 
@@ -2269,9 +2106,11 @@ WDregexp(input)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|input||No||
+|input|Object|No|See [wd_vtype](#wd_vtype).|
 
+Object for handling regular expressions.
 
+Inherits resources from [WDmain](#wdmain).
 
 ### WDtext
 
@@ -2281,9 +2120,11 @@ WDtext(input)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|input||No||
+|input|Object|No|See [wd_vtype](#wd_vtype).|
 
+Object for text manipulation.
 
+Inherits resources from [WDmain](#wdmain).
 
 ### WDtime
 
@@ -2293,9 +2134,11 @@ WDtime(input)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|input||No||
+|input|Object|No|See [wd_vtype](#wd_vtype).|
 
+Object for time manipulation.
 
+Inherits resources from [WDmain](#wdmain).
 
 ### WDundefined
 
@@ -2305,7 +2148,8 @@ WDundefined(input)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|input||No||
+|input|Object|No|See [wd_vtype](#wd_vtype).|
 
+Object for handling undefined values.
 
-
+Inherits resources from [WDmain](#wdmain).
