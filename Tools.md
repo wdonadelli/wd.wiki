@@ -193,7 +193,7 @@ For additional information, access the link related to each tool.
 |[notify](WD-JavaScript-Tools#notify)|null|Function|Issues a notification in the browser.|
 |[send](WD-JavaScript-Tools#send)|Boolean|Function|Tool to execute web requests.|
 |[signal](WD-JavaScript-Tools#signal)|null|Function|Emits a temporary message on the screen.|
-|[test](WD-JS-Number-Tools#test)|Boolean|Function|Checks for acceptable data types.|
+|[test](WD-JS-JavaScript-Tools#test)|Boolean|Function|Checks for acceptable data types.|
 |[toString](WD-JavaScript-Tools#tostring)|String|Function|Returns the textual representation of the element.|
 |[type](WD-JavaScript-Tools#type)|String|Getter|Returns the nature of the value (see [Types](Types#type)).|
 |[valueOf](WD-JavaScript-Tools#valueof)|Number|Function|Returns the numeric representation of the element.|

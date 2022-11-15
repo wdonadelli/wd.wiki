@@ -477,7 +477,7 @@ settingProcedures(e, attr)
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
 |e|HTML|No|HTML element that had the attribute changed.|
-|attr||No|Modified dataset attribute key.|
+|attr|String|No|Modified dataset attribute key.|
 
 Trigger for events where there is a change in the HTML dataset attribute when used by the library tools.
 
@@ -490,10 +490,12 @@ wd_apply_getters(obj, args)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|obj||No||
-|args||No||
+|obj|Object|No|The instance of a [WDmain](#wdmain) object or inherited from it.|
+|args|Array|No|Array with object keys (_string_) defined as getter.|
 
+The function applies the object's _getters_ keys to a given value so that multiple tools are applied in sequence to manipulate the initial value in different ways in a single call.
 
+Returns the value after all manipulations that were possible to perform.
 
 ### wd_array_add
 
@@ -503,10 +505,10 @@ wd_array_add(array, values)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|array||No||
-|values||No||
+|array|Array|No|Original array to be manipulated.|
+|values|Array|No|List containing the values to be added to the informed array.|
 
-
+Adds items to an array from a list of values and returns the returns.
 
 ### wd_array_cells
 
@@ -516,10 +518,10 @@ wd_array_cells(matrix, values)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|matrix||No||
-|values||No||
+|matrix|Array|No|Multidimensional array of type row:column.|
+|values|Array|No|Array containing addresses of type _row:column_ (_String_) that represent the range to be captured.|
 
-
+Captures values in a multidimensional array from their addresses and returns a list containing the specified cells.
 
 ### wd_array_check
 
@@ -529,10 +531,10 @@ wd_array_check(array, values)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|array||No||
-|values||No||
+|array|Array|No|Array to be checked.|
+|values|Array|No|Array with the values to be compared.|
 
-
+Compares values between two lists and returns true if all items in a list are present in the list to be checked. Otherwise, it returns false.
 
 ### wd_array_count
 
@@ -542,10 +544,10 @@ wd_array_count(array, value)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|array||No||
-|value||No||
+|array|Array|No|Array to be checked.|
+|value|Any|No|Value to be verified.|
 
-
+Checks and returns the number of times a given value appears in the array.
 
 ### wd_array_csv
 
@@ -555,9 +557,9 @@ wd_array_csv(array)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|array||No||
+|array|Array|No|A multidimensional array of type row x column.|
 
-
+Transforms the multidimensional array into a table (_string_) of type CSV with columns separated by tabs and rows by line breaks.
 
 ### wd_array_del
 
@@ -567,10 +569,10 @@ wd_array_del(array, values)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|array||No||
-|values||No||
+|array|Array|No|Array to be checked.|
+|values|Array|No|List with the values to be removed from the array.|
 
-
+Compares and removes array items from a list and returns it.
 
 ### wd_array_item
 
@@ -580,9 +582,10 @@ wd_array_item(array, i)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|array||No||
-|i||No||
+|array|Array|No|Array to be checked.|
+|i|Number|No|Index of the value to return.|
 
+Number representing the index of the array with the value to be returned. If a finite number is not informed, the number of items in the array will be returned. If a negative number is provided, the reference will be made in reverse order (-1 represents the last item, -2 the second to last...).
 
 
 ### wd_array_rpl
@@ -1969,7 +1972,7 @@ WDarray(input)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|input|Object|No|See [wd_vtype](#wd_vtype).|
+|input|Object|No|See [wd_vtype](#wd_vtype) and [WD](#wd) functions and the [WDmain](#wdmain) obejct.|
 
 Object for array manipulation.
 
@@ -1983,7 +1986,7 @@ WDboolean(input)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|input|Object|No|See [wd_vtype](#wd_vtype).|
+|input|Object|No|See [wd_vtype](#wd_vtype) and [WD](#wd) functions and the [WDmain](#wdmain) obejct.|
 
 Object for handling booleans.
 
@@ -2010,7 +2013,7 @@ WDdate(input)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|input|Object|No|See [wd_vtype](#wd_vtype).|
+|input|Object|No|See [wd_vtype](#wd_vtype) and [WD](#wd) functions and the [WDmain](#wdmain) obejct.|
 
 Object for manipulating dates.
 
@@ -2024,7 +2027,7 @@ WDdom(input)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|input|Object|No|See [wd_vtype](#wd_vtype).|
+|input|Object|No|See [wd_vtype](#wd_vtype) and [WD](#wd) functions and the [WDmain](#wdmain) obejct.|
 
 Object for manipulating HTML elements.
 
@@ -2038,7 +2041,7 @@ WDfunction(input)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|input|Object|No|See [wd_vtype](#wd_vtype).|
+|input|Object|No|See [wd_vtype](#wd_vtype) and [WD](#wd) functions and the [WDmain](#wdmain) obejct.|
 
 Object for manipulating functions.
 
@@ -2052,9 +2055,11 @@ WDmain(input)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|input|Object|No|See [wd_vtype](#wd_vtype).|
+|input|Object|No|An object containing the _value_ keys, which contain the value worked by the tool; _type_, which informs the type of information; and _input_, which holds the original value.|
+|
 
 Object for handling generic values.
+
 
 ### WDnull
 
@@ -2064,7 +2069,7 @@ WDnull(input)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|input|Object|No|See [wd_vtype](#wd_vtype).|
+|input|Object|No|See [wd_vtype](#wd_vtype) and [WD](#wd) functions and the [WDmain](#wdmain) obejct.|
 
 Object for handling null values.
 
@@ -2078,7 +2083,7 @@ WDnumber(input)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|input|Object|No|See [wd_vtype](#wd_vtype).|
+|input|Object|No|See [wd_vtype](#wd_vtype) and [WD](#wd) functions and the [WDmain](#wdmain) obejct.|
 
 Object for manipulating numbers.
 
@@ -2092,7 +2097,7 @@ WDobject(input)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|input|Object|No|See [wd_vtype](#wd_vtype).|
+|input|Object|No|See [wd_vtype](#wd_vtype) and [WD](#wd) functions and the [WDmain](#wdmain) obejct.|
 
 Object for manipulating objects.
 
@@ -2106,7 +2111,7 @@ WDregexp(input)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|input|Object|No|See [wd_vtype](#wd_vtype).|
+|input|Object|No|See [wd_vtype](#wd_vtype) and [WD](#wd) functions and the [WDmain](#wdmain) obejct.|
 
 Object for handling regular expressions.
 
@@ -2120,7 +2125,7 @@ WDtext(input)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|input|Object|No|See [wd_vtype](#wd_vtype).|
+|input|Object|No|See [wd_vtype](#wd_vtype) and [WD](#wd) functions and the [WDmain](#wdmain) obejct.|
 
 Object for text manipulation.
 
@@ -2134,7 +2139,7 @@ WDtime(input)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|input|Object|No|See [wd_vtype](#wd_vtype).|
+|input|Object|No|See [wd_vtype](#wd_vtype) and [WD](#wd) functions and the [WDmain](#wdmain) obejct.|
 
 Object for time manipulation.
 
@@ -2148,7 +2153,7 @@ WDundefined(input)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|input|Object|No|See [wd_vtype](#wd_vtype).|
+|input|Object|No|See [wd_vtype](#wd_vtype) and [WD](#wd) functions and the [WDmain](#wdmain) obejct.|
 
 Object for handling undefined values.
 

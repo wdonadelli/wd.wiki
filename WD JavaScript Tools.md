@@ -249,7 +249,7 @@ c.test("+text") /* returns true */
 function dueDate(input) {
 	let value = wd(input);
 	if (!value.test("+date")) {
-		console.log("Please provide a future date!")
+		console.log("Please provide a future date!");
 		return false;
 	}
 	/* ... */
