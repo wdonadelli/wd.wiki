@@ -596,11 +596,11 @@ wd_array_rpl(array, item, value)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|array||No||
-|item||No||
-|value||No||
+|array|Array|No|Array to be checked.|
+|item|Any|No|Item to be replaced.|
+|value|Any|No|Replacement item.|
 
-
+Replaces array items with a new value and returns it.
 
 ### wd_array_search
 
@@ -610,10 +610,10 @@ wd_array_search(array, value)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|array||No||
-|value||No||
+|array|Array|No|Array to be checked.|
+|value|Any|No|Value to find.|
 
-
+Returns a list of all indexes whose specified value was found, if not found, returns null.
 
 ### wd_array_sort
 
@@ -623,9 +623,9 @@ wd_array_sort(array)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|array||No||
+|array|Array|No|Array to be sorted.|
 
-
+Sorts the array items and returns it.
 
 ### wd_array_tgl
 
@@ -635,10 +635,10 @@ wd_array_tgl(array, values)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|array||No||
-|values||No||
+|array|Array|No|Array to be checked.|
+|values|Array|No|List of items to toggle.|
 
-
+Toggles the existence of the specified items in the array by returning it.
 
 ### wd_array_unique
 
@@ -648,9 +648,9 @@ wd_array_unique(array)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|array||No||
+|array|Array|No|Array to be checked.|
 
-
+Removes repeated items from the array.
 
 ### wd_bytes
 
@@ -660,9 +660,9 @@ wd_bytes(value)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|value||No||
+|value|Number|No|Number of bytes.|
 
-
+Returns the value in byte naming (_TB_, _GB_, _MB_, _kB_, _B_) (_String_).
 
 ### wd_coord_adjust
 
@@ -672,11 +672,25 @@ wd_coord_adjust(x, y, z)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|x||No||
-|y||No||
-|z||No||
+|x|Array|No|List with coordinates in x.|
+|y|Array|Yes|List with coordinates in y.|
+|z|Array|Yes|List with coordinates in z.|
 
+Returns an object with keys:
 
+- _x_: list of numerical values in x;
+- _y_: list of numeric values in y, if any, or null;
+- _z_: list of numeric values in z, if any, or null; and
+- _lenght_: indicates the number of numerical values in each list, if greater than zero.
+
+To form a coordinate (_x_, _y_, _z_), all indexes of the lists must be finite numerical values. If any index does not fit the requirement, it will not form a coordinate.
+
+It will return null if a coordinate has not been formed (_length_ equal to zero).
+
+```js
+wd_coord_adjust([10, 20, 30], ["a", 1, 2]);
+/* returns {x: [20, 30], y: [1, 2], z: null, length: 2} */
+```
 
 ### wd_coord_avg
 
@@ -686,9 +700,9 @@ wd_coord_avg(x)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|x||No||
+|x|Array|No|List of finite numeric values.|
 
-
+Returns the average of the values, or null if there are no finite numbers.
 
 ### wd_coord_compare
 
@@ -698,9 +712,9 @@ wd_coord_compare(x, y, list)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|x||No||
-|y||No||
-|list||No||
+|x|Array|No|List of identifiers (_String_).|
+|y|Array|No|List of finite numbers representing identifiers.|
+|list|Boolean|No|Defines the return type: list (`true`) or object.|
 
 
 
