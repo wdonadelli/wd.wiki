@@ -239,7 +239,7 @@ data_wdOutput(e, load)
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
 |e|HTML|No|HTML element that has the specific dataset attribute.|
-|load||No||
+|load|Boolean|No||
 
 Controls the tool linked to the `data-wd-output` attribute.
 
@@ -714,9 +714,41 @@ wd_coord_compare(x, y, list)
 |:--:|:--:|:-------|:----------|
 |x|Array|No|List of identifiers (_String_).|
 |y|Array|No|List of finite numbers representing identifiers.|
-|list|Boolean|No|Defines the return type: list (`true`) or object.|
+|list|Boolean|Yes|Defines the return type: list (`true`) or object (default).|
+
+Groups and analyzes data from a list, returning an object (or a list) containing statistical information about the data, or null if there is inadequate information.
+
+The returned information has the following characteristics:
+
+|Key|Description|
+|:-:|:----------|
+|amt|Informs the number of items.|
+|occ|Reports the number of occurrences of the item.|
+|avg|Reports the average of the item.|
+|per|Informs the percentage of the item.|
+|sum|Total number of items (only if list argument is true).|
 
 
+```js
+let x = ["A", "B", "C", "B"];
+let y = [1, 3, 5, 3];
+wd_coord_compare(x, y);
+/* returns {
+	A: {amt:1, occ:1, avg:1, per:0.08333333333333333},
+	B: {amt:6, occ:2, avg:3, per:0.5},
+	C: {amt:5, occ:1, avg:5, per:0.4166666666666667}
+} */
+
+wd_coord_compare(x, y, true);
+/* returns {
+	sum: 12,
+	x:   ["A", "B", "C"],
+	amt: [1, 6, 5],
+	avg: [1, 3, 5],
+	occ: [1, 2, 1],
+	per: [0.08333333333333333, 0.5, 0.4166666666666667]
+} */
+```
 
 ### wd_coord_continuous
 
@@ -726,10 +758,32 @@ wd_coord_continuous(xcoord, func, delta)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|xcoord||No||
-|func||No||
-|delta||No||
+|xcoord|Array|No|List of values for the x-axis.|
+|func|Function|No|Function that defines the y axis.|
+|delta|Number|Yes|Increment in _x_.|
 
+Defines a data set (_x_, _y_) from a list (_x_), a function (_y_) and an increment (_delta_), returning an object containing the data set, or null in case of inadequate information.
+
+```js
+function two(x) {return 2*x;}
+
+let x = [1, 2, 3];
+
+wd_coord_continuous(x, two);
+/* returns {
+	x: [1, 1.6666666666666665, 2.333333333333333, 2.9999999999999996, 3],
+	y: [2, 3.333333333333333,  4.666666666666666, 5.999999999999999,  6]
+}
+
+delta = (max - min)/lenght = (3 - 1)/3 = 0.666666666...
+*/
+
+wd_coord_continuous(x, two, 0.5));
+/* returns {
+	x: [1, 1.5, 2, 2.5, 3],
+	y: [2, 3,   4, 5,   6]
+} */
+```
 
 
 ### wd_coord_deviation
@@ -740,10 +794,16 @@ wd_coord_deviation(x, ref)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|x||No||
-|ref||No||
+|x|Array|No|List of data to be analyzed.|
+|ref|Array/Number|No|Reference to analyze the deviation.|
 
+Returns the standard deviation (Number) from a set of data (_x_, _y_) or a reference value, or null in case of inadequate information.
 
+```js
+wd_coord_deviation([1, 2, 3], 2); //returns 0.816496580927726
+
+wd_coord_deviation([1, 2, 3], [1.2, 2.3, 2.9]); //returns 0.2160246899469286
+```
 
 ### wd_coord_harm
 
@@ -753,9 +813,9 @@ wd_coord_harm(x)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|x||No||
+|x|Array|No|Data set to be analyzed.|
 
-
+Returns the harmonic mean (Number) of the data set, or null in case of inadequate information.
 
 ### wd_coord_least_squares
 
@@ -765,8 +825,8 @@ wd_coord_least_squares(x, y)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|x||No||
-|y||No||
+|x|Array|No||
+|y|Array|No||
 
 
 
@@ -778,9 +838,11 @@ wd_coord_limits(x)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|x||No||
+|x|Array|No|Data set to be analyzed.|
 
-
+```js
+wd_coord_limits([1, 2, 3]); //returns {min: 1, max: 3}
+```
 
 ### wd_coord_med
 
@@ -790,7 +852,7 @@ wd_coord_med(x)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|x||No||
+|x|Array|No|Data set to be analyzed.|
 
 
 
@@ -802,10 +864,23 @@ wd_coord_product(x, nx)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|x||No||
-|nx||No||
+|x|Array|No||
+|nx|Number|No|Data set to be analyzed.|
 
 
+```js
+wd_coord_product([1, 2, 3], 1);
+/* returns {
+	value: 6, // 1¹ * 2¹ * 3¹
+	lenght: 3
+} */
+
+wd_coord_product([1, 2, 3], 2);
+/* returns {
+	value: 36, // 1² * 2² * 3²
+	lenght: 3
+} */
+```
 
 ### wd_coord_ravg
 
@@ -815,8 +890,19 @@ wd_coord_ravg(x, y)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|x||No||
-|y||No||
+|x|Array|No||
+|y|Array|No||
+
+
+|Key|Description|
+|:-:|:----------|
+|a||
+|b||
+|d||
+|e||
+|f||
+|m||
+
 
 
 
@@ -828,8 +914,8 @@ wd_coord_rexp(x, y)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|x||No||
-|y||No||
+|x|Array|No||
+|y|Array|No||
 
 
 
@@ -841,8 +927,8 @@ wd_coord_rgeo(x, y)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|x||No||
-|y||No||
+|x|Array|No||
+|y|Array|No||
 
 
 
@@ -854,8 +940,8 @@ wd_coord_rlin(x, y)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|x||No||
-|y||No||
+|x|Array|No||
+|y|Array|No||
 
 
 
@@ -867,11 +953,19 @@ wd_coord_rmath(e, a, b, d)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|e|HTML|No|HTML element that has the specific dataset attribute.|
-|a||No||
-|b||No||
-|d||No||
+|e|String|No||
+|a|Number|No||
+|b|Number|No||
+|d|Number|No||
 
+
+```js
+let e = "y = a + b";
+
+wd_coord_rmath(e, 1, 3, 0); //returns y = 1.00 + 3.00
+
+wd_coord_rmath(e, 1, 3, 2); //returns y = 1.00 + 3.00 ± 2.00
+```
 
 
 ### wd_coord_rsum
@@ -882,8 +976,8 @@ wd_coord_rsum(x, y)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|x||No||
-|y||No||
+|x|Array|No||
+|y|Array|No||
 
 
 
@@ -895,10 +989,16 @@ wd_coord_setter(x, f)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|x||No||
-|f||No||
+|x|Array|No||
+|f|Function|No||
 
+```js
+function two(x) {return 2*x;}
 
+let x = [1, 2, 3];
+
+wd_coord_setter(x, two); // returns [2, 4, 6]
+```
 
 ### wd_coord_sum
 
@@ -908,14 +1008,31 @@ wd_coord_sum(x, nx, y, ny, z, nz)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|x||No||
-|nx||No||
-|y||No||
-|ny||No||
-|z||No||
-|nz||No||
+|x|Number|No||
+|nx|Number|No||
+|y|Number|Yes||
+|ny|Number|Yes||
+|z|Number|Yes||
+|nz|Number|Yes||
 
 
+```js
+wd_coord_sum([1, 2, 3], 2);
+/* returns {
+	value: 14, //1² + 2² + 3²
+	length: 3
+} */
+wd_coord_sum([1, 2, 3], 2, [4, 5, 6], 3);
+/* returns {
+	value: 2508, //(1² * 4³) + (2² * 5³) + (3² * 6³)
+	length: 3
+} */
+wd_coord_sum([1, 2, 3], 2, [4, 5, 6], 3, [7, 8, 9], 1);
+/* returns {
+	value: 21944, //(1² * 4³ * 7¹) + (2² * 5³ * 8¹) + (3² * 6³ * 9¹)
+	length: 3
+} */
+```
 
 ### wd_copy
 
@@ -1696,6 +1813,16 @@ wd_signal(title, text)
 |text||No||
 
 
+### wd_str_date
+
+```js
+wd_str_date(val)
+```
+
+|Name|Type|Optional|Description|
+|:--:|:--:|:-------|:----------|
+|val||No||
+
 
 ### wd_str_now
 
@@ -2017,7 +2144,7 @@ WDchart(box, title)
 |box||No||
 |title||No||
 
-
+<!-- FIXME -->
 
 ### WDdate
 
@@ -2046,6 +2173,20 @@ WDdom(input)
 Object for manipulating HTML elements.
 
 Inherits resources from [WDmain](#wdmain).
+
+### WDform
+
+```js
+WDform(elem)
+```
+
+|Name|Type|Optional|Description|
+|:--:|:--:|:-------|:----------|
+|elem|HTML|No|Element to be checked.|
+
+<!-- FIXME -->
+
+
 
 ### WDfunction
 
