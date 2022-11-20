@@ -825,10 +825,10 @@ wd_coord_least_squares(x, y)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|x|Array|No||
-|y|Array|No||
+|x|Array|No|X-axis data set.|
+|y|Array|No|Y-axis data set.|
 
-
+Applies the method of least squares (linear fit) to a set of data (_x_, _y_) and returns an object containing the constants _a_ and _b_ of the line _y = ax + b_, or null in case of inadequate information.
 
 ### wd_coord_limits
 
@@ -839,6 +839,8 @@ wd_coord_limits(x)
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
 |x|Array|No|Data set to be analyzed.|
+
+Analyzes the dataset and returns an object containing information about the largest (_max_ key) and smallest (_min_ key) value of the set, or null in case of inadequate information.
 
 ```js
 wd_coord_limits([1, 2, 3]); //returns {min: 1, max: 3}
@@ -854,7 +856,7 @@ wd_coord_med(x)
 |:--:|:--:|:-------|:----------|
 |x|Array|No|Data set to be analyzed.|
 
-
+Parses a set of data and returns (Number) the median of the set, or null in case of inadequate information.
 
 ### wd_coord_product
 
@@ -864,9 +866,10 @@ wd_coord_product(x, nx)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|x|Array|No||
-|nx|Number|No|Data set to be analyzed.|
+|x|Array|No|Data set to be analyzed.|
+|nx|Number|No|Power exponent.|
 
+Analyzes the data set and returns (Number) the product of the items in the set applying the indicated power to each element, or null in case of inadequate information.
 
 ```js
 wd_coord_product([1, 2, 3], 1);
