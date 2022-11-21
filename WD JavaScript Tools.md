@@ -307,11 +307,22 @@ a.valueOf();  /* returns 38400 */
 wd.copy(text)
 ```
 
-The _copy_ method is intended to record information to the clipboard. Returns the copied value. It only works upon user interaction.
-
 |Argument|Type|Mandatory|Description|
 |:------:|:--:|:-------:|:----------|
 |`text`|Any|No|Information to be recorded in the clipboard.|
+
+The _copy_ method is intended to record information to the clipboard. Returns false if the tool used does not exist and true otherwise.
+
+**It only works upon user interaction!**
+
+About the argument:
+
+- if undefined, it will copy whatever is selected;
+- if null, it will copy a blank String;
+- if an HTML element, copy its content;
+- if it is an array or object, it will copy in JSON format; or
+- will copy what is informed.
+
 
 ### device
 
