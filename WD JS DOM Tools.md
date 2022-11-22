@@ -505,6 +505,75 @@ list.page(1, -1);  /* Displays items from 0 to 7 (all) */
 list.page(1, 1/4); /* Displays items from 2 to 3 (size = 1/4*8 => 2) */
 ```
 
+# read
+
+```js
+wd(html).read(call, mode)
+```
+
+|Name|Type|Optional|Description|
+|:--:|:--:|:-------|:----------|
+|elem|HTML|No|HTML element for file selection (_input:file_).|
+|call|Function|No|Function to be called after loading the information.|
+|mode|String|Yes|Type of information to be captured.|
+
+It reads the files informed in the form field and, **after loading**, calls the specified function that will receive data from **each file individually**.
+
+The _mode_ argument accepts the following options:
+
+|Option|Description|
+|:----:|:----------|
+|text|Returns data from the file according to the [readAsText](https://developer.mozilla.org/en-US/docs/Web/API/FileReader/readAsText) method.|
+|url|Returns data from the file according to the [readAsDataURL](https://developer.mozilla.org/en-US/docs/Web/API/FileReader/readAsDataURL) method.|
+|binary|Returns data from the file according to the [readAsBinaryString](https://developer.mozilla.org/en-US/docs/Web/API/FileReader/readAsBinaryString) method.|
+|buffer|Returns data from the file according to the [readAsArrayBuffer](https://developer.mozilla.org/en-US/docs/Web/API/FileReader/readAsArrayBuffer) method.|
+
+If the _mode_ argument is not given, the way to capture the information will be decided by the MIME type assigned to the file:
+
+|MIME Type|Mode|
+|:-------:|:--:|
+|text|text|
+|audio|url|
+|image|url|
+|video|url|
+|Others|binary|
+
+The function will receive an object containing the following information about the file:
+
+|Key|Description|
+|:-:|:--:|
+|elem|HTML form element where the file was informed.|
+|item|File index within the file list ([FileList](https://developer.mozilla.org/en-US/docs/Web/API/FileList)).|
+|length|Total selected files ([FileList](https://developer.mozilla.org/en-US/docs/Web/API/FileList)).|
+|name|File name ([File](https://developer.mozilla.org/en-US/docs/Web/API/File)).|
+|size|File size ([File](https://developer.mozilla.org/en-US/docs/Web/API/File)).|
+|type|MIME Type value of the file ([File](https://developer.mozilla.org/en-US/docs/Web/API/File)).|
+|lastModified|Modified date ([File](https://developer.mozilla.org/en-US/docs/Web/API/File)).|
+|data|Captured file information.|
+
+```html
+<input type="file" id="file" onchange="showFile" />
+
+<textarea id="text"></textarea>
+
+<img id="image" />
+```
+
+```js
+function showFile() {
+
+	wd.$("#file").read(function(x){
+
+		let type  = x.type.split("/")[0];
+		if (type === "image")
+			wd.$("#image").item(0).src = x.data;
+		else if (type === "text")
+			wd.$("#text").item(0).value = x.data;
+		return;
+	});
+}
+```
+
 ## repeat
 
 ```js

@@ -161,6 +161,7 @@ For additional information, access the link related to each tool.
 |[load](WD-JS-DOM-Tools#load)|AUTO|Function|Transforms textual HTML content into an HTML object and adds it to the specified element (similar to _innerHTML_).|
 |[nav](WD-JS-DOM-Tools#nav)|AUTO|Function|Defines display, hide, and navigation actions for elements.|
 |[page](WD-JS-DOM-Tools#page)|AUTO|Function|Defines a sequential range of child elements to display.|
+|[read](WD-JS-DOM-Tools#read)|AUTO|Function|Read the contents of files.|
 |[repeat](WD-JS-DOM-Tools#repeat)|AUTO|Function|Clones child elements from a reference list.|
 |[run](WD-JS-DOM-Tools#run)|AUTO|Function|It loops through all specified elements and runs a defined script.
 |[set](WD-JS-DOM-Tools#set)|AUTO|Function|Sets attributes or performs methods to group elements.|

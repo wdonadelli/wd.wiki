@@ -1759,6 +1759,53 @@ wd_primes(limit, decimal)
 
 
 
+### wd_read
+
+```js
+wd_read(elem, call, mode)
+```
+
+|Name|Type|Optional|Description|
+|:--:|:--:|:-------|:----------|
+|elem|HTML|No|HTML element for file selection (_input:file_).|
+|call|Function|No|Function to be called after loading the information.|
+|mode|String|Yes|Type of information to be captured.|
+
+It reads the files informed in the form field and, **after loading**, calls the specified function that will receive data from **each file individually**.
+
+The _mode_ argument accepts the following options:
+
+|Option|Description|
+|:----:|:----------|
+|text|Returns data from the file according to the [readAsText](https://developer.mozilla.org/en-US/docs/Web/API/FileReader/readAsText) method.|
+|url|Returns data from the file according to the [readAsDataURL](https://developer.mozilla.org/en-US/docs/Web/API/FileReader/readAsDataURL) method.|
+|binary|Returns data from the file according to the [readAsBinaryString](https://developer.mozilla.org/en-US/docs/Web/API/FileReader/readAsBinaryString) method.|
+|buffer|Returns data from the file according to the [readAsArrayBuffer](https://developer.mozilla.org/en-US/docs/Web/API/FileReader/readAsArrayBuffer) method.|
+
+If the _mode_ argument is not given, the way to capture the information will be decided by the MIME type assigned to the file:
+
+|MIME Type|Mode|
+|:-------:|:--:|
+|text|text|
+|audio|url|
+|image|url|
+|video|url|
+|Others|binary|
+
+The function will receive an object containing the following information about the file:
+
+|Key|Description|
+|:-:|:--:|
+|elem|HTML form element where the file was informed.|
+|item|File index within the file list ([FileList](https://developer.mozilla.org/en-US/docs/Web/API/FileList)).|
+|length|Total selected files ([FileList](https://developer.mozilla.org/en-US/docs/Web/API/FileList)).|
+|name|File name ([File](https://developer.mozilla.org/en-US/docs/Web/API/File)).|
+|size|File size ([File](https://developer.mozilla.org/en-US/docs/Web/API/File)).|
+|type|MIME Type value of the file ([File](https://developer.mozilla.org/en-US/docs/Web/API/File)).|
+|lastModified|Modified date ([File](https://developer.mozilla.org/en-US/docs/Web/API/File)).|
+|data|Captured file information.|
+
+
 ### wd_replace_all
 
 ```js
