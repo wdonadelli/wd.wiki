@@ -513,7 +513,6 @@ wd(html).read(call, mode)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|elem|HTML|No|HTML element for file selection (_input:file_).|
 |call|Function|No|Function to be called after loading the information.|
 |mode|String|Yes|Type of information to be captured.|
 
@@ -541,7 +540,7 @@ If the _mode_ argument is not given, the way to capture the information will be 
 The function will receive an object containing the following information about the file:
 
 |Key|Description|
-|:-:|:--:|
+|:-:|:----------|
 |elem|HTML form element where the file was informed.|
 |item|File index within the file list ([FileList](https://developer.mozilla.org/en-US/docs/Web/API/FileList)).|
 |length|Total selected files ([FileList](https://developer.mozilla.org/en-US/docs/Web/API/FileList)).|
