@@ -505,7 +505,7 @@ list.page(1, -1);  /* Displays items from 0 to 7 (all) */
 list.page(1, 1/4); /* Displays items from 2 to 3 (size = 1/4*8 => 2) */
 ```
 
-# read
+## read
 
 ```js
 wd(html).read(call, mode)
