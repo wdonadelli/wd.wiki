@@ -9,6 +9,15 @@ This documentation describes the functions, objects, variables, and internal con
 
 ## Constants
 
+### wd_counter_control
+
+Object that controls the number of procedures in execution.
+
+|Key|Type|Description|
+|:-:|:--:|:----------|
+|load|Integer|Integer that records the number of uploads in progress.|
+|repeat|Integer|Integer that records the number of retries in progress.|
+
 ### wd_js_css
 
 Object containing the CSS styling used by the library.
@@ -17,21 +26,30 @@ Object containing the CSS styling used by the library.
 
 Integer representing the time interval (milliseconds) to perform an action after keyboard event (oninput, onkeyup...).
 
-### wd_modal_window
+### wd_modal_control
 
-HTML element of the modal window.
+Object that controls the modal window and the progress bar opened during file requests and readings. It has the following **methods**:
 
-### wd_request_progress
+|Method|Argument|Description|
+|:----:|:-------|:----------|
+|start|-|Records the start of the procedure and displays the modal window if hidden.|
+|progress|Receives the progress bar value (from zero to one).|Updates the progress bar value.|
+|end|-|Logs the end of the procedure and hides the modal window if it is the last procedure.|
 
-HTML element of the progress bar.
+### wd_signal_control
 
-### wd_signal_block
+Object that controls the display of message boxes.
 
-HTML element of the message container (signal).
+It has the _open_ method that has the function of rendering a message box:
 
-### wd_style_block
+```js
+wd_signal_control.open(message, title)
+```
 
-HTML element to define styling (`<style>`).
+|Name|Type|Optional|Description|
+|:--:|:--:|:-------|:----------|
+|message|Any|No|Message content.|
+|title|Any|Yes|Message title.|
 
 ### wd_version
 
@@ -44,18 +62,6 @@ String that records the library version.
 ### wd_device_controller
 
 String that registers the device type (desktop/mobile).
-
-### wd_load_counter
-
-Integer that records the number of uploads in progress.
-
-### wd_repeat_counter
-
-Integer that records the number of retries in progress.
-
-### wd_request_counter
-
-Integer that records the number of requests in progress.
 
 <!----------------------------------------------------------------------------->
 
@@ -1848,19 +1854,6 @@ wd_set_date(date, d, m, y)
 |d||No||
 |m||No||
 |y||No||
-
-
-
-### wd_signal
-
-```js
-wd_signal(title, text)
-```
-
-|Name|Type|Optional|Description|
-|:--:|:--:|:-------|:----------|
-|title||No||
-|text||No||
 
 
 ### wd_str_date

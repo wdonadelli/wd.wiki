@@ -66,7 +66,8 @@ If you want to follow the evolution of the project, you can consult the previous
 #### wd4.js v4.1.0
 
 - Creation of the static method [copy](WD-JavaScript-Tools#copy) (experimental);
-- Creation of the [csv](WD-JS-Array-Tools#csv) attribute for array-type information; and
-- Creation of shared [test](WD-JavaScript-Tools#test) method to be used with any type of data (previously it only worked with [numbers](WD-JS-Number-Tools#test)).
+- Creation of the [csv](WD-JS-Array-Tools#csv) attribute for array-type information;
+- Creation of shared [test](WD-JavaScript-Tools#test) method to be used with any type of data (previously it only worked with [numbers](WD-JS-Number-Tools#test)); and
+- Creation of the [read](WD-JS-DOM-Tools#read) method for interactions with the DOM.
 
 
