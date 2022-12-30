@@ -687,7 +687,7 @@ The parameter attempts to describe the type of icon to be displayed, if availabl
 |wd-itemize-subitem|No|Subdivide a paragraph subdivision (third level).|
 |wd-itemize-none|No|Ignores paragraph itemization.|
 
-Enumerates the child paragraphs (`p`) of a container, adding an integer at the beginning of the paragraph text showing its sequentiality. See [wd-read](WD-CSS-Style-Properties#read).
+Enumerates the child paragraphs (`p`) of a container, adding an integer at the beginning of the paragraph text showing its sequentiality (see [wd-read](WD-CSS-Style-Properties#read)):
 
 ```html
 <div class="wd-itemize">
@@ -738,7 +738,7 @@ To split a subparagraph, add the `wd-itemize-subitem` attribute to the paragraph
 
 ### itemize and read
 
-When using the [wd-read](#read) attribute tables (_caption_ element), figures (_figcaption_ element) and headers (_h3-5_ elements) are numbered automatically.
+When using the [wd-read](#read) attribute, tables (_caption_ element), figures (_figcaption_ element) and headers (_h3-5_ elements) are numbered automatically.
 
 The `wd-itemize-none` attribute will also work to ignore the numbering of items itemized by the [wd-read](#read) attribute.
 
@@ -748,8 +748,8 @@ You can change the default label value per custom style sheet by setting the `--
 
 ```css
 :root {
-	--var-itemize-table:  "Table Label ";
-	--var-itemize-figure: "Figure Label ";
+	--var-itemize-table:  "Table Label";
+	--var-itemize-figure: "Figure Label";
 }
 ```
 
@@ -1113,7 +1113,7 @@ The styling inside the container that receives the attribute is represented by t
 |h3|Defines a chapter for the document.|First level.|
 |h4|Defines subdivisions for the document chapter.|Second level.|
 |h5|Defines subdivisions for the document chapter.|Third level.|
-|h6|Defines subdivisions for the document chapter.|without numbering.|
+|h6|Defines subdivisions for the document chapter.|Without numbering.|
 |table/caption|Defines a table and its label.|See [wd-itemize](#itemize-and-read).|
 |blockquote|Defines a long quote.|Without numbering.|
 |figure/figcaption|Defines the container for the image and its label.|See [wd-itemize](#itemize-and-read).|
@@ -1127,8 +1127,8 @@ The following elements are automatically numbered (integer) sequentially within 
 |h3|**1** First Level Chapter.|
 |h4|**1.1** Second Level Chapter.|
 |h5|**1.1.1** Third Level Chapter.|
-|caption|**Table - 1: ** Table label.|
-|figcaption|**Figure - 1: ** Figure label.|
+|caption|<b>Table - 1: </b>Table label.|
+|figcaption|<b>Figure - 1: </b>Figure label.|
 
 See the [wd-itmize](#itemize) attribute to enable numbering of paragraphs, bypass automatic itemization of elements, change the default caption of tables and figures, and create subparagraphs.
 
@@ -1150,7 +1150,7 @@ See the [wd-itmize](#itemize) attribute to enable numbering of paragraphs, bypas
 	<h6>Fourth level chapter, unnumbered.</h6>
 
 	<table border="1">
-		<caption>Table description..</caption>
+		<caption>Table description.</caption>
 		<thead><tr><th>Head</th><th>Head</th><th>Head</th></tr></thead>
 		<tbody><tr><td>Body</td><td>Body</td><td>Body</td></tr></tbody>
 	</table>
