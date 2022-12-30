@@ -1127,8 +1127,8 @@ The following elements are automatically numbered (integer) sequentially within 
 |h3|**1** First Level Chapter.|
 |h4|**1.1** Second Level Chapter.|
 |h5|**1.1.1** Third Level Chapter.|
-|caption|<b>Table - 1: </b>Table label.|
-|figcaption|<b>Figure - 1: </b>Figure label.|
+|caption|<b>Table 1 - </b>Table label.|
+|figcaption|<b>Figure 1 - </b>Figure label.|
 
 See the [wd-itmize](#itemize) attribute to enable numbering of paragraphs, bypass automatic itemization of elements, change the default caption of tables and figures, and create subparagraphs.
 
