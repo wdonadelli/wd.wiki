@@ -54,7 +54,9 @@ If you want to follow the evolution of the project, you can consult the previous
 
 #### wd4.css v4.1.0
 
-- Creation of [wd-box](WD-CSS-Style-Properties#box) and [wd-post](WD-CSS-Style-Properties#post) attributes.
+- Creation of [wd-box](WD-CSS-Style-Properties#box) and [wd-post](WD-CSS-Style-Properties#post) attributes;
+- Creation of [wd-itemize-item](WD-CSS-Style-Properties#itemize), [wd-itemize-subitem](WD-CSS-Style-Properties#itemize) and [wd-itemize-none](WD-CSS-Style-Properties#itemize) attributes; and
+- Conceptual change in the [wd-itemize](WD-CSS-Style-Properties#itemize) attribute and addition of itemization and incorporation of other elements in the [wd-read](WD-CSS-Style-Properties#read) attribute;
 
 #### wd4.js v4.0.1
 

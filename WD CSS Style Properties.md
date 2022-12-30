@@ -683,103 +683,74 @@ The parameter attempts to describe the type of icon to be displayed, if availabl
 |Attribute|Child|Obs|
 |:-------:|:---:|:--|
 |wd-itemize|No||
+|wd-itemize-item|No|Subdivide a paragraph (second level).|
+|wd-itemize-subitem|No|Subdivide a paragraph subdivision (third level).|
+|wd-itemize-none|No|Ignores paragraph itemization.|
 
-Itemization occurs for the following child elements:
-
-|Element|Description|
-|:-----:|:----------|
-|p|It is numbered as paragraphs at the beginning of the content, differentiated by chapters (`h3`).|
-|h3|It is numbered as a chapter at the beginning of the content.|
-|caption|It is numbered as a table after the defined or default label (Table), distinguished by chapters.|
-|figcaption|It is numbered as a figure after the defined or default label (Figure), distinguished by chapters.|
-
-The itemization of tables and figures, respectively, presents the label followed by the numbering, the colon character (`:`) and the textual content of the element, _caption_ or _figcaption_.
+Enumerates the child paragraphs (`p`) of a container, adding an integer at the beginning of the paragraph text showing its sequentiality. See [wd-read](WD-CSS-Style-Properties#read).
 
 ```html
-<section class="wd-itemize">
-	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
-
-	<table border="1">
-		<caption>My caption.</caption>
-		<thead><tr><th>Head</th><th>Head</th><th>Head</th></tr></thead>
-		<tbody><tr><td>Body</td><td>Body</td><td>Body</td></tr></tbody>
-	</table>
-
-	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
-
-	<figure>
-		<img src="xxxxx.png" alt="Exemplary figure." />
-		<figcaption>My figcaption.</figcaption>
-	</figure>
-
-	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
-
-	<table border="1">
-		<caption>My caption.</caption>
-		<thead><tr><th>Head</th><th>Head</th><th>Head</th></tr></thead>
-		<tbody><tr><td>Body</td><td>Body</td><td>Body</td></tr></tbody>
-	</table>
-
-	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
-
-	<figure>
-		<img src="xxxxx.png" alt="Exemplary figure." />
-		<figcaption>My figcaption.</figcaption>
-	</figure>
-
-	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
-
-</section>
+<div class="wd-itemize">
+	<p>Paragraph 1.</p>
+	<p>Paragraph 2.</p>
+	<p>Paragraph 3.</p>
+</div>
 ```
+
+To ignore paragraph itemization, use the `wd-itemize-none` attribute:
+
+```html
+<div class="wd-itemize">
+	<p>Paragraph 1.</p>
+	<p class="wd-itemize-none">Paragraph.</p>
+	<p>Paragraph 2.</p>
+</div>
+```
+
+To add a subdivision to the paragraph, you need to use the `wd-itemize-item` attribute after a paragraph:
+
+```html
+<div class="wd-itemize">
+	<p>Paragraph 1.</p>
+	<p>Paragraph 2.</p>
+	<p class="wd-itemize-item">Paragraph 2.1.</p>
+	<p class="wd-itemize-item">Paragraph 2.2.</p>
+	<p class="wd-itemize-item">Paragraph 2.3.</p>
+	<p>Paragraph 3.</p>
+</div>
+```
+
+To split a subparagraph, add the `wd-itemize-subitem` attribute to the paragraph following the one containing the `wd-itemize-item` attribute:
+
+```html
+<div class="wd-itemize">
+	<p>Paragraph 1.</p>
+	<p>Paragraph 2.</p>
+	<p class="wd-itemize-item">Paragraph 2.1.</p>
+	<p class="wd-itemize-item">Paragraph 2.2.</p>
+	<p class="wd-itemize-subitem">Paragraph 2.2.1.</p>
+	<p class="wd-itemize-subitem">Paragraph 2.2.2.</p>
+	<p class="wd-itemize-subitem">Paragraph 2.2.3.</p>
+	<p class="wd-itemize-item">Paragraph 2.3.</p>
+	<p>Paragraph 3.</p>
+</div>
+```
+
+### itemize and read
+
+When using the [wd-read](#read) attribute tables (_caption_ element), figures (_figcaption_ element) and headers (_h3-5_ elements) are numbered automatically.
+
+The `wd-itemize-none` attribute will also work to ignore the numbering of items itemized by the [wd-read](#read) attribute.
+
+Figures and tables numbered by the [wd-read](#read) attribute are displayed by adding the words _Figure_ and _Table_ at the beginning of the text of the _figcaption_ and _caption_ elements, respectively.
 
 You can change the default label value per custom style sheet by setting the `--var-itemize-table` and `--var-itemize-figure` variables as appropriate within the `root` scope:
 
-```html
-<style>
+```css
 :root {
-	--var-itemize-table:  "Table Label";
-	--var-itemize-figure: "Figure Label";
+	--var-itemize-table:  "Table Label ";
+	--var-itemize-figure: "Figure Label ";
 }
-</style>
-
-<section class="wd-itemize">
-	<h3>My Chapter</h3>
-
-	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
-
-	<table border="1">
-		<caption>My caption.</caption>
-		<thead><tr><th>Head</th><th>Head</th><th>Head</th></tr></thead>
-		<tbody><tr><td>Body</td><td>Body</td><td>Body</td></tr></tbody>
-	</table>
-
-	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
-
-	<figure>
-		<img src="xxxxx.png" alt="Exemplary figure." />
-		<figcaption>My figcaption.</figcaption>
-	</figure>
-
-	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
-
-	<table border="1">
-		<caption>My caption.</caption>
-		<thead><tr><th>Head</th><th>Head</th><th>Head</th></tr></thead>
-		<tbody><tr><td>Body</td><td>Body</td><td>Body</td></tr></tbody>
-	</table>
-
-	<h3>My New Chapter</h3>
-
-	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
-
-	<figure>
-		<img src="xxxxx.png" alt="Exemplary figure." />
-		<figcaption>My figcaption.</figcaption>
-	</figure>
-
-	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
-
-</section>
 ```
 
 ## margin
@@ -1134,17 +1105,33 @@ You must set the image size (`width`).
 
 The styling inside the container that receives the attribute is represented by the following HTML elements:
 
-|Element|Description|
-|:-----:|:----------|
-|p|Defines a paragraph.|
-|h1|Defines a title for the document.|
-|h2|Defines a subtitle for the document.|
-|h3|Defines a chapter for the document.|
-|h4 h5 h6|Defines subdivisions for the document chapter.|
-|table/caption|Defines a table and its label.|
-|blockquote|Defines a long quote.|
-|figure/figcaption|Defines the container for the image and its label.|
-|ol ul|Defines ordered or itemized list.|
+|Element|Description|Note|
+|:-----:|:----------|:---|
+|p|Defines a paragraph.|Without numbering, see [wd-itemize](#itemize).|
+|h1|Defines a title for the document.|Without numbering.|
+|h2|Defines a subtitle for the document.|Without numbering.|
+|h3|Defines a chapter for the document.|First level.|
+|h4|Defines subdivisions for the document chapter.|Second level.|
+|h5|Defines subdivisions for the document chapter.|Third level.|
+|h6|Defines subdivisions for the document chapter.|without numbering.|
+|table/caption|Defines a table and its label.|See [wd-itemize](#itemize-and-read).|
+|blockquote|Defines a long quote.|Without numbering.|
+|figure/figcaption|Defines the container for the image and its label.|See [wd-itemize](#itemize-and-read).|
+|ol|Defines ordered list.|Lowercase alphabetic.|
+|ul|Defines unordered list.|Default behavior.|
+
+The following elements are automatically numbered (integer) sequentially within the parent element:
+
+|Element|Example|
+|:-----:|:------|
+|h3|**1** First Level Chapter.|
+|h4|**1.1** Second Level Chapter.|
+|h5|**1.1.1** Third Level Chapter.|
+|caption|**Table - 1: ** Table label.|
+|figcaption|**Figure - 1: ** Figure label.|
+
+See the [wd-itmize](#itemize) attribute to enable numbering of paragraphs, bypass automatic itemization of elements, change the default caption of tables and figures, and create subparagraphs.
+
 
 ```html
 <article class="wd-read">
@@ -1152,38 +1139,28 @@ The styling inside the container that receives the attribute is represented by t
 
 	<h2>My Subtitle</h2>
 
-	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
+	<p>Paragraph with indentation on the first line.</p>
 
-	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
+	<h3>First level chapter.</h3>
 
-	<h3>My Chapter</h3>
+	<h4>Second level chapter.</h4>
 
-	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
+	<h5>Third level chapter.</h5>
+
+	<h6>Fourth level chapter, unnumbered.</h6>
 
 	<table border="1">
-		<caption>My caption.</caption>
+		<caption>Table description..</caption>
 		<thead><tr><th>Head</th><th>Head</th><th>Head</th></tr></thead>
 		<tbody><tr><td>Body</td><td>Body</td><td>Body</td></tr></tbody>
 	</table>
 
-	<h4>My Subdivision</h4>
-
-	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
-
 	<figure>
 		<img src="xxxxx.png" alt="Exemplary figure." />
-		<figcaption>My figcaption.</figcaption>
+		<figcaption>Figure description.</figcaption>
 	</figure>
 
-	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
-
-	<h3>My New Chapter</h3>
-
-	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
-
-	<blockquote>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</blockquote>
-
-	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
+	<blockquote>Long quote offset right.</blockquote>
 
 	<ul>
 		<li>Item 1</li>
@@ -1191,16 +1168,11 @@ The styling inside the container that receives the attribute is represented by t
 		<li>Item 3</li>
 	</ul>
 
-	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
-
 	<ol>
 		<li>Item 1</li>
 		<li>Item 2</li>
 		<li>Item 3</li>
 	</ol>
-
-	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis, orci ut consectetur semper, magna turpis rhoncus est, mollis porttitor ligula est vehicula dui. Duis mattis nunc ac feugiat tempus.</p>
-
 </article>
 ```
 

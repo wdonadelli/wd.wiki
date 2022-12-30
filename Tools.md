@@ -35,7 +35,7 @@ For additional information, access the link related to each tool.
 |[wd-i](WD-CSS-Style-Properties#i)|Sets the italic font.|
 |[wd-icon](WD-CSS-Style-Properties#icon)|Embeds an icon in the element.|
 |[wd-invisible](WD-CSS-Style-Properties#invisible)|Defines hidden elements. (see `wd-visible`)|
-|[wd-itemize](WD-CSS-Style-Properties#itemize)|Itemizes a text and its elements.|
+|[wd-itemize](WD-CSS-Style-Properties#itemize)|Itemizes paragraphs and subdivisions.|
 |[wd-margin](WD-CSS-Style-Properties#margin)|Sets the element's margin.|
 |[wd-modal](WD-CSS-Style-Properties#modal)|Sets a semi-transparent protective background.|
 |[wd-nav](WD-CSS-Style-Properties#nav)|Configures the display of the _nav_ element.|
