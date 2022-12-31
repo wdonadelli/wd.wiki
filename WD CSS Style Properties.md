@@ -697,6 +697,8 @@ Enumerates the child paragraphs (`p`) of a container, adding an integer at the b
 </div>
 ```
 
+if there is **only one paragraph**, its sequential numbering will not be displayed.
+
 To ignore paragraph itemization, use the `wd-itemize-none` attribute:
 
 ```html
@@ -724,15 +726,18 @@ To split a subparagraph, add the `wd-itemize-subitem` attribute to the paragraph
 
 ```html
 <div class="wd-itemize">
-	<p>Paragraph 1.</p>
-	<p>Paragraph 2.</p>
-	<p class="wd-itemize-item">Paragraph 2.1.</p>
-	<p class="wd-itemize-item">Paragraph 2.2.</p>
-	<p class="wd-itemize-subitem">Paragraph 2.2.1.</p>
-	<p class="wd-itemize-subitem">Paragraph 2.2.2.</p>
-	<p class="wd-itemize-subitem">Paragraph 2.2.3.</p>
-	<p class="wd-itemize-item">Paragraph 2.3.</p>
-	<p>Paragraph 3.</p>
+	<p>Paragraph 1</p>
+	<p>Paragraph 1</p>
+	<p class="wd-itemize-item">Paragraph 2</p>
+	<p class="wd-itemize-subitem">Paragraph 3</p>
+	<p class="wd-itemize-subitem">Paragraph 3</p>
+	<p class="wd-itemize-subitem">Paragraph 3</p>
+	<p class="wd-itemize-item">Paragraph 2</p>
+	<p class="wd-itemize-subitem">Paragraph 3</p>
+	<p class="wd-itemize-subitem">Paragraph 3</p>
+	<p class="wd-itemize-item">Paragraph 2</p>
+	<p>Paragraph 1</p>
+	<p>Paragraph 1</p>
 </div>
 ```
 
@@ -1130,7 +1135,7 @@ The following elements are automatically numbered (integer) sequentially within 
 |caption|<b>Table 1 - </b>Table label.|
 |figcaption|<b>Figure 1 - </b>Figure label.|
 
-See the [wd-itmize](#itemize) attribute to enable numbering of paragraphs, bypass automatic itemization of elements, change the default caption of tables and figures, and create subparagraphs.
+See the [wd-itemize](#itemize) attribute to enable numbering of paragraphs, bypass automatic itemization of elements, change the default caption of tables and figures, and create subparagraphs.
 
 
 ```html
