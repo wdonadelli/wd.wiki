@@ -463,12 +463,34 @@ Suggested to organize information containing header, content and footer without 
 
 |Attribute|Child|Obs|
 |:-------:|:---:|:--|
-|wd-grid|No|Applies to the parent container.|
+|wd-grid|No|Applies to the parent container (see block schema).|
+|wd-grid-top|No|Applies to the parent container (see block schema).|
+|wd-grid-bottom|No|Applies to the parent container (see block schema).|
+|wd-grid-left|No|Applies to the parent container (see block schema).|
+|wd-grid-right|No|Applies to the parent container (see block schema).|
 |wd-grid-main|No|Applies to child container intended for main content.|
 |wd-grid-menu|No|Applies to child container intended for left side area.|
 |wd-grid-side|No|Applies to the child container intended for the right side area.|
 
-To have any meaningful effect, you should have at least the main content and left side area.
+See below how the blocks are organized depending on the type of grid used:
+
+![Block organization scheme](imagens/grid.png)
+
+|Parent|Children|Screen|
+|:----:|:-------|:----:|
+|wd-grid|wd-grid-menu, wd-grid-main,
+
+
+
+
+
+
+
+
+
+
+
+
 
 Depending on the screen size, elements are coupled in different ways. Below is the location of the child elements on each device:
 
