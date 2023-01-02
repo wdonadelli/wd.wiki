@@ -463,12 +463,12 @@ Suggested to organize information containing header, content and footer without 
 
 |Attribute|Child|Obs|
 |:-------:|:---:|:--|
-|wd-grid|No|Parent container for menu (left), main (center), and side (right) children.|
-|wd-grid-left|No|Parent container for main (left) and side (right) children.|
-|wd-grid-right|No|Parent container for menu (left) and main (right) children.|
-|wd-grid-main|No|Child container for main content.|
-|wd-grid-menu|No|Child container for secondary content on the left.|
-|wd-grid-side|No|Child container for secondary content on the right.|
+|wd-grid|No|Parent container with horizontal distribution.|
+|wd-grid-left|No|Parent container with mixed distribution (horizontal and vertical) with main content on the left.|
+|wd-grid-right|No|Parent container with mixed distribution (horizontal and vertical) with main content on the right.|
+|wd-grid-main|No|Child container for main content (center, left or right).|
+|wd-grid-menu|No|Child container for secondary content (left or top).|
+|wd-grid-side|No|Child container for secondary content (right or bottom).|
 
 Positioning of child containers:
 
