@@ -463,45 +463,40 @@ Suggested to organize information containing header, content and footer without 
 
 |Attribute|Child|Obs|
 |:-------:|:---:|:--|
-|wd-grid|No|Applies to the parent container (see block schema).|
-|wd-grid-top|No|Applies to the parent container (see block schema).|
-|wd-grid-bottom|No|Applies to the parent container (see block schema).|
-|wd-grid-left|No|Applies to the parent container (see block schema).|
-|wd-grid-right|No|Applies to the parent container (see block schema).|
-|wd-grid-main|No|Applies to child container intended for main content.|
-|wd-grid-menu|No|Applies to child container intended for left side area.|
-|wd-grid-side|No|Applies to the child container intended for the right side area.|
+|wd-grid|No|Parent container for menu (left), main (center), and side (right) children.|
+|wd-grid-top|No|Parent container for menu (left), main (top) and side (bottom) children.|
+|wd-grid-bottom|No|Parent container for menu (top), main (bottom), and side (right) children.|
+|wd-grid-left|No|Parent container for main (left) and side (right) children.|
+|wd-grid-right|No|Parent container for menu (left) and main (right) children.|
+|wd-grid-main|No|Child container for main content.|
+|wd-grid-menu|No|Child container for secondary content (left or top).|
+|wd-grid-side|No|Child container for secondary content (right or bottom).|
 
-See below how the blocks are organized depending on the type of grid used:
+Positioning of child containers:
 
-![Block organization scheme](imagens/grid.png)
+|Parent|Children|Row|Column|
+|:-----|:-------|:--|:-----|
+|wd-grid|wd-grid-menu|1-1|1-1|
+|wd-grid|wd-grid-main|1-1|2-2|
+|wd-grid|wd-grid-side|1-1|3-3|
+|wd-grid-top|wd-grid-menu|1-2|1-1|
+|wd-grid-top|wd-grid-main|1-1|2-3|
+|wd-grid-top|wd-grid-side|2-2|2-3|
+|wd-grid-bottom|wd-grid-menu|1-1|1-2|
+|wd-grid-bottom|wd-grid-main|2-2|1-2|
+|wd-grid-bottom|wd-grid-side|1-2|3-3|
+|wd-grid-left|wd-grid-main|1-2|1-2|
+|wd-grid-left|wd-grid-side|1-2|3-3|
+|wd-grid-right|wd-grid-menu|1-2|1-1|
+|wd-grid-right|wd-grid-main|1-2|2-3|
 
-|Parent|Children|Screen|
-|:----:|:-------|:----:|
-|wd-grid|wd-grid-menu, wd-grid-main,
+The `wd-grit-left` and `wd-grid-right` attributes do not contain menu and side children, respectively.
 
+For the `wd-grid` attribute, in case of a small screen (`< 600px`), the menu, main and side containers will be vertically aligned and, in a medium screen (`>= 600px && < 768px`), they will be according to the distribution present in the `wd-grid-top` attribute.
 
-
-
-
-
-
-
-
-
-
-
-
-Depending on the screen size, elements are coupled in different ways. Below is the location of the child elements on each device:
-
-|Area|desktop (`>= 768`)|tablet (`>= 600 && < 768`)|phone (`< 600`)|
-|:--:|:----------------:|:------------------------:|:-------------:|
-|menu|left|left|top|
-|main|center|top-right|middle|
-|side|right|bottom-right|bottom|
 
 ```html
-<section class="wd-grid wd-border-child">
+<section class="wd-grid">
 	<aside class="wd-grid-side">
 		<h4>SIDE</h4>
 	</aside>
