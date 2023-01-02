@@ -484,9 +484,11 @@ Positioning of child containers:
 |wd-grid-right|wd-grid-main|1-1|2-3|
 |wd-grid-right|wd-grid-side|2-2|1-3|
 
+The end columns (1 and 3) occupy 20% of the parent container.
+
 In the `wd-grid-left` and `wd-grid-right` attributes the _menu_ and _side_ children are optional, respectively. The references (_left_, _right_) of the parent container's attributes refer to the position of the _main_ child.
 
-In case of a small screen (`< 600px`), the _menu_, _main_ and _side_ containers will be vertically aligned. For the `wd-grid` attribute, on a medium screen (`>= 600px && < 768px`), the children will be distributed in the same way as the `wd-grid-right` attribute.
+In case of a small screen (`< 600px`), the _menu_, _main_ and _side_ containers will be vertically aligned. For the `wd-grid` attribute, on a medium screen (`600px <= size < 768px`), the children will be distributed in the same way as the `wd-grid-right` attribute.
 
 
 ```html
