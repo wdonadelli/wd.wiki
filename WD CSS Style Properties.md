@@ -464,35 +464,29 @@ Suggested to organize information containing header, content and footer without 
 |Attribute|Child|Obs|
 |:-------:|:---:|:--|
 |wd-grid|No|Parent container for menu (left), main (center), and side (right) children.|
-|wd-grid-top|No|Parent container for menu (left), main (top) and side (bottom) children.|
-|wd-grid-bottom|No|Parent container for menu (top), main (bottom), and side (right) children.|
 |wd-grid-left|No|Parent container for main (left) and side (right) children.|
 |wd-grid-right|No|Parent container for menu (left) and main (right) children.|
 |wd-grid-main|No|Child container for main content.|
-|wd-grid-menu|No|Child container for secondary content (left or top).|
-|wd-grid-side|No|Child container for secondary content (right or bottom).|
+|wd-grid-menu|No|Child container for secondary content on the left.|
+|wd-grid-side|No|Child container for secondary content on the right.|
 
 Positioning of child containers:
 
 |Parent|Children|Row|Column|
-|:-----|:-------|:--|:-----|
+|:----:|:------:|:-:|:----:|
 |wd-grid|wd-grid-menu|1-1|1-1|
 |wd-grid|wd-grid-main|1-1|2-2|
 |wd-grid|wd-grid-side|1-1|3-3|
-|wd-grid-top|wd-grid-menu|1-2|1-1|
-|wd-grid-top|wd-grid-main|1-1|2-3|
-|wd-grid-top|wd-grid-side|2-2|2-3|
-|wd-grid-bottom|wd-grid-menu|1-1|1-2|
-|wd-grid-bottom|wd-grid-main|2-2|1-2|
-|wd-grid-bottom|wd-grid-side|1-2|3-3|
-|wd-grid-left|wd-grid-main|1-2|1-2|
-|wd-grid-left|wd-grid-side|1-2|3-3|
-|wd-grid-right|wd-grid-menu|1-2|1-1|
-|wd-grid-right|wd-grid-main|1-2|2-3|
+|wd-grid-left|wd-grid-menu|1-1|1-3|
+|wd-grid-left|wd-grid-main|2-2|1-2|
+|wd-grid-left|wd-grid-side|2-2|3-3|
+|wd-grid-right|wd-grid-menu|1-1|1-1|
+|wd-grid-right|wd-grid-main|1-1|2-3|
+|wd-grid-right|wd-grid-side|2-2|1-3|
 
-The `wd-grit-left` and `wd-grid-right` attributes do not contain menu and side children, respectively.
+In the `wd-grid-left` and `wd-grid-right` attributes the _menu_ and _side_ children are optional, respectively. The references (_left_, _right_) of the parent container's attributes refer to the position of the _main_ child.
 
-For the `wd-grid` attribute, in case of a small screen (`< 600px`), the menu, main and side containers will be vertically aligned and, in a medium screen (`>= 600px && < 768px`), they will be according to the distribution present in the `wd-grid-top` attribute.
+In case of a small screen (`< 600px`), the _menu_, _main_ and _side_ containers will be vertically aligned. For the `wd-grid` attribute, on a medium screen (`>= 600px && < 768px`), the children will be distributed in the same way as the `wd-grid-right` attribute.
 
 
 ```html
