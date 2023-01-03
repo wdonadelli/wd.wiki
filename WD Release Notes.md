@@ -44,7 +44,7 @@ If you want to follow the evolution of the project, you can consult the previous
 
 ## Updates
 
-### wd v4.2.2 (Under maintenance)
+### wd v4.2.2 (2023-01-03)
 
 #### wd4.css v4.0.1
 
