@@ -894,26 +894,38 @@ wd_coord_product([1, 2, 3], 2);
 ### wd_coord_ravg
 
 ```js
-wd_coord_ravg(x, y)
+wd_coord_ravg(x, y);
 ```
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|x|Array|No||
-|y|Array|No||
+|x|Array|No|Data set in x.|
+|y|Array|No|Data set in y.|
 
+Calculate the sum of the array area (_x_,_y_) divided by the array size in _x_ (average value of the data set areas). Returns null in case of unsuitable data existence. On success, it returns an object with the following keys:
 
 |Key|Description|
 |:-:|:----------|
-|a||
-|b||
-|d||
-|e||
-|f||
-|m||
+|a|Value of constant _a_ (zero, not applicable).|
+|b|value of constant _b_ (average value of the data set areas).|
+|d|Standard deviation (zero, not applicable).|
+|e|String of the mathematical representation.|
+|f|JavaScript representation of the function (it just returns the value of _b_).|
+|m|String of mathematical representation with numerical values found.|
 
-
-
+```js
+wd_coord_ravg([1,2,3], [4,5,6]);
+/* returns
+{
+	a: 0,
+	b: 5, // wd_coord_rsum([1,2,3], [4,5,6])/(3-1)
+	d: 0,
+	e: "(ΣyΔx)/Δx ≈ b",
+	f: function(x) {return this.b;},
+	m: "(ΣyΔx)/Δx ≈ 5.00"
+}
+*/
+```
 
 ### wd_coord_rexp
 
@@ -923,10 +935,33 @@ wd_coord_rexp(x, y)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|x|Array|No||
-|y|Array|No||
+|x|Array|No|Data set in x.|
+|y|Array|No|Data set in y.|
 
+Performs exponential regression on the dataset. Returns null in case of unsuitable data existence. On success, it returns an object with the following keys:
 
+|Key|Description|
+|:-:|:----------|
+|a|Value of constant _a_.|
+|b|value of constant _b_.|
+|d|Standard deviation.|
+|e|String of the mathematical representation.|
+|f|JavaScript representation of the function.|
+|m|String of mathematical representation with numerical values found.|
+
+```js
+wd_coord_rexp([1,2,3], [4,5,6]);
+/* returns
+{
+	a: 3.288282765773958,
+	b: 0.20273255405408244,
+	d: 0.048270111219645584,
+	e: "y = (a)ℯ^(bx)",
+	f: function(x) {return this.a * Math.exp(this.b*x);},
+	m: "y = (3.29)ℯ^(0.20x) ± 0.05"
+}
+*/
+```
 
 ### wd_coord_rgeo
 
@@ -936,10 +971,33 @@ wd_coord_rgeo(x, y)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|x|Array|No||
-|y|Array|No||
+|x|Array|No|Data set in x.|
+|y|Array|No|Data set in y.|
 
+Performs geometric regression on the data set. Returns null if there is inadequate data. On success, it returns an object with the following keys:
 
+|Key|Description|
+|:-:|:----------|
+|a|Value of constant _a_.|
+|b|value of constant _b_.|
+|d|Standard deviation.|
+|e|String of the mathematical representation.|
+|f|JavaScript representation of the function.|
+|m|String of mathematical representation with numerical values found.|
+
+```js
+wd_coord_rgeo([1,2,3], [4,5,6]);
+/* returns
+{
+	a: 3.968682140490693,
+	b: 0.3639938835663523,
+	d: 0.07953700027750646,
+	e: "y = (a)x^(b)",
+	f: function(x) {return this.a*Math.pow(x, this.b);},
+	m: "y = (3.97)x^(0.36) ± 0.08"
+}
+*/
+```
 
 ### wd_coord_rlin
 
@@ -949,10 +1007,34 @@ wd_coord_rlin(x, y)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|x|Array|No||
-|y|Array|No||
+|x|Array|No|Data set in x.|
+|y|Array|No|Data set in y.|
+
+Performs linear regression on the data set. Returns null if there is inadequate data. On success, it returns an object with the following keys:
+
+|Key|Description|
+|:-:|:----------|
+|a|Value of constant _a_.|
+|b|value of constant _b_.|
+|d|Standard deviation.|
+|e|String of the mathematical representation.|
+|f|JavaScript representation of the function.|
+|m|String of mathematical representation with numerical values found.|
 
 
+```js
+wd_coord_rlin([1,2,3], [4,5,6]);
+/* returns
+{
+	a: 1,
+	b: 3,
+	d: 0,
+	e: "y = (a)x+(b)",
+	f: function(x) {return this.a * x + this.b;},
+	m: "y = (1.00)x+(3.00)"
+}
+*/
+```
 
 ### wd_coord_rmath
 
@@ -962,11 +1044,12 @@ wd_coord_rmath(e, a, b, d)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|e|String|No||
-|a|Number|No||
-|b|Number|No||
-|d|Number|No||
+|e|String|No|Mathematical representation of the function.|
+|a|Number|No|Value of constant _a_.|
+|b|Number|No|Value of constant _b_.|
+|d|Number|No|Standard deviation value.|
 
+Returns a string with the mathematical representation of the function with its numerical data, replacing the constants _a_, _b_ and standard deviation. If the standard deviation is zero, it will not be displayed.
 
 ```js
 let e = "y = a + b";
@@ -985,10 +1068,33 @@ wd_coord_rsum(x, y)
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|x|Array|No||
-|y|Array|No||
+|x|Array|No|Data set in x.|
+|y|Array|No|Data set in y.|
 
+Calculates the sum of the areas of each data set. Returns null if there is inadequate data. On success, it returns an object with the following keys:
 
+|Key|Description|
+|:-:|:----------|
+|a|Value of constant _a_ (zero, not applicable).|
+|b|value of constant _b_ (value of the data set areas).|
+|d|Standard deviation (zero, not applicable).|
+|e|String of the mathematical representation.|
+|f|JavaScript representation of the function (it just returns the value of _b_).|
+|m|String of mathematical representation with numerical values found.|
+
+```js
+wd_coord_ravg([1,2,3], [4,5,6]);
+/* returns
+{
+	a: 0,
+	b: 10, // (4+5)*(2-1)/2+(5+6)*(3-2)/2
+	d: 0,
+	e: "ΣyΔx ≈ b",
+	f: function(x) {return [4,5,6][x];}, //Simplified view. Returns a projection of the set (x,y)
+	m: "ΣyΔx ≈ 10.0"
+}
+*/
+```
 
 ### wd_coord_setter
 
