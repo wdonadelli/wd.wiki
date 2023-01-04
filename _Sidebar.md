@@ -43,7 +43,7 @@
 
 ### [WD Style Sheet](WD-Style-Sheet)
 
-- **[WD CSS Style Properties:](WD-CSS-Style-Properties)**
+#### [WD CSS Style Properties](WD-CSS-Style-Properties)
 
 - [align](WD-CSS-Style-Properties#align)
 - [b](WD-CSS-Style-Properties#b)

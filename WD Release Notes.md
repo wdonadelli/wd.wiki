@@ -44,40 +44,51 @@ If you want to follow the evolution of the project, you can consult the previous
 
 ## Updates
 
-### wd v4.2.4 (Under maintenance)
+### wd v4.4.3 (Under maintenance)
 
-#### wd4.css v4.1.2
+#### wd4.css v4.2.2
+
+##### Maintenance
+
+- Changing the characteristics of the [wd-grid](WD-CSS-Style-Properties#grid) attribute
+
+##### Innovation
 
 - Creation of the [wd-version](WD-CSS-Style-Properties#version) attribute to indicate the version of the CSS library.
-- Changing the characteristics of the `wd-grid` attribute
 
-#### wd4.js v4.1.2
+#### wd4.js v4.2.1
+
+##### Innovation
 
 - The [version](WD-JavaScript-Tools#version) attribute now displays the JavaScript library version only and no longer the set of libraries.
 
 ### wd v4.2.2 (2023-01-03)
 
-#### wd4.css v4.0.1
+#### wd4.css v4.1.1
+
+##### Maintenance
 
 - Adjustment of background colors of `header` elements;
 - Adjustment in the display of links inside `header` elements; and
 - Other adjustments that do not affect the objective of the attributes.
 
-#### wd4.css v4.1.0
+##### Innovation
 
 - Creation of [wd-box](WD-CSS-Style-Properties#box) and [wd-post](WD-CSS-Style-Properties#post) attributes;
 - Creation of [wd-grid-left](WD-CSS-Style-Properties#grid), [wd-grid-right](WD-CSS-Style-Properties#grid) attributes and change in the organization of the blocks;
 - Creation of [wd-itemize-item](WD-CSS-Style-Properties#itemize), [wd-itemize-subitem](WD-CSS-Style-Properties#itemize) and [wd-itemize-none](WD-CSS-Style-Properties#itemize) attributes; and
 - Conceptual change in the [wd-itemize](WD-CSS-Style-Properties#itemize) attribute and addition of itemization and incorporation of other elements in the [wd-read](WD-CSS-Style-Properties#read) attribute;
 
-#### wd4.js v4.0.1
+#### wd4.js v4.1.1
+
+##### Maintenance
 
 - Internal adjustments to improve processes;
 - Changing visual elements;
 - Changing the reading of the information source of the [data-wd-lang](WD-ATTR-Lang-Tool) attribute; and
 - Change in the definition of non-integer natural numbers, from _real_ to _float_, in the [test](WD-JavaScript-Tools#test) and [ntype](WD-JS-Number-Tools#ntype) methods.
 
-#### wd4.js v4.1.0
+##### Innovation
 
 - Creation of the static method [copy](WD-JavaScript-Tools#copy) (experimental);
 - Creation of the [csv](WD-JS-Array-Tools#csv) attribute for array-type information;
