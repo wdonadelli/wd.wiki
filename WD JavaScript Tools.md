@@ -458,4 +458,6 @@ Any other value returns `null`.
 wd.version
 ```
 
-Returns the library version according to [versioning rules](WD-Release-Notes#project-versioning-rule).
+<s>Returns the library version according to [versioning rules](WD-Release-Notes#project-versioning-rule).</s>
+
+Return the JavaScript library version.

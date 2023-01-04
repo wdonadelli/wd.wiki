@@ -54,6 +54,7 @@ For additional information, access the link related to each tool.
 |[wd-tip](WD-CSS-Style-Properties#tip)|Defines quick tips display element.|
 |[wd-u](WD-CSS-Style-Properties#u)|Sets underlined font.|
 |[wd-upon](WD-CSS-Style-Properties#upon)|Sets the highlight to the element when moving the mouse over it.|
+|[wd-version](WD-CSS-Style-Properties#version)|Displays the CSS library version in `WD CSS X.Y.Z` format.|
 |[wd-visible](WD-CSS-Style-Properties#visible)|Defines visible elements. (see `wd-invisible`)|
 |[wd-wallpaper](WD-CSS-Style-Properties#wallpaper)|Sets wallpaper displays.|
 |[wd-window](WD-CSS-Style-Properties#window)|Define popup windows.|
@@ -209,7 +210,7 @@ For additional information, access the link related to each tool.
 |[now](WD-JavaScript-Tools#now)|Object|Getter|Returns an object of type [time](WD-JS-Time-Tools) whose value is the current time.|
 |[today](WD-JavaScript-Tools#today)|Object|Getter|Returns an object of type [date](WD-JS-Date-Tools) whose value is the current date.|
 |[url](WD-JavaScript-Tools#url)|String/Null|Function|Returns URL information.|
-|[version](WD-JavaScript-Tools#version)|String|Getter|Returns the library version identifier.|
+|[version](WD-JavaScript-Tools#version)|String|Getter|Returns the JavaScript library version in `WD JS X.Y.Z` format.|
 |[$](WD-JavaScript-Tools#query-selector)|Object|Function|Returns an object of type [DOM](WD-JS-DOM-Tools) referencing an HTML element identified by a CSS selector.|
 |[$$](WD-JavaScript-Tools#query-selector-all)|Object|Function|Returns an object of type [DOM](WD-JS-DOM-Tools) referencing a set of HTML elements identified by a CSS selector.|
 

@@ -44,6 +44,17 @@ If you want to follow the evolution of the project, you can consult the previous
 
 ## Updates
 
+### wd v4.2.4 (Under maintenance)
+
+#### wd4.css v4.1.2
+
+- Creation of the [wd-version](WD-CSS-Style-Properties#version) attribute to indicate the version of the CSS library.
+- Changing the characteristics of the `wd-grid` attribute
+
+#### wd4.js v4.1.2
+
+- The [version](WD-JavaScript-Tools#version) attribute now displays the JavaScript library version only and no longer the set of libraries.
+
 ### wd v4.2.2 (2023-01-03)
 
 #### wd4.css v4.0.1

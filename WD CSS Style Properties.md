@@ -1494,6 +1494,17 @@ The hint content will be invisible to the user as long as the corresponding acti
 </table>
 ```
 
+## version
+
+|Attribute|Child|Obs|
+|:-------:|:---:|:--|
+|wd-version|No||
+
+
+```html
+<span class="wd-version"></span>
+```
+
 ## visible
 
 |Attribute|Child|Obs|
