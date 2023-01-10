@@ -51,7 +51,7 @@ If you want to follow the evolution of the project, you can consult the previous
 ##### Maintenance
 
 - Changing the characteristics of the [wd-grid](WD-CSS-Style-Properties#grid) attribute; and
-- Changing the characteristics of the select HTML tag.
+- Changing the characteristics of form fields.
 
 ##### Innovation
 
