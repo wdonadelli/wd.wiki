@@ -44,7 +44,7 @@ If you want to follow the evolution of the project, you can consult the previous
 
 ## Updates
 
-### wd v4.4.3 (Under maintenance)
+### wd v4.4.4 (Under maintenance)
 
 #### wd4.css v4.2.2
 
@@ -56,7 +56,11 @@ If you want to follow the evolution of the project, you can consult the previous
 
 - Creation of the [wd-version](WD-CSS-Style-Properties#version) attribute to indicate the version of the CSS library.
 
-#### wd4.js v4.2.1
+#### wd4.js v4.2.2
+
+##### Maintenance
+
+- Code cleanup performed.
 
 ##### Innovation
 
