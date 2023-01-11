@@ -762,12 +762,15 @@ The `wd-itemize-none` attribute will also work to ignore the numbering of items 
 
 Figures and tables numbered by the [wd-read](#read) attribute are displayed by adding the words _Figure_ and _Table_ at the beginning of the text of the _figcaption_ and _caption_ elements, respectively.
 
-You can change the default label value per custom style sheet by setting the `--var-itemize-table` and `--var-itemize-figure` variables as appropriate within the `root` scope:
+You can change the default label value per custom style sheet by setting the `--var-itemize-table`, `--var-itemize-figure`, `--var-itemize-audio`, `--var-itemize-video` and `--var-itemize-picture` variables as appropriate within the `root` scope:
 
 ```css
 :root {
-	--var-itemize-table:  "Table Label";
-	--var-itemize-figure: "Figure Label";
+	--var-itemize-table:   "Table Label";
+	--var-itemize-figure:  "Figure Label";
+	--var-itemize-audio:   "Audio Label";
+	--var-itemize-video:   "Video Label";
+	--var-itemize-picture: "Picture Label";
 }
 ```
 
@@ -1137,6 +1140,11 @@ The styling inside the container that receives the attribute is represented by t
 |figure/figcaption|Defines the container for the image and its label.|See [wd-itemize](#itemize-and-read).|
 |ol|Defines ordered list.|Lowercase alphabetic.|
 |ul|Defines unordered list.|Default behavior.|
+|audio|Defines an audio element media.|See [wd-itemize](#itemize-and-read).|
+|video|Defines a audio element media.|See [wd-itemize](#itemize-and-read).|
+|picture|Defines a picture element media.|See [wd-itemize](#itemize-and-read).|
+|span|Defines a caption for media elements when placed immediately after the respective element.|See [wd-itemize](#itemize-and-read).|
+
 
 The following elements are automatically numbered (integer) sequentially within the parent element:
 
@@ -1147,8 +1155,13 @@ The following elements are automatically numbered (integer) sequentially within 
 |h5|**1.1.1** Third Level Chapter.|
 |caption|<b>Table 1 - </b>Table label.|
 |figcaption|<b>Figure 1 - </b>Figure label.|
+|audio + span|<b>Audio 1 - </b>Audio label.|
+|video + span|<b>Video 1 - </b>Video label.|
+|picture + span|<b>Picture 1 - </b>Picture label.|
 
 See the [wd-itemize](#itemize) attribute to enable numbering of paragraphs, bypass automatic itemization of elements, change the default caption of tables and figures, and create subparagraphs.
+
+Because the media elements do not contain a specific element for subtitles, as an alternative media, the `span` element is used right after the specified element to meet this need.
 
 
 ```html
@@ -1191,6 +1204,23 @@ See the [wd-itemize](#itemize) attribute to enable numbering of paragraphs, bypa
 		<li>Item 2</li>
 		<li>Item 3</li>
 	</ol>
+
+	<audio>
+		<source src="xxxx.ogg" type="audio/ogg" />
+	</audio>
+	<span>Audio description.</span>
+
+	<video>
+		<source src="xxxx.ogg" type="video/ogg" />
+	</video>
+	<span>Video description.</span>
+
+	<picture >
+		<source srcset="yyyy.png" >
+		<img src="xxxx.png" >
+	</picture>
+	<span>Picture description.</span>
+
 </article>
 ```
 
