@@ -67,7 +67,8 @@ If you want to follow the evolution of the project, you can consult the previous
 
 ##### Innovation
 
-- The [version](WD-JavaScript-Tools#version) attribute now displays the JavaScript library version only and no longer the set of libraries.
+- The [version](WD-JavaScript-Tools#version) attribute now displays the JavaScript library version only and no longer the set of libraries;
+- Creation of the [jump](WD-JS-DOM-Tools#jump) method and the [wd-data-jump](WD-ATTR-Jump-Tool) attribute.
 
 ### wd v4.2.2 (2023-01-03)
 

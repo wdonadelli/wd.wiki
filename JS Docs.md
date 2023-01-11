@@ -1462,7 +1462,32 @@ wd_html_info(elem)
 |:--:|:--:|:-------|:----------|
 |elem||No||
 
+### wd_html_jump
 
+```js
+wd_html_jump(elem, parent)
+```
+|Name|Type|Optional|Description|
+|:--:|:--:|:-------|:----------|
+|elem|HTML|No|Element to be transported.|
+|parent|Array|No|List of containers that will take turns receiving the element.|
+
+```html
+<div id="box1">
+	<div id="jumper">Content</div>
+</div>
+
+<div id="box2"></div>
+```
+
+```js
+let jumper = document.getElementById("jumper");
+let box1   = document.getElementById("box1");
+let box2   = document.getElementById("box2");
+
+wd_html_jump(jumper, [box1, box2]); //Element jumped from box 1 to box 2.
+wd_html_jump(jumper, [box1, box2]); //Element jumped again to box 1.
+```
 
 ### wd_html_load
 
@@ -1479,14 +1504,29 @@ wd_html_load(elem, text)
 
 ### wd_html_nav
 
+Defines display and inhibition of elements.
+
 ```js
 wd_html_nav(elem, action)
 ```
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
-|elem||No||
-|action||No||
+|elem|HTML|No|HTML element to be applied to the action.|
+|action|String|No|Action to be applied.|
+
+Types of actions:
+
+|Value|Description|
+|:---:|:----------|
+|show|Displays the element, if nothing else is preventing you from seeing it.|
+|hide|Hides the element if nothing else is preventing this effect.|
+|toggle|Toggles element display between `show` and `hide`.|
+|next|Displays, within the child elements, the neighboring element next to the one being displayed and hides the others.|
+|prev|Displays, within the child elements, the neighboring element before the one being displayed and hides the others.|
+
+Display and inhibition takes place from the `js-wd-no-display` class attribute.
+
 
 
 

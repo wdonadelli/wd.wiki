@@ -73,6 +73,7 @@ For additional information, access the link related to each tool.
 |[data-wd-edit](WD-ATTR-Edit-Tool)|Handles the textual content of editable fields.|
 |[data-wd-filter](WD-ATTR-Filter-Tool)|Creates a mechanism to filter elements that match the textual content.|
 |[data-wd-full](WD-ATTR-Full-Tool)|Displays the specified element in full screen.|
+|[data-wd-jump](WD-ATTR-Jump-Tool)|Transfers parenting of the child element along a set of different parents.|
 |[data-wd-lang](WD-ATTR-Lang-Tool)|Load textual content from a JSON file according to the defined language.|
 |[data-wd-load](WD-ATTR-Load-Tool)|Load external documents.|
 |[data-wd-mask](WD-ATTR-Mask-Tool)|Defines a mask to apply to the element's content.|
@@ -159,6 +160,7 @@ For additional information, access the link related to each tool.
 |[full](WD-JS-DOM-Tools#full)|AUTO|Function|Makes the first element of the set fullscreen.|
 |[info](WD-JS-DOM-Tools#info)|Object|Getter|Returns information about the first, if more than one, HTML element.|
 |[item](WD-JS-DOM-Tools#item)|Integer|Function|Returns the specified element or the length of the element list.|
+|[jump](WD-JS-DOM-Tools#jump)|AUTO|Function|Transfers parenting of the child element along a set of different parents.|
 |[load](WD-JS-DOM-Tools#load)|AUTO|Function|Transforms textual HTML content into an HTML object and adds it to the specified element (similar to _innerHTML_).|
 |[nav](WD-JS-DOM-Tools#nav)|AUTO|Function|Defines display, hide, and navigation actions for elements.|
 |[page](WD-JS-DOM-Tools#page)|AUTO|Function|Defines a sequential range of child elements to display.|

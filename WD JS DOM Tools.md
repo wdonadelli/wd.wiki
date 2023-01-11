@@ -381,6 +381,34 @@ wd(html).item(index)
 
 It works similarly to the method of the same name for objects of type array (see [item](WD-JS-Array-Tools#item)).
 
+
+## jump
+
+```js
+wd(html).jump(parents)
+```
+
+|Argument|Type|Mandatory|Description|
+|:------:|:--:|:-------:|:----------|
+|`parents`|Array|Yes|List of containers that will take turns receiving the element.|
+
+
+```html
+<div id="box1">
+	<div id="jumper">Content</div>
+</div>
+
+<div id="box2"></div>
+```
+
+```js
+let box1   = document.getElementById("box1");
+let box2   = document.getElementById("box2");
+
+wd.$("#jumper").jump([box1, box2]); //Element jumped from box 1 to box 2.
+wd.$("#jumper").jump([box1, box2]); //Element jumped again to box 1.
+```
+
 ## load
 
 ```js
