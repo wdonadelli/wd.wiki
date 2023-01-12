@@ -360,14 +360,14 @@ Veja [wd-box](#box) para variar o tamanho do container interno.
 
 |Attribute|Child|Obs|
 |:-------:|:---:|:--|
-|wd-columns|No||
+|wd-columns|No|Text in two columns.|
+|wd-columns-3|No|Text in three columns.|
+|wd-columns-4|No|Text in four columns.|
 |wd-columns-none|No|Overrides behavior when inherited from a parent container.|
 
-When applied to a parent container, inheriting the style will no longer apply the behavior to the following elements: `h1`, `h2`, `h3`, `h4`, `h5`, `h6`, `table` and `figure`
+When applied to a parent container, inheriting the style will no longer apply the behavior to the following elements: `h1`, `h2` and `h3`.
 
 ```html
-<h4 class="wd-columns">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras quis quam at magna malesuada viverra sit amet vel arcu. Donec tincidunt arcu porta elit ultrices.</h4>
-
 <section class="wd-columns">
 	<h2>Lorem Ipsum</h2>
 
@@ -379,7 +379,9 @@ When applied to a parent container, inheriting the style will no longer apply th
 		<tbody><tr><td>Body</td><td>Body</td><td>Body</td></tr></tbody>
 	</table>
 
-	<h4>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras quis quam at magna malesuada viverra sit amet vel arcu. Donec tincidunt arcu porta elit ultrices.</h4>
+	<h4>Lorem ipsum</h4>
+
+	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras quis quam at magna malesuada viverra sit amet vel arcu. Donec tincidunt arcu porta elit ultrices.</p>
 
 	<p class="wd-columns-none">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras quis quam at magna malesuada viverra sit amet vel arcu. Donec tincidunt arcu porta elit ultrices.</blockquote>
 

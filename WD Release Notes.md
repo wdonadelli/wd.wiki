@@ -56,7 +56,8 @@ If you want to follow the evolution of the project, you can consult the previous
 ##### Innovation
 
 - Creation of the [wd-version](WD-CSS-Style-Properties#version) attribute to indicate the version of the CSS library;
-- Embedding the `audio`, `video` and `picture` media elements in the [wd-read](WD-CSS-Style-Properties#read) attribute. Consequently, the variables `wd-itemize-audio`, `wd-itemize-video` and `wd-itemize-picture` were created to define the title of the respective subtitle.
+- Embedding the `audio`, `video` and `picture` media elements in the [wd-read](WD-CSS-Style-Properties#read) attribute. Consequently, the variables `wd-itemize-audio`, `wd-itemize-video` and `wd-itemize-picture` were created to define the title of the respective subtitle;
+- Change in the [wd-columns](WD-CSS-Style-Properties#columns) attribute regarding the elements that will not be limited to the length of the column and addition of the `wd-columns-3` and `wd-columns-4` attributes.
 
 
 #### wd4.js v4.2.2
