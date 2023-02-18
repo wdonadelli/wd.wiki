@@ -88,6 +88,7 @@ For additional information, access the link related to each tool.
 |[data-wd-slide](WD-ATTR-Slide-Tool)|Creates a carousel-like mechanism for HTML elements.|
 |[data-wd-sort](WD-ATTR-Sort-Tool)|Orders elements by textual content.|
 |[data-wd-tsort](WD-ATTR-Tsort-Tool)|Sort columns in a table.|
+|[data-wd-translate](WD-ATTR-Translate-Tool)|Searches and updates attributes, through configuration files, with reference to the defined language.|
 |[data-wd-url](WD-ATTR-URL-Tool)|Retrieves URL information for element content.|
 |[data-wd-vform](WD-ATTR-Vform-Tool)|Checks the validity of form fields.|
 

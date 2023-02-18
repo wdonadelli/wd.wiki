@@ -1318,6 +1318,13 @@ wd_finite(n)
 wd_get_device()
 ```
 
+### wd_html_append
+
+```js
+wd_html_append(base, html, overlap)
+```
+
+
 ### wd_html_bros_index
 
 ```js
@@ -1357,6 +1364,15 @@ wd_html_class(elem, value)
 |elem||No||
 |value||No||
 
+### wd_html_clone
+
+```js
+wd_html_clone(elem)
+```
+
+|Name|Type|Optional|Description|
+|:--:|:--:|:-------|:----------|
+|elem||No||
 
 
 ### wd_html_css
@@ -1492,13 +1508,14 @@ wd_html_jump(jumper, [box1, box2]); //Element jumped again to box 1.
 ### wd_html_load
 
 ```js
-wd_html_load(elem, text)
+wd_html_load(elem, text, overlap)
 ```
 
 |Name|Type|Optional|Description|
 |:--:|:--:|:-------|:----------|
 |elem||No||
 |text||No||
+|overlap||No||
 
 
 
@@ -1635,6 +1652,18 @@ wd_html_tag(elem)
 
 
 
+### wd_html_translate
+
+```js
+wd_html_translate(elem, json)
+```
+
+|Name|Type|Optional|Description|
+|:--:|:--:|:-------|:----------|
+|elem||No||
+|json||No||
+
+
 ### wd_html_vform
 
 ```js
@@ -1687,8 +1716,12 @@ wd_json(input)
 ### wd_lang
 
 ```js
-wd_lang()
+wd_lang(elem)
 ```
+
+|Name|Type|Optional|Description|
+|:--:|:--:|:-------|:----------|
+|elem|HTML|Yes|Reference HTML element to fetch the defined language (`lang` attribute).|
 
 ### wd_mask
 

@@ -1044,21 +1044,29 @@ The styling inside the container that receives the attribute is represented by t
 |:-----:|:----------|
 |img|Defines the image that represents the source of the message.|
 |div|Defines the message content.|
+|header|Intended for creating a post header.|
+|time|Destined to set the posting time.|
 
 ```html
-<article class="wd-post">
-	<div>My post today is just that.</div>
-	<img src="output.png" />
-</article>
-
-<article class="wd-post-input">
-	<div>Hi!</div>
-	<img src="input.png"/>
+<article id="post" class="wd-post">
+	<header>My Header</header>
+	<div>My message.</div>
+	<time>2015-02-14</time>
+	<img src="image.png" />
 </article>
 
 <article class="wd-post-output">
+	<header>User 1</header>
 	<div>Hi!</div>
-	<img src="output.png"/>
+	<img src="image.png"/>
+	<time>15:45</time>
+</article>
+
+<article class="wd-post-input">
+	<header>User 2</header>
+	<div>Hi</div>
+	<img src="image.png"/>
+	<time>15:46</time>
 </article>
 ```
 

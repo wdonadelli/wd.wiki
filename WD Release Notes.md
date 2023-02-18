@@ -85,8 +85,9 @@ If you want to follow the evolution of the project, you can consult the previous
 
 - Creation of [wd-box](WD-CSS-Style-Properties#box) and [wd-post](WD-CSS-Style-Properties#post) attributes;
 - Creation of [wd-grid-left](WD-CSS-Style-Properties#grid), [wd-grid-right](WD-CSS-Style-Properties#grid) attributes and change in the organization of the blocks;
-- Creation of [wd-itemize-item](WD-CSS-Style-Properties#itemize), [wd-itemize-subitem](WD-CSS-Style-Properties#itemize) and [wd-itemize-none](WD-CSS-Style-Properties#itemize) attributes; and
-- Conceptual change in the [wd-itemize](WD-CSS-Style-Properties#itemize) attribute and addition of itemization and incorporation of other elements in the [wd-read](WD-CSS-Style-Properties#read) attribute;
+- Creation of [wd-itemize-item](WD-CSS-Style-Properties#itemize), [wd-itemize-subitem](WD-CSS-Style-Properties#itemize) and [wd-itemize-none](WD-CSS-Style-Properties#itemize) attributes;
+- Conceptual change in the [wd-itemize](WD-CSS-Style-Properties#itemize) attribute and addition of itemization and incorporation of other elements in the [wd-read](WD-CSS-Style-Properties#read) attribute; and
+- Added new elements to the [wd-post](WD-CSS-Style-Properties#post) class attribute.
 
 #### wd4.js v4.1.1
 
@@ -101,7 +102,9 @@ If you want to follow the evolution of the project, you can consult the previous
 
 - Creation of the static method [copy](WD-JavaScript-Tools#copy) (experimental);
 - Creation of the [csv](WD-JS-Array-Tools#csv) attribute for array-type information;
-- Creation of shared [test](WD-JavaScript-Tools#test) method to be used with any type of data (previously it only worked with [numbers](WD-JS-Number-Tools#test)); and
-- Creation of the [read](WD-JS-DOM-Tools#read) method for interactions with the DOM.
+- Creation of shared [test](WD-JavaScript-Tools#test) method to be used with any type of data (previously it only worked with [numbers](WD-JS-Number-Tools#test));
+- Creation of the [read](WD-JS-DOM-Tools#read) method for interactions with the DOM;
+- Added the `overlap` attribute to the [load](WD-JS-DOM-Tools#load) method for interactions with the DOM and added such an option to the [data-wd-load](WD-ATTR-Load-Tool) attribute; and
+- Creation of the [data-wd-translate](WD-ATTR-Translate-Tool) attribute.
 
 

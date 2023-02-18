@@ -13,6 +13,7 @@ The attribute has the following arguments:
 |:--:|:--:|:-------:|:----------|
 |path|String|Yes|External file path with HTML content to be loaded into the element.|
 |method|String|No|Request method (POST/GET), see [send](WD-JavaScript-Tools#send).|
+|overlap|Boolean|No|Content packaging, see [load](WD-JS-DOM-Tools#load).|
 |$ or $$|CSS|No|Necessary if you want to use form field values to make the request.|
 
 Using the arguments `$`or `$$` is not very useful during page load, it is more interesting in situations of dynamic attribute definition.

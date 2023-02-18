@@ -412,12 +412,13 @@ wd.$("#jumper").jump([box1, box2]); //Element jumped again to box 1.
 ## load
 
 ```js
-wd(html).load(text)
+wd(html).load(text, overlap)
 ```
 
 |Argument|Type|Mandatory|Description|
 |:------:|:--:|:-------:|:----------|
 |`text`|String|No|It's HTML content.|
+|`overlap`|Boolean|No|Informs whether the content must be contained within the element (default) or whether it must replace it (`true`).|
 
 If the argument is not informed, the internal content of the element will be cleared.
 
