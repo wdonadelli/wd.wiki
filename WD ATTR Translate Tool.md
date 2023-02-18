@@ -36,12 +36,12 @@ The structure of the JSON file must be composed of an array of objects whose key
 [
 	{
 		"$$": ".text",
-		"textContent": "Textual contents of elements that contain the "text" class attribute.",
-		"title": "Value of the `title` attribute of elements that contain the "text" class attribute."
+		"textContent": "Textual contents of elements that contain the \"text\" class attribute.",
+		"title": "Value of the \"title\" attribute of elements that contain the \"text\" class attribute."
 	},
 	{
 		"$": "#head",
-		"textContent": "Textual content of elements containing the identified "head"."
+		"textContent": "Textual content of elements containing the identified \"head\"."
 	}
 ]
 ```
