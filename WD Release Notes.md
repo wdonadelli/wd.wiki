@@ -56,8 +56,9 @@ If you want to follow the evolution of the project, you can consult the previous
 ##### Innovation
 
 - Creation of the [wd-version](WD-CSS-Style-Properties#version) attribute to indicate the version of the CSS library;
-- Embedding the `audio`, `video` and `picture` media elements in the [wd-read](WD-CSS-Style-Properties#read) attribute. Consequently, the variables `wd-itemize-audio`, `wd-itemize-video` and `wd-itemize-picture` were created to define the title of the respective subtitle;
-- Change in the [wd-columns](WD-CSS-Style-Properties#columns) attribute regarding the elements that will not be limited to the length of the column and addition of the `wd-columns-3` and `wd-columns-4` attributes.
+- Embedding the `audio`, `video` and `picture` media elements and `math`element in the [wd-read](WD-CSS-Style-Properties#read) attribute. Consequently, the variables `wd-itemize-audio`, `wd-itemize-video` and `wd-itemize-picture` were created to define the title of the respective subtitle;
+- Change in the [wd-columns](WD-CSS-Style-Properties#columns) attribute regarding the elements that will not be limited to the length of the column and addition of the `wd-columns-3` and `wd-columns-4` attributes; and
+- Added new elements to the [wd-post](WD-CSS-Style-Properties#post) class attribute.
 
 
 #### wd4.js v4.2.2
@@ -69,7 +70,15 @@ If you want to follow the evolution of the project, you can consult the previous
 ##### Innovation
 
 - The [version](WD-JavaScript-Tools#version) attribute now displays the JavaScript library version only and no longer the set of libraries;
-- Creation of the [jump](WD-JS-DOM-Tools#jump) method and the [wd-data-jump](WD-ATTR-Jump-Tool) attribute.
+- Creation of the [jump](WD-JS-DOM-Tools#jump) method and the [wd-data-jump](WD-ATTR-Jump-Tool) attribute;
+- Added the `overlap` attribute to the [load](WD-JS-DOM-Tools#load) method for interactions with the DOM and added such an option to the [data-wd-load](WD-ATTR-Load-Tool) attribute; and
+- Creation of the [data-wd-translate](WD-ATTR-Translate-Tool) attribute.
+
+
+
+
+
+
 
 ### wd v4.2.2 (2023-01-03)
 
@@ -85,9 +94,8 @@ If you want to follow the evolution of the project, you can consult the previous
 
 - Creation of [wd-box](WD-CSS-Style-Properties#box) and [wd-post](WD-CSS-Style-Properties#post) attributes;
 - Creation of [wd-grid-left](WD-CSS-Style-Properties#grid), [wd-grid-right](WD-CSS-Style-Properties#grid) attributes and change in the organization of the blocks;
-- Creation of [wd-itemize-item](WD-CSS-Style-Properties#itemize), [wd-itemize-subitem](WD-CSS-Style-Properties#itemize) and [wd-itemize-none](WD-CSS-Style-Properties#itemize) attributes;
-- Conceptual change in the [wd-itemize](WD-CSS-Style-Properties#itemize) attribute and addition of itemization and incorporation of other elements in the [wd-read](WD-CSS-Style-Properties#read) attribute; and
-- Added new elements to the [wd-post](WD-CSS-Style-Properties#post) class attribute.
+- Creation of [wd-itemize-item](WD-CSS-Style-Properties#itemize), [wd-itemize-subitem](WD-CSS-Style-Properties#itemize) and [wd-itemize-none](WD-CSS-Style-Properties#itemize) attributes; and
+- Conceptual change in the [wd-itemize](WD-CSS-Style-Properties#itemize) attribute and addition of itemization and incorporation of other elements in the [wd-read](WD-CSS-Style-Properties#read) attribute.
 
 #### wd4.js v4.1.1
 
@@ -102,9 +110,5 @@ If you want to follow the evolution of the project, you can consult the previous
 
 - Creation of the static method [copy](WD-JavaScript-Tools#copy) (experimental);
 - Creation of the [csv](WD-JS-Array-Tools#csv) attribute for array-type information;
-- Creation of shared [test](WD-JavaScript-Tools#test) method to be used with any type of data (previously it only worked with [numbers](WD-JS-Number-Tools#test));
-- Creation of the [read](WD-JS-DOM-Tools#read) method for interactions with the DOM;
-- Added the `overlap` attribute to the [load](WD-JS-DOM-Tools#load) method for interactions with the DOM and added such an option to the [data-wd-load](WD-ATTR-Load-Tool) attribute; and
-- Creation of the [data-wd-translate](WD-ATTR-Translate-Tool) attribute.
-
-
+- Creation of shared [test](WD-JavaScript-Tools#test) method to be used with any type of data (previously it only worked with [numbers](WD-JS-Number-Tools#test)); and
+- Creation of the [read](WD-JS-DOM-Tools#read) method for interactions with the DOM.

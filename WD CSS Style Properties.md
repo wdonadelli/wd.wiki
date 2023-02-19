@@ -1154,6 +1154,7 @@ The styling inside the container that receives the attribute is represented by t
 |video|Defines a audio element media.|See [wd-itemize](#itemize-and-read).|
 |picture|Defines a picture element media.|See [wd-itemize](#itemize-and-read).|
 |span|Defines a caption for media elements when placed immediately after the respective element.|See [wd-itemize](#itemize-and-read).|
+|math|Defines a block for mathematical notation (if `display=block`).|
 
 
 The following elements are automatically numbered (integer) sequentially within the parent element:
@@ -1168,6 +1169,7 @@ The following elements are automatically numbered (integer) sequentially within 
 |audio + span|<b>Audio 1 - </b>Audio label.|
 |video + span|<b>Video 1 - </b>Video label.|
 |picture + span|<b>Picture 1 - </b>Picture label.|
+|math[display=block]|(<b>1</b>)|
 
 See the [wd-itemize](#itemize) attribute to enable numbering of paragraphs, bypass automatic itemization of elements, change the default caption of tables and figures, and create subparagraphs.
 
@@ -1230,6 +1232,14 @@ Because the media elements do not contain a specific element for subtitles, as a
 		<img src="xxxx.png" >
 	</picture>
 	<span>Picture description.</span>
+
+	<math display="block">
+		<msup><mi>c</mi><mo>2</mo></msup>
+		<mo>=</mo>
+		<msup><mi>a</mi><mo>2</mo></msup>
+		<mo>+</mo>
+		<msup><mi>b</mi><mo>2</mo></msup>
+	</math>
 
 </article>
 ```
