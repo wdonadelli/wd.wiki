@@ -461,6 +461,43 @@ Suggested to organize information containing header, content and footer without 
 </article>
 ```
 
+## form
+
+|Attribute|Child|Obs|
+|:-------:|:---:|:--|
+|wd-form|No|Formats the form fields (label and field) inline.|
+|wd-form-col|No|Formats the form fields (label and field) in column.|
+|wd-form-grid|No|Formats the form fields (label and field) in line grouped in a three-column grid.|
+
+The leaflet elements, the field and the respective label, must be grouped in containers.
+
+```html
+<div class="wd-form">
+
+	<div>
+		<label for="form1">Form 1</label>
+		<input type="text" id="form1" />
+	</div>
+
+	<div>
+		<label><input type="checkbox" /> Check 1</label>
+	</div>
+
+	<div>
+		<label for="form3">Form 3</label>
+		<input type="time" id="form3" />
+	</div>
+
+	<div>
+		<button type="button">OK</button>
+	</div>
+
+</div>
+```
+
+
+
+
 ## grid
 
 |Attribute|Child|Obs|
@@ -1169,7 +1206,7 @@ The following elements are automatically numbered (integer) sequentially within 
 |audio + span|<b>Audio 1 - </b>Audio label.|
 |video + span|<b>Video 1 - </b>Video label.|
 |picture + span|<b>Picture 1 - </b>Picture label.|
-|math[display=block]|(<b>1</b>)|
+|math[display=block]|math (1)|
 
 See the [wd-itemize](#itemize) attribute to enable numbering of paragraphs, bypass automatic itemization of elements, change the default caption of tables and figures, and create subparagraphs.
 

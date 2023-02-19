@@ -28,6 +28,7 @@ For additional information, access the link related to each tool.
 |[wd-fg](WD-CSS-Style-Properties#fg)|Sets the font color.|
 |[wd-flyer](WD-CSS-Style-Properties#flyer)|Defines an informational container.|
 |[wd-footer](WD-CSS-Style-Properties#footer)|Defines an accompanying footer element.|
+|[wd-form](WD-CSS-Style-Properties#form)|Configure form formatting.|
 |[wd-grid](WD-CSS-Style-Properties#grid)|Arrange elements in the form of a grid.|
 |[wd-header](WD-CSS-Style-Properties#header)|Defines an accompanying header element.|
 |[wd-hgl](WD-CSS-Style-Properties#hgl)|Highlights the font text.|
