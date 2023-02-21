@@ -226,6 +226,7 @@ The styling inside the container that receives the attribute is represented by t
 |:-----:|:----------|
 |code|Defines a style for html elements including opening and closing tags.|
 |div|Defines the line of code and numbers it.|
+|em|Sets the attribute name.|
 |kbd|Defines a style for character (single quotes).|
 |mark|Defines a style for keywords.|
 |q|Defines a style for strings.|
