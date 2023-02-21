@@ -14,6 +14,7 @@ The attribute has the following arguments:
 |:--:|:--:|:-------:|:----------|
 |path|String|Yes|Directory containing the files with the translation configuration.|
 |method|String|No|Request method (POST/GET), see [send](WD-JavaScript-Tools#send).|
+|main|String|No|Alternative file name in case the defined ones are not found.|
 
 For dynamic assignments, see:
 
@@ -24,7 +25,7 @@ For dynamic assignments, see:
 
 The specified directory must contain the configuration files for the translation to be applied. The file name must be the same as the language followed by the `.json` extension, all in lower case.
 
-For example, having the result `en-US` as the language, initially it will be trying to locate the file with the complete description of the language, that is, `en-us.json`. If it does not find it, it will try to locate the file corresponding to the language base, that is, `en.json`. If none of the files are found, nothing will be done.
+For example, having the result `en-US` as the language, initially the script will try to locate the file with the complete description of the language, that is, `en-us.json`. If it does not find it, it will try to locate the file corresponding to the language base, ie `en.json`. If it is not found and if the alternative JSON file is informed, an attempt will be made to locate the alternative file located in the **same directory**. If none of the files are found, nothing is done.
 
 The language definition will be given by the `lang` HTML attribute. The search for information will start with the element that contains the `data-wd-translate` attribute and will continue through the parent elements until it finds an assigned value. If not found, the value informed by the browser will be used.
 
@@ -44,4 +45,16 @@ The structure of the JSON file must be composed of an array of objects whose key
 		"textContent": "Textual content of elements containing the identified \"head\"."
 	}
 ]
+```
+
+### HTML
+
+```html
+<body data-wd-translate="path{files/lang}main{default.json}">
+
+	<h1 id="head">Header</h1>
+
+	<p class=".text">Default content.</p>
+
+</body>
 ```
