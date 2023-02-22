@@ -1,3 +1,2 @@
-- [WD Web Libraries | v4.2.2 | 2023-01-03](WD-Release-Notes#wd-v422-2023-01-03)
-- [WD Web Libraries | v4.4.4 | Under maintenance](WD-Release-Notes#updates)
-- Updated on 2023-02-21
+- [WD Web Libraries | v4.4.4 | 2023-02-22](WD-Release-Notes#wd-v444-2023-02-22)
+- Updated on 2023-02-22
